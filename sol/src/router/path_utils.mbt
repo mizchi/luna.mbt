@@ -69,13 +69,22 @@ fn join_segments(segments : ArrayView[String]) -> String {
 ///|
 /// Extract parameter names from path pattern (excludes catch-all)
 /// Example: "/user/:id/posts/:postId" -> ["id", "postId"]
+///          "/user/:version{[0-9]+}"   -> ["version"]
+///
+/// A regex constraint (`:name{regex}`) is stripped from the name so that the
+/// extracted name matches what Mars/Hono exposes through `Context::param` on
+/// the registered pattern. Without the strip, the lookup key would contain the
+/// constraint and never match.
 fn extract_param_names(path : String) -> Array[String] {
   let result : Array[String] = []
   let segments = split_by_char(path, '/')
   for segment in segments {
     if segment.has_prefix(":") && segment.length() > 1 {
-      let name = segment[1:].to_owned()
-      result.push(name)
+      let raw = segment[1:].to_owned()
+      let name = raw[:find_route_param_end(raw)].to_owned()
+      if !name.is_empty() {
+        result.push(name)
+      }
     } else if segment.has_prefix("[") &&
       !segment.has_prefix("[...") &&
       !segment.has_prefix("[[...") {
