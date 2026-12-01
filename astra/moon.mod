@@ -1,11 +1,11 @@
 name = "mizchi/astra"
 
-version = "0.24.1"
+version = "0.24.2"
 
 import {
   "mizchi/js_core@0.13.1",
   "mizchi/js_node@0.13.1",
-  "mizchi/luna@0.26.1",
+  "mizchi/luna@0.26.2",
   "mizchi/mars@0.3.13",
   "mizchi/markdown@0.8.4",
   "mizchi/js@0.13.1",
