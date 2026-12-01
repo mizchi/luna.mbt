@@ -10,6 +10,7 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum Section {
   Button
   Checkbox
@@ -34,7 +35,7 @@ pub(all) enum Section {
   Link
   Landmarks
   Table
-} derive(Eq, @debug.Debug)
+}
 
 pub(all) enum ThemeMode {
   System

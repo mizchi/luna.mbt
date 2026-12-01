@@ -28,11 +28,12 @@ pub fn render_to_json_string(@core.Node[Unit, String]) -> String
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub enum JsonAttrValue {
   Static(String)
   Dynamic(String)
   Handler
-} derive(Eq, @debug.Debug)
+}
 pub fn JsonAttrValue::equal(Self, Self) -> Bool
 pub fn JsonAttrValue::not_equal(Self, Self) -> Bool
 pub fn JsonAttrValue::output(Self, &Logger) -> Unit
@@ -40,20 +41,22 @@ pub fn JsonAttrValue::to_repr(Self) -> @debug.Repr
 pub fn JsonAttrValue::to_string(Self) -> String
 pub impl Show for JsonAttrValue
 
+#derive(Eq, @debug.Debug)
 pub struct JsonElement {
   tag : String
   attrs : Map[String, JsonAttrValue]
   children : Array[JsonNode]
-} derive(Eq, @debug.Debug)
+}
 pub fn JsonElement::equal(Self, Self) -> Bool
 pub fn JsonElement::not_equal(Self, Self) -> Bool
 pub fn JsonElement::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum JsonNode {
   Element(JsonElement)
   Text(String)
   Fragment(Array[JsonNode])
-} derive(Eq, @debug.Debug)
+}
 pub fn JsonNode::children(Self) -> Array[Self]
 pub fn JsonNode::equal(Self, Self) -> Bool
 pub fn JsonNode::get_attr(Self, String) -> JsonAttrValue?

@@ -12,7 +12,7 @@ pub async fn invoke(@mars.Server, meth? : String, path~ : String) -> InvokeResul
 
 // Types and methods
 pub(all) struct InvokeResult {
-  status : Int
+  status : Int32
   body : String
   headers_json : String
 }

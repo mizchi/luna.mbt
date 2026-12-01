@@ -77,8 +77,8 @@ pub(all) enum SolRoutes {
     handler~ : PageHandler,
     title~ : String,
     meta~ : Array[(String, String)],
-    revalidate~ : Int?,
-    cache~ : CacheStrategy?
+    revalidate~ : Int32?,
+    cache~ : CacheStrategy?,
   )
   /// Layout wrapper for nested routes
   /// - segment: Path segment (e.g., "/admin")
@@ -87,7 +87,7 @@ pub(all) enum SolRoutes {
   Layout(
     segment~ : String,
     layout~ : (PageProps, @server_dom.ServerNode) -> @server_dom.ServerNode raise Error,
-    children~ : Array[SolRoutes]
+    children~ : Array[SolRoutes],
   )
   /// GET API route
   /// - path: URL pattern
@@ -134,7 +134,7 @@ pub(all) enum SolRoutes {
   /// - children: Nested routes
   WithMiddleware(
     middleware~ : Array[@middleware.Middleware],
-    children~ : Array[SolRoutes]
+    children~ : Array[SolRoutes],
   )
   /// Asset wrapper for route groups
   /// - styles: CSS assets to inject for children
@@ -143,7 +143,7 @@ pub(all) enum SolRoutes {
   WithAssets(
     styles~ : Array[String],
     scripts~ : Array[String],
-    children~ : Array[SolRoutes]
+    children~ : Array[SolRoutes],
   )
 }
 
@@ -188,7 +188,7 @@ pub struct CompiledSolRoute {
   /// Catch-all parameter info (for [...slug] or [[...slug]])
   catch_all : CatchAllInfo?
   /// ISR revalidation interval in seconds (None = no caching)
-  revalidate : Int?
+  revalidate : Int32?
   /// CSR cache strategy
   cache_strategy : CacheStrategy
   /// Pre-rendered meta HTML (computed once at route registration)

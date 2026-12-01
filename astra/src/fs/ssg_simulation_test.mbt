@@ -63,7 +63,7 @@ test "SSG simulation: generate assets" {
   mem.writeFileSync("/project/dist/assets/wc-loader.js", js)
 
   // Verify
-  let entries = mem.readdirSync("/project/dist/assets")
+  let entries = fs.readdir_sync("/project/dist/assets")
   inspect(entries.length(), content="2")
   inspect(mem.existsSync("/project/dist/assets/style.css"), content="true")
   inspect(mem.existsSync("/project/dist/assets/wc-loader.js"), content="true")
@@ -84,7 +84,7 @@ test "SSG simulation: scan docs directory" {
   mem.writeFileSync("/docs/api/reference.md", "# API Reference")
 
   // Scan root
-  let root_entries = mem.readdirSync("/docs")
+  let root_entries = fs.readdir_sync("/docs")
   inspect(root_entries.length(), content="3") // index.md, guide/, api/
 
   // Check if entry is directory
@@ -94,7 +94,7 @@ test "SSG simulation: scan docs directory" {
   inspect(index_stat.isFile(), content="true")
 
   // Scan subdirectory
-  let guide_entries = mem.readdirSync("/docs/guide")
+  let guide_entries = fs.readdir_sync("/docs/guide")
   inspect(guide_entries.length(), content="2")
 }
 

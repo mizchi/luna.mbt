@@ -35,7 +35,7 @@ pub(all) struct MbtxChunkEntry {
 /// Each entry is rewritten to import from the shared module.
 pub fn split_mbtx_chunks(
   entries : Array[MbtxEntry],
-  shared_path? : String = "./_mbtx_shared.mjs",
+  shared_path~ : String = "./_mbtx_shared.mjs",
 ) -> MbtxChunkResult {
   if entries.length() <= 1 {
     // Single entry: no sharing possible, just transform to ESM
@@ -44,7 +44,20 @@ pub fn split_mbtx_chunks(
     })
     return { shared_code: "", entries: result_entries, }
   }
-  ffi_split_mbtx_chunks(FixedArray::from_array(entries[:]), shared_path)
+  let raw = ffi_split_mbtx_chunks(
+    FixedArray::from_array(entries[:]),
+    shared_path,
+  )
+  {
+    shared_code: raw.shared_code,
+    entries: Array::from_fixed_array(raw.entries),
+  }
+}
+
+///|
+priv struct MbtxChunkRawResult {
+  shared_code : String
+  entries : FixedArray[MbtxChunkEntry]
 }
 
 ///|
@@ -53,7 +66,7 @@ pub fn split_mbtx_chunks(
 extern "js" fn ffi_split_mbtx_chunks(
   entries : FixedArray[MbtxEntry],
   shared_path : String,
-) -> MbtxChunkResult =
+) -> MbtxChunkRawResult =
   #| (entries, sharedPath) => {
   #|   // Parse top-level declarations from JS code
   #|   // Handles: function Name(...) { ... } and const Name = ...;

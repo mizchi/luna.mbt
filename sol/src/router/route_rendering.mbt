@@ -27,7 +27,7 @@ fn collect_preload_urls(
   let all_urls : Array[String] = []
   let add = fn(url : String) {
     if !seen.contains(url) {
-      seen.add(url)
+      seen.insert(url)
       all_urls.push(url)
     }
   }
@@ -151,9 +151,9 @@ fn[E] render_page_html(
   head : String,
   hydration : Bool,
   template : String,
-  enable_preload? : Bool = true,
-  preload_libs? : Array[String] = [],
-  chunk_manifest? : ChunkManifest? = None,
+  enable_preload~ : Bool = true,
+  preload_libs~ : Array[String] = [],
+  chunk_manifest~ : ChunkManifest? = None,
 ) -> String {
   // Collect preload URLs from initial render (shared for both paths)
   let result = @render.render_to_string(node, preload=enable_preload)

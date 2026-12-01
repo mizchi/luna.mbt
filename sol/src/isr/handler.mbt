@@ -113,7 +113,7 @@ async fn read_static_page(dist_dir : String, path : String) -> String? {
   } else {
     dist_dir + path + "/index.html"
   }
-  let data : &@io.Data = @x_fs.read_file(file_path) catch { _ => return None }
+  let data = @x_fs.read_file(file_path) catch { _ => return None }
   let content = data.text() catch { _ => return None }
   Some(content)
 }
@@ -126,7 +126,7 @@ async fn read_static_page(dist_dir : String, path : String) -> String? {
 /// Load ISR manifest from _luna/isr.json
 pub async fn load_manifest(dist_dir : String) -> ISRManifest {
   let manifest_path = dist_dir + "/_luna/isr.json"
-  let data : &@io.Data = @x_fs.read_file(manifest_path) catch {
+  let data = @x_fs.read_file(manifest_path) catch {
     _ => return ISRManifest::empty()
   }
   let content = data.text() catch { _ => return ISRManifest::empty() }

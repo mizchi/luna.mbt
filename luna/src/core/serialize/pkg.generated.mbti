@@ -4,12 +4,13 @@ package "mizchi/luna/core/serialize"
 import {
   "mizchi/signals",
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
 pub fn bool_to_state_value(Bool) -> StateValue
 
-pub fn[T : Serializable] create_resumable_signal(ResumableState, T) -> (@signals.Signal[T], Int)
+pub fn[T : Serializable] create_resumable_signal(ResumableState, T) -> (@signals.Signal[T], Int32)
 
 pub fn double_to_state_value(Double) -> StateValue
 
@@ -17,15 +18,15 @@ pub fn escape_json_string(String) -> String
 
 pub fn extract_state_from_html(String) -> String?
 
-pub fn int_to_state_value(Int) -> StateValue
+pub fn int_to_state_value(Int32) -> StateValue
 
 pub fn parse_state_from_html(String) -> ResumableState?
 
-pub fn[T : Serializable] register_signal(ResumableState, @signals.Signal[T]) -> Int
+pub fn[T : Serializable] register_signal(ResumableState, @signals.Signal[T]) -> Int32
 
-pub fn[T : Serializable] restore_signal(ResumableState, @signals.Signal[T], Int) -> Bool
+pub fn[T : Serializable] restore_signal(ResumableState, @signals.Signal[T], Int32) -> Bool
 
-pub fn[T : Serializable] resume_signal(ResumableState, Int, T) -> @signals.Signal[T]
+pub fn[T : Serializable] resume_signal(ResumableState, Int32, T) -> @signals.Signal[T]
 
 pub fn state_endpoint_tag(String, String, String) -> String
 
@@ -35,7 +36,7 @@ pub fn state_value_from_json(String) -> StateValue?
 
 pub fn state_value_to_json(StateValue) -> String
 
-pub fn state_value_to_json_value(StateValue) -> Json
+pub fn state_value_to_json_value(StateValue) -> @json.Json
 
 pub fn state_values_from_json(String) -> Array[StateValue]?
 
@@ -47,7 +48,7 @@ pub fn sv_arr(Array[StateValue]) -> StateValue
 
 pub fn sv_bool(Bool) -> StateValue
 
-pub fn sv_int(Int) -> StateValue
+pub fn sv_int(Int32) -> StateValue
 
 pub fn sv_null() -> StateValue
 
@@ -60,33 +61,34 @@ pub fn sv_str(String) -> StateValue
 // Types and methods
 pub struct ResumableState {
   values : Array[StateValue]
-  mut next_id : Int
+  mut next_id : Int32
 }
 pub fn ResumableState::from_json(String) -> Self?
-pub fn ResumableState::get(Self, Int) -> StateValue?
-pub fn ResumableState::get_bool(Self, Int) -> Bool?
-pub fn ResumableState::get_float(Self, Int) -> Double?
-pub fn ResumableState::get_int(Self, Int) -> Int?
-pub fn ResumableState::get_string(Self, Int) -> String?
+pub fn ResumableState::get(Self, Int32) -> StateValue?
+pub fn ResumableState::get_bool(Self, Int32) -> Bool?
+pub fn ResumableState::get_float(Self, Int32) -> Double?
+pub fn ResumableState::get_int(Self, Int32) -> Int32?
+pub fn ResumableState::get_string(Self, Int32) -> String?
 pub fn ResumableState::new() -> Self
-pub fn ResumableState::register_bool(Self, Bool) -> Int
-pub fn ResumableState::register_float(Self, Double) -> Int
-pub fn ResumableState::register_int(Self, Int) -> Int
-pub fn ResumableState::register_null(Self) -> Int
-pub fn ResumableState::register_string(Self, String) -> Int
+pub fn ResumableState::register_bool(Self, Bool) -> Int32
+pub fn ResumableState::register_float(Self, Double) -> Int32
+pub fn ResumableState::register_int(Self, Int32) -> Int32
+pub fn ResumableState::register_null(Self) -> Int32
+pub fn ResumableState::register_string(Self, String) -> Int32
 pub fn ResumableState::to_json(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub enum StateValue {
   Null
   Bool(Bool)
-  Int(Int)
+  Int(Int32)
   Number(Double)
   Str(String)
   Arr(Array[StateValue])
-} derive(Eq, @debug.Debug)
+}
 pub fn StateValue::as_array(Self) -> Array[Self]?
 pub fn StateValue::as_bool(Self) -> Bool?
-pub fn StateValue::as_int(Self) -> Int?
+pub fn StateValue::as_int(Self) -> Int32?
 pub fn StateValue::as_number(Self) -> Double?
 pub fn StateValue::as_string(Self) -> String?
 pub fn StateValue::equal(Self, Self) -> Bool

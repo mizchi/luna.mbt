@@ -72,7 +72,7 @@ pub fn RouteParams::optional(
 pub fn RouteParams::require_int(
   self : RouteParams,
   name : String,
-) -> Result[Int, ApiResponse] {
+) -> Result[Int32, ApiResponse] {
   match self.get_param(name) {
     Some(v) =>
       Ok(@string.parse_int(v)) catch {
@@ -249,7 +249,11 @@ pub fn PageProps::set_header(
 ///|
 /// Send a text response.
 /// No-op during ISR render to keep shared HTML generation side-effect free.
-pub fn PageProps::text(self : PageProps, body : String, status? : Int) -> Unit {
+pub fn PageProps::text(
+  self : PageProps,
+  body : String,
+  status? : Int32,
+) -> Unit {
   if self.is_isr_render {
     ()
   } else {
@@ -263,7 +267,11 @@ pub fn PageProps::text(self : PageProps, body : String, status? : Int) -> Unit {
 ///|
 /// Send an HTML response.
 /// No-op during ISR render to keep shared HTML generation side-effect free.
-pub fn PageProps::html(self : PageProps, body : String, status? : Int) -> Unit {
+pub fn PageProps::html(
+  self : PageProps,
+  body : String,
+  status? : Int32,
+) -> Unit {
   if self.is_isr_render {
     ()
   } else {
@@ -277,7 +285,7 @@ pub fn PageProps::html(self : PageProps, body : String, status? : Int) -> Unit {
 ///|
 /// Set response status code.
 /// No-op during ISR render to keep shared HTML generation side-effect free.
-pub fn PageProps::set_status(self : PageProps, status : Int) -> Unit {
+pub fn PageProps::set_status(self : PageProps, status : Int32) -> Unit {
   if self.is_isr_render {
     ()
   } else {
@@ -289,8 +297,8 @@ pub fn PageProps::set_status(self : PageProps, status : Int) -> Unit {
 /// Extract route parameters from Mars context
 fn extract_route_params(
   c : Ctx,
-  is_fragment? : Bool = false,
-  param_names? : Array[String] = [],
+  is_fragment~ : Bool = false,
+  param_names~ : Array[String] = [],
 ) -> RouteParams {
   let raw_path = c.path()
   // Use Mars public API (`Context::param`) to extract known route params.
@@ -383,7 +391,7 @@ fn segment_to_param_name(segment : String) -> String? {
 }
 
 ///|
-fn find_route_param_end(raw : String) -> Int {
+fn find_route_param_end(raw : String) -> Int32 {
   for i in 0..<raw.length() {
     let ch = raw[i]
     if ch == '{' || ch == '?' {

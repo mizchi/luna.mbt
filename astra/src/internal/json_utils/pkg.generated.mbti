@@ -1,24 +1,28 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "mizchi/astra/internal/json_utils"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
-pub fn extract_array(Map[String, Json], String) -> Array[Json]
+pub fn extract_array(Map[String, @json.Json], String) -> Array[@json.Json]
 
-pub fn extract_bool(Map[String, Json], String, Bool) -> Bool
+pub fn extract_bool(Map[String, @json.Json], String, Bool) -> Bool
 
-pub fn extract_int(Map[String, Json], String, Int) -> Int
+pub fn extract_int(Map[String, @json.Json], String, Int32) -> Int32
 
-pub fn extract_int_opt(Map[String, Json], String) -> Int?
+pub fn extract_int_opt(Map[String, @json.Json], String) -> Int32?
 
-pub fn extract_object(Map[String, Json], String) -> Map[String, Json]?
+pub fn extract_object(Map[String, @json.Json], String) -> Map[String, @json.Json]?
 
-pub fn extract_string(Map[String, Json], String, String) -> String
+pub fn extract_string(Map[String, @json.Json], String, String) -> String
 
-pub fn extract_string_array(Map[String, Json], String) -> Array[String]
+pub fn extract_string_array(Map[String, @json.Json], String) -> Array[String]
 
-pub fn extract_string_opt(Map[String, Json], String) -> String?
+pub fn extract_string_opt(Map[String, @json.Json], String) -> String?
 
-pub fn parse_string_array(Array[Json]) -> Array[String]
+pub fn parse_string_array(Array[@json.Json]) -> Array[String]
 
 // Errors
 

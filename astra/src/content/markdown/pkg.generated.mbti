@@ -11,10 +11,11 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct ClsHints {
   width : String?
   height : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn ClsHints::equal(Self, Self) -> Bool
 pub fn ClsHints::new() -> Self
 pub fn ClsHints::not_equal(Self, Self) -> Bool
@@ -46,7 +47,7 @@ pub(all) struct JsxComponentEmbed {
 pub fn JsxComponentEmbed::new(String) -> Self
 
 pub(all) enum MdNode {
-  Heading(level~ : Int, children~ : Array[MdNode], id~ : String)
+  Heading(level~ : Int32, children~ : Array[MdNode], id~ : String)
   Paragraph(children~ : Array[MdNode])
   Text(String)
   Bold(children~ : Array[MdNode])
@@ -66,11 +67,12 @@ pub(all) enum MdNode {
   LineBreak
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MdxAttrValue {
   StringLiteral(String)
   Expression(String)
   Boolean
-} derive(Eq, @debug.Debug)
+}
 pub fn MdxAttrValue::equal(Self, Self) -> Bool
 pub fn MdxAttrValue::not_equal(Self, Self) -> Bool
 pub fn MdxAttrValue::to_repr(Self) -> @debug.Repr

@@ -3,7 +3,7 @@
 //   "jsx": "react-jsx",
 //   "jsxImportSource": "@luna_ui/luna"
 
-import { text, textDyn, createElement, Fragment as fragment } from "./index";
+import { text, textDyn, createElement as moonCreateElement, Fragment as fragment } from "./index";
 
 // Types for reactive attributes (can be static value or accessor function)
 type MaybeAccessor<T> = T | (() => T);
@@ -98,6 +98,14 @@ interface AttrValue {
   $tag: 0 | 1 | 2;
   _0: unknown;
 }
+
+// The compiler's declaration renders these tuple values as TypeScript tuples.
+// The JS ABI passes them as objects with _0 and _1 fields.
+const createElement = moonCreateElement as unknown as (
+  tag: string,
+  attrs: Attr[],
+  children: unknown[],
+) => JSX.Element;
 
 // Convert style object to CSS string
 function styleToString(style: unknown): string {
@@ -235,7 +243,7 @@ export function jsx(type: string | Component, props: Record<string, unknown> | n
   if (typeof type === "string") {
     const attrs = convertProps(rest);
     const childNodes = convertChildren(children);
-    return createElement(type, attrs, childNodes) as JSX.Element;
+    return createElement(type, attrs, childNodes);
   }
 
   throw new Error(`Invalid JSX type: ${type}`);

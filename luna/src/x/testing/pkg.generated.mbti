@@ -9,15 +9,15 @@ import {
 // Values
 pub fn[E] assert_attr(@core.Node[E, String], String, String) -> Unit
 
-pub fn[E] assert_child_count(@core.Node[E, String], Int) -> Unit
+pub fn[E] assert_child_count(@core.Node[E, String], Int32) -> Unit
 
 pub fn[E] assert_dynamic_attr(@core.Node[E, String], String, String) -> Unit
 
-pub fn assert_effect_count(EffectCounter, Int) -> Unit
+pub fn assert_effect_count(EffectCounter, Int32) -> Unit
 
-pub fn[E] assert_element_count(@core.Node[E, String], String, Int) -> Unit
+pub fn[E] assert_element_count(@core.Node[E, String], String, Int32) -> Unit
 
-pub fn[E] assert_for_count(@core.Node[E, String], Int) -> Unit
+pub fn[E] assert_for_count(@core.Node[E, String], Int32) -> Unit
 
 pub fn[E] assert_has_attr(@core.Node[E, String], String) -> Unit
 
@@ -49,13 +49,13 @@ pub fn[E] assert_text_not_contains(@core.Node[E, String], String) -> Unit
 
 pub fn[T : Eq + Show] assert_tracked_values(SignalTracker[T], Array[T]) -> Unit
 
-pub fn[E] child_count(@core.Node[E, String]) -> Int
+pub fn[E] child_count(@core.Node[E, String]) -> Int32
 
 pub fn[E] contains_text(@core.Node[E, String], String) -> Bool
 
 pub fn count_effect(() -> Unit) -> EffectCounter
 
-pub fn effect_get_count(EffectCounter) -> Int
+pub fn effect_get_count(EffectCounter) -> Int32
 
 pub fn effect_reset(EffectCounter) -> Unit
 
@@ -117,7 +117,7 @@ pub fn test_batch(() -> Unit, () -> Unit, () -> Unit) -> Unit
 
 pub fn[T : Eq] track_signal(@signals.Signal[T]) -> SignalTracker[T]
 
-pub fn[T] tracker_count(SignalTracker[T]) -> Int
+pub fn[T] tracker_count(SignalTracker[T]) -> Int32
 
 pub fn[T] tracker_last(SignalTracker[T]) -> T?
 
@@ -129,7 +129,7 @@ pub fn[T] tracker_values(SignalTracker[T]) -> Array[T]
 
 // Types and methods
 pub struct EffectCounter {
-  mut count : Int
+  mut count : Int32
   cleanup : () -> Unit
 }
 

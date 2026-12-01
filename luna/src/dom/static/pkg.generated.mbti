@@ -3,6 +3,7 @@ package "mizchi/luna/dom/static"
 
 import {
   "mizchi/luna/core",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -26,11 +27,11 @@ pub fn br(id? : String, class? : String, style? : String, attrs? : Array[(String
 
 pub fn button(disabled? : Bool, id? : String, class? : String, style? : String, attrs? : Array[(String, @core.Attr[Unit, String])], Array[@core.Node[Unit, String]]) -> @core.Node[Unit, String]
 
-pub fn[T : ToJson] client(@core.ComponentRef[T], Array[@core.Node[Unit, String]], styles? : String) -> @core.Node[Unit, String]
-
 pub fn caption(id? : String, class? : String, style? : String, attrs? : Array[(String, @core.Attr[Unit, String])], Array[@core.Node[Unit, String]]) -> @core.Node[Unit, String]
 
 pub fn cite(id? : String, class? : String, style? : String, attrs? : Array[(String, @core.Attr[Unit, String])], Array[@core.Node[Unit, String]]) -> @core.Node[Unit, String]
+
+pub fn[T : @json.ToJson] client(@core.ComponentRef[T], Array[@core.Node[Unit, String]], styles? : String) -> @core.Node[Unit, String]
 
 pub fn code(id? : String, class? : String, style? : String, attrs? : Array[(String, @core.Attr[Unit, String])], Array[@core.Node[Unit, String]]) -> @core.Node[Unit, String]
 

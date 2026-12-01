@@ -38,9 +38,9 @@ pub fn br(id? : String, class? : String, style? : String, dyn_class? : () -> Str
 
 pub fn button(disabled? : Bool, id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, dyn_disabled? : () -> Bool, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
-pub fn[T : ToNode] children(Array[T]) -> Array[Node]
-
 pub fn caption(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
+
+pub fn[T : ToNode] children(Array[T]) -> Array[Node]
 
 pub fn cite(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
@@ -58,9 +58,9 @@ pub fn create_element(String, Array[(String, AttrValue)], Array[DomNode]) -> Dom
 
 pub fn create_element_ns(String, String, Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
-pub fn[T] debounced(@signals.Signal[T], Int) -> @signals.Signal[T]
-
 pub fn dd(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
+
+pub fn[T] debounced(@signals.Signal[T], Int32) -> @signals.Signal[T]
 
 pub fn details(open? : Bool, name? : String, id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
@@ -68,11 +68,11 @@ pub fn dialog(open? : Bool, id? : String, class? : String, style? : String, dyn_
 
 pub fn div(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
+pub fn dl(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
+
 pub fn[T : ToDomNode] dom_children(Array[T]) -> Array[DomNode]
 
 pub fn[T : ToDomNode] dom_node(T) -> DomNode
-
-pub fn dl(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
 pub fn dt(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
@@ -88,9 +88,9 @@ pub fn figure(id? : String, class? : String, style? : String, dyn_class? : () ->
 
 pub fn footer_(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
-pub fn[T] for_each(() -> Array[T], (T, Int) -> DomNode) -> DomNode
+pub fn[T] for_each(() -> Array[T], (T, Int32) -> DomNode) -> DomNode
 
-pub fn[T] for_each_indexed(() -> Array[T], (T, () -> Int) -> DomNode) -> DomNode
+pub fn[T] for_each_indexed(() -> Array[T], (T, () -> Int32) -> DomNode) -> DomNode
 
 pub fn form(action? : String, http_method? : String, id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
@@ -116,7 +116,7 @@ pub fn i(id? : String, class? : String, style? : String, dyn_class? : () -> Stri
 
 pub fn img(src? : String, alt? : String, width? : String, height? : String, id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)]) -> DomNode
 
-pub fn[T] index_each(() -> Array[T], (() -> T, Int) -> DomNode) -> DomNode
+pub fn[T] index_each(() -> Array[T], (() -> T, Int32) -> DomNode) -> DomNode
 
 pub fn input(type_? : String, name? : String, value? : String, placeholder? : String, disabled? : Bool, readonly_? : Bool, required? : Bool, checked? : Bool, id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, dyn_value? : () -> String, dyn_disabled? : () -> Bool, dyn_checked? : () -> Bool, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)]) -> DomNode
 
@@ -138,9 +138,9 @@ pub fn loading(when~ : () -> Bool, fallback~ : () -> DomNode, () -> DomNode) -> 
 
 pub fn main_(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
 
-pub let mathml_ns : String
-
 pub fn mark(id? : String, class? : String, style? : String, dyn_class? : () -> String, dyn_style? : () -> String, on? : HandlerMap, ref_? : (@mizchi/js_browser/dom.Element) -> Unit, attrs? : Array[(String, Attr)], dyn_attrs? : Array[(String, AttrValue)], Array[DomNode]) -> DomNode
+
+pub let mathml_ns : String
 
 pub fn mount(DomElement, DomNode) -> Unit
 
@@ -170,13 +170,13 @@ pub fn prepare_row(@mizchi/js_browser/dom.Node) -> (@mizchi/js_browser/dom.Node,
 
 pub fn raw_node(@mizchi/js_browser/dom.Node) -> DomNode
 
-pub fn[T] reconcile_for_each(@ref.Ref[Array[ItemEntry[T]]], @mizchi/js_browser/dom.Node, Array[T], (T, Int) -> @mizchi/js_browser/dom.Node) -> Unit
+pub fn[T] reconcile_for_each(@ref.Ref[Array[ItemEntry[T]]], @mizchi/js_browser/dom.Node, Array[T], (T, Int32) -> @mizchi/js_browser/dom.Node) -> Unit
 
-pub fn[T] reconcile_for_each_with_dispose(@ref.Ref[Array[ItemEntry[T]]], @mizchi/js_browser/dom.Node, Array[T], (T, Int) -> (@mizchi/js_browser/dom.Node, () -> Unit)) -> Unit
+pub fn[T] reconcile_for_each_with_dispose(@ref.Ref[Array[ItemEntry[T]]], @mizchi/js_browser/dom.Node, Array[T], (T, Int32) -> (@mizchi/js_browser/dom.Node, () -> Unit)) -> Unit
 
-pub fn[T] reconcile_items(@mizchi/js_browser/dom.Node, Array[ItemEntry[T]], Array[T], (T, Int) -> @mizchi/js_browser/dom.Node, @mizchi/js_browser/dom.Node) -> Array[ItemEntry[T]]
+pub fn[T] reconcile_items(@mizchi/js_browser/dom.Node, Array[ItemEntry[T]], Array[T], (T, Int32) -> @mizchi/js_browser/dom.Node, @mizchi/js_browser/dom.Node) -> Array[ItemEntry[T]]
 
-pub fn[T] reconcile_items_with_dispose(@mizchi/js_browser/dom.Node, Array[ItemEntry[T]], Array[T], (T, Int) -> (@mizchi/js_browser/dom.Node, () -> Unit), @mizchi/js_browser/dom.Node) -> Array[ItemEntry[T]]
+pub fn[T] reconcile_items_with_dispose(@mizchi/js_browser/dom.Node, Array[ItemEntry[T]], Array[T], (T, Int32) -> (@mizchi/js_browser/dom.Node, () -> Unit), @mizchi/js_browser/dom.Node) -> Array[ItemEntry[T]]
 
 pub fn[T] ref_equal(T, T) -> Bool
 
@@ -301,7 +301,7 @@ pub type AnyValue
 pub(all) enum Attr {
   AttrString(String)
   AttrNumber(Double)
-  AttrInt(Int)
+  AttrInt(Int32)
   AttrBool(Bool)
 }
 pub fn Attr::to_attr_value(Self) -> AttrValue

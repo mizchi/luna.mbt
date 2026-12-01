@@ -80,7 +80,7 @@ fn split_query_pair(pair : String) -> (String, String?) {
 fn decode_query_component(s : String) -> String {
   let chars = s.to_array()
   let len = chars.length()
-  let sb = StringBuilder(size_hint=len)
+  let sb = StringBuilder(capacity=len)
   let mut i = 0
   while i < len {
     let c = chars[i]

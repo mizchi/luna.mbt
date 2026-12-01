@@ -3,6 +3,7 @@ package "mizchi/luna/x/ir"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -21,95 +22,103 @@ pub fn parse_typescript_with_options(String, file~ : String) -> ParseResult
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct AliasDef {
   name : String
   doc : String?
   type_params : Array[TypeParam]
   target : TypeRef
-} derive(Eq, @debug.Debug)
+}
 pub fn AliasDef::equal(Self, Self) -> Bool
 pub fn AliasDef::not_equal(Self, Self) -> Bool
 pub fn AliasDef::to_moonbit(Self) -> String
 pub fn AliasDef::to_repr(Self) -> @debug.Repr
 pub fn AliasDef::to_typescript(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct Annotation {
   name : String
-  args : Map[String, Json]
-} derive(Eq, @debug.Debug)
+  args : Map[String, @json.Json]
+}
 pub fn Annotation::equal(Self, Self) -> Bool
 pub fn Annotation::not_equal(Self, Self) -> Bool
-pub fn Annotation::to_json(Self) -> Json
+pub fn Annotation::to_json(Self) -> @json.Json
 pub fn Annotation::to_repr(Self) -> @debug.Repr
-pub impl ToJson for Annotation
+pub impl @json.ToJson for Annotation
 
+#derive(Eq, @debug.Debug)
 pub struct EnumDef {
   name : String
   doc : String?
   type_params : Array[TypeParam]
   variants : Array[EnumVariant]
   derives : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn EnumDef::equal(Self, Self) -> Bool
 pub fn EnumDef::not_equal(Self, Self) -> Bool
 pub fn EnumDef::to_moonbit(Self) -> String
 pub fn EnumDef::to_repr(Self) -> @debug.Repr
 pub fn EnumDef::to_typescript(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub struct EnumVariant {
   name : String
   doc : String?
   payload : TypeRef?
-} derive(Eq, @debug.Debug)
+}
 pub fn EnumVariant::equal(Self, Self) -> Bool
 pub fn EnumVariant::not_equal(Self, Self) -> Bool
-pub fn EnumVariant::to_json(Self) -> Json
+pub fn EnumVariant::to_json(Self) -> @json.Json
 pub fn EnumVariant::to_moonbit(Self) -> String
 pub fn EnumVariant::to_repr(Self) -> @debug.Repr
-pub impl ToJson for EnumVariant
+pub impl @json.ToJson for EnumVariant
 
+#derive(Eq, @debug.Debug)
 pub struct Field {
   name : String
   doc : String?
   type_ : TypeRef
   optional : Bool
-  default : Json?
+  default : @json.Json?
   attrs : Map[String, String]
-} derive(Eq, @debug.Debug)
+}
 pub fn Field::equal(Self, Self) -> Bool
 pub fn Field::new(String, TypeRef) -> Self
 pub fn Field::not_equal(Self, Self) -> Bool
 pub fn Field::optional(String, TypeRef) -> Self
-pub fn Field::to_json(Self) -> Json
+pub fn Field::to_json(Self) -> @json.Json
 pub fn Field::to_moonbit(Self) -> String
 pub fn Field::to_repr(Self) -> @debug.Repr
 pub fn Field::to_typescript(Self) -> String
-pub impl ToJson for Field
+pub impl @json.ToJson for Field
 
+#derive(Eq, @debug.Debug)
 pub struct FunctionType {
   params : Array[TypeRef]
   return_ : TypeRef
-} derive(Eq, @debug.Debug)
+}
 pub fn FunctionType::equal(Self, Self) -> Bool
 pub fn FunctionType::not_equal(Self, Self) -> Bool
 pub fn FunctionType::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub enum LiteralType {
   BoolLit(Bool)
-  IntLit(Int)
+  IntLit(Int32)
   StringLit(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn LiteralType::equal(Self, Self) -> Bool
 pub fn LiteralType::not_equal(Self, Self) -> Bool
-pub fn LiteralType::to_json(Self) -> Json
+pub fn LiteralType::to_json(Self) -> @json.Json
 pub fn LiteralType::to_repr(Self) -> @debug.Repr
 pub fn LiteralType::to_typescript(Self) -> String
-pub impl ToJson for LiteralType
+pub impl @json.ToJson for LiteralType
 
+#derive(Eq, @debug.Debug)
 pub struct ParseError {
-  line : Int
+  line : Int32
   message : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ParseError::equal(Self, Self) -> Bool
 pub fn ParseError::not_equal(Self, Self) -> Bool
 pub fn ParseError::to_repr(Self) -> @debug.Repr
@@ -119,6 +128,7 @@ pub struct ParseResult {
   errors : Array[ParseError]
 }
 
+#derive(Eq, @debug.Debug)
 pub enum PrimitiveType {
   Bool
   Int
@@ -128,60 +138,64 @@ pub enum PrimitiveType {
   String
   Unit
   Never
-} derive(Eq, @debug.Debug)
+}
 pub fn PrimitiveType::equal(Self, Self) -> Bool
 pub fn PrimitiveType::not_equal(Self, Self) -> Bool
-pub fn PrimitiveType::to_json(Self) -> Json
+pub fn PrimitiveType::to_json(Self) -> @json.Json
 pub fn PrimitiveType::to_moonbit(Self) -> String
 pub fn PrimitiveType::to_repr(Self) -> @debug.Repr
 pub fn PrimitiveType::to_typescript(Self) -> String
-pub impl ToJson for PrimitiveType
+pub impl @json.ToJson for PrimitiveType
 
+#derive(Eq, @debug.Debug)
 pub struct Schema {
   version : String
   definitions : Map[String, TypeDef]
   source : SourceInfo?
-} derive(Eq, @debug.Debug)
+}
 pub fn Schema::empty() -> Self
 pub fn Schema::equal(Self, Self) -> Bool
 pub fn Schema::new(String) -> Self
 pub fn Schema::not_equal(Self, Self) -> Bool
-pub fn Schema::to_json(Self) -> Json
+pub fn Schema::to_json(Self) -> @json.Json
 pub fn Schema::to_moonbit(Self) -> String
 pub fn Schema::to_repr(Self) -> @debug.Repr
 pub fn Schema::to_typescript(Self) -> String
-pub impl ToJson for Schema
+pub impl @json.ToJson for Schema
 
+#derive(Eq, @debug.Debug)
 pub struct SourceInfo {
   file : String
   lang : SourceLang
-} derive(Eq, @debug.Debug)
+}
 pub fn SourceInfo::equal(Self, Self) -> Bool
 pub fn SourceInfo::not_equal(Self, Self) -> Bool
-pub fn SourceInfo::to_json(Self) -> Json
+pub fn SourceInfo::to_json(Self) -> @json.Json
 pub fn SourceInfo::to_repr(Self) -> @debug.Repr
-pub impl ToJson for SourceInfo
+pub impl @json.ToJson for SourceInfo
 
+#derive(Eq, @debug.Debug)
 pub enum SourceLang {
   MoonBit
   TypeScript
   Rust
   Go
   Unknown(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn SourceLang::equal(Self, Self) -> Bool
 pub fn SourceLang::not_equal(Self, Self) -> Bool
-pub fn SourceLang::to_json(Self) -> Json
+pub fn SourceLang::to_json(Self) -> @json.Json
 pub fn SourceLang::to_repr(Self) -> @debug.Repr
-pub impl ToJson for SourceLang
+pub impl @json.ToJson for SourceLang
 
+#derive(Eq, @debug.Debug)
 pub struct StructDef {
   name : String
   doc : String?
   type_params : Array[TypeParam]
   fields : Array[Field]
   derives : Array[String]
-} derive(Eq, @debug.Debug)
+}
 pub fn StructDef::equal(Self, Self) -> Bool
 pub fn StructDef::new(String) -> Self
 pub fn StructDef::not_equal(Self, Self) -> Bool
@@ -189,32 +203,35 @@ pub fn StructDef::to_moonbit(Self) -> String
 pub fn StructDef::to_repr(Self) -> @debug.Repr
 pub fn StructDef::to_typescript(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub enum TypeDef {
   Struct(StructDef)
   Enum(EnumDef)
   Alias(AliasDef)
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeDef::equal(Self, Self) -> Bool
 pub fn TypeDef::not_equal(Self, Self) -> Bool
-pub fn TypeDef::to_json(Self) -> Json
+pub fn TypeDef::to_json(Self) -> @json.Json
 pub fn TypeDef::to_moonbit(Self) -> String
 pub fn TypeDef::to_repr(Self) -> @debug.Repr
 pub fn TypeDef::to_typescript(Self) -> String
-pub impl ToJson for TypeDef
+pub impl @json.ToJson for TypeDef
 
+#derive(Eq, @debug.Debug)
 pub struct TypeParam {
   name : String
   constraint : TypeRef?
   default : TypeRef?
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeParam::equal(Self, Self) -> Bool
 pub fn TypeParam::not_equal(Self, Self) -> Bool
-pub fn TypeParam::to_json(Self) -> Json
+pub fn TypeParam::to_json(Self) -> @json.Json
 pub fn TypeParam::to_moonbit(Self) -> String
 pub fn TypeParam::to_repr(Self) -> @debug.Repr
 pub fn TypeParam::to_typescript(Self) -> String
-pub impl ToJson for TypeParam
+pub impl @json.ToJson for TypeParam
 
+#derive(Eq, @debug.Debug)
 pub enum TypeRef {
   Primitive(PrimitiveType)
   Array(TypeRef)
@@ -228,7 +245,7 @@ pub enum TypeRef {
   Union(Array[TypeRef])
   Function(FunctionType)
   Unknown
-} derive(Eq, @debug.Debug)
+}
 pub fn TypeRef::array(Self) -> Self
 pub fn TypeRef::bool_() -> Self
 pub fn TypeRef::equal(Self, Self) -> Bool
@@ -242,7 +259,7 @@ pub fn TypeRef::output(Self, &Logger) -> Unit
 pub fn TypeRef::param(String) -> Self
 pub fn TypeRef::string() -> Self
 pub fn TypeRef::string_lit(String) -> Self
-pub fn TypeRef::to_json(Self) -> Json
+pub fn TypeRef::to_json(Self) -> @json.Json
 pub fn TypeRef::to_moonbit(Self) -> String
 pub fn TypeRef::to_repr(Self) -> @debug.Repr
 pub fn TypeRef::to_string(Self) -> String
@@ -250,7 +267,7 @@ pub fn TypeRef::to_typescript(Self) -> String
 pub fn TypeRef::union(Array[Self]) -> Self
 pub fn TypeRef::unit() -> Self
 pub impl Show for TypeRef
-pub impl ToJson for TypeRef
+pub impl @json.ToJson for TypeRef
 
 // Type aliases
 

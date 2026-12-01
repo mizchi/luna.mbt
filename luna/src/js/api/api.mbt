@@ -194,7 +194,7 @@ pub fn on_mount(fn_ : () -> Unit) -> Unit {
 /// Type-erased wrapper for @element.for_each
 pub fn for_each(
   items : () -> Array[Any],
-  render_item : (Any, Int) -> @element.DomNode,
+  render_item : (Any, Int32) -> @element.DomNode,
 ) -> @element.DomNode {
   @element.for_each(items, render_item)
 }
@@ -203,7 +203,7 @@ pub fn for_each(
 /// List rendering whose index is a getter that follows the row
 pub fn for_each_indexed(
   items : () -> Array[Any],
-  render_item : (Any, () -> Int) -> @element.DomNode,
+  render_item : (Any, () -> Int32) -> @element.DomNode,
 ) -> @element.DomNode {
   @element.for_each_indexed(items, render_item)
 }
@@ -338,7 +338,7 @@ pub fn events() -> @element.HandlerMap {
 /// of no changes to the source signal
 pub fn debounced(
   sig : @resource.Signal[Any],
-  delay_ms : Int,
+  delay_ms : Int32,
 ) -> @resource.Signal[Any] {
   @element.debounced(sig, delay_ms)
 }
@@ -388,7 +388,7 @@ pub struct BrowserRouter(@browser_router.BrowserRouter)
 /// Create a BrowserRouter from routes definition
 pub fn create_router(
   routes : Array[@routes.Routes],
-  base? : String = "",
+  base~ : String = "",
 ) -> BrowserRouter {
   @browser_router.BrowserRouter::new(routes, base~)
 }

@@ -8,7 +8,7 @@ import {
 }
 
 // Values
-pub fn accordion(Array[AccordionItemData], @signals.Signal[Int], class? : String) -> @core.Node[@js_core.Any, String]
+pub fn accordion(Array[AccordionItemData], @signals.Signal[Int32], class? : String) -> @core.Node[@js_core.Any, String]
 
 pub fn accordion_css() -> String
 

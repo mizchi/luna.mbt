@@ -309,7 +309,7 @@ pub fn RouterConfig::with_chunk_manifest(
 pub fn RouterConfig::with_client_manifest_json(
   self : RouterConfig,
   json : String,
-  base_url? : String = "/static/",
+  base_url~ : String = "/static/",
 ) -> RouterConfig {
   match ChunkManifest::parse(json, base_url) {
     Some(manifest) => self.with_chunk_manifest(manifest)
@@ -330,7 +330,7 @@ pub fn RouterConfig::with_preload_libs(
 /// Enable/disable streaming SSR for full-page responses.
 pub fn RouterConfig::with_streaming_ssr(
   self : RouterConfig,
-  enabled? : Bool = true,
+  enabled~ : Bool = true,
 ) -> RouterConfig {
   { ..self, enable_streaming: enabled, }
 }
@@ -451,11 +451,11 @@ pub fn RouterConfig::with_root_template(
 ///|
 fn resolve_router_config(
   config : RouterConfig?,
-  title_prefix? : String = "",
-  default_title? : String = "App",
-  default_head? : String = "",
-  loader_url? : String = "/__sol__/loader.js",
-  wc_loader_url? : String = "/__sol__/wc-loader.js",
+  title_prefix~ : String = "",
+  default_title~ : String = "App",
+  default_head~ : String = "",
+  loader_url~ : String = "/__sol__/loader.js",
+  wc_loader_url~ : String = "/__sol__/wc-loader.js",
 ) -> RouterConfig {
   match config {
     Some(existing) => existing

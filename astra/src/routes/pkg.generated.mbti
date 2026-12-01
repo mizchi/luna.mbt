@@ -38,7 +38,7 @@ pub fn filter_by_mode(RouteManifest, RenderMode) -> RouteManifest
 
 pub fn find_fallback_page(Array[@astra.PageMeta], String, @astra.I18nConfig) -> @astra.PageMeta?
 
-pub fn find_last_char(String, Char) -> Int
+pub fn find_last_char(String, Char) -> Int32
 
 pub fn find_next_page(Array[@astra.PageMeta], String) -> @frontmatter.NavLink?
 
@@ -116,7 +116,7 @@ pub fn page_meta_to_static_route(@astra.PageMeta) -> StaticRouteEntry
 
 pub fn page_metas_to_manifest(Array[@astra.PageMeta], @astra.SsgConfig) -> RouteManifest
 
-pub fn parse_bracket_param(String, Int) -> (Int, String, Bool)
+pub fn parse_bracket_param(String, Int32) -> (Int32, String, Bool)
 
 pub fn parse_page_config(String) -> PageConfig?
 
@@ -136,9 +136,9 @@ pub fn resolve_duplicate_pages(Array[@astra.PageMeta]) -> (Array[@astra.PageMeta
 
 pub fn route_manifest_to_chunk_manifest(RouteManifest, chunk_hashes? : Map[String, String]) -> ChunkManifest
 
-pub fn safe_char_at(String, Int) -> Char
+pub fn safe_char_at(String, Int32) -> Char
 
-pub fn safe_substring(String, Int, Int) -> String
+pub fn safe_substring(String, Int32, Int32) -> String
 
 pub fn[FS : @env.FileSystem] scan_directory(FS, String, ScanOptions) -> Array[FileEntry]
 
@@ -204,11 +204,12 @@ pub(all) struct ComponentRouteEntry {
 }
 pub fn ComponentRouteEntry::new(path~ : String, source~ : String, component_type~ : ComponentType, mode~ : RenderMode) -> Self
 
+#derive(@debug.Debug)
 pub(all) enum ComponentType {
   SsrComponent
   ClientOnlyComponent
   ServerOnlyComponent
-} derive(@debug.Debug)
+}
 pub fn ComponentType::can_hydrate(Self) -> Bool
 pub fn ComponentType::can_ssr(Self) -> Bool
 pub fn ComponentType::to_repr(Self) -> @debug.Repr
@@ -249,11 +250,12 @@ pub(all) struct DynamicRouteEntry {
 }
 pub fn DynamicRouteEntry::new(path~ : String, pattern~ : String, param_names~ : Array[String], source~ : String, mode~ : RenderMode) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FallbackConfig {
   NotFound(path~ : String)
   Spa(entry~ : String)
   SpaPrefix(prefix~ : String, entry~ : String)
-} derive(Eq, @debug.Debug)
+}
 pub fn FallbackConfig::default() -> Self
 pub fn FallbackConfig::equal(Self, Self) -> Bool
 pub fn FallbackConfig::is_spa(Self) -> Bool
@@ -275,13 +277,14 @@ pub(all) struct FileHandlerConfig {
 }
 pub fn FileHandlerConfig::default() -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FileType {
   MoonBit
   Markdown
   Mdx
   Html
   Unknown
-} derive(Eq, @debug.Debug)
+}
 pub fn FileType::equal(Self, Self) -> Bool
 pub fn FileType::from_extension(String) -> Self
 pub fn FileType::from_filename(String) -> Self
@@ -290,7 +293,7 @@ pub fn FileType::not_equal(Self, Self) -> Bool
 pub fn FileType::to_repr(Self) -> @debug.Repr
 
 pub(all) struct HierarchicalManifest {
-  version : Int
+  version : Int32
   base : String
   segments : Map[String, SegmentRef]
   chunks : Map[String, String]
@@ -300,6 +303,7 @@ pub fn HierarchicalManifest::empty() -> Self
 pub fn HierarchicalManifest::new(base? : String) -> Self
 pub fn HierarchicalManifest::to_json(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) enum HttpMethod {
   Get
   Post
@@ -307,7 +311,7 @@ pub(all) enum HttpMethod {
   Delete
   Patch
   All
-} derive(Eq, @debug.Debug)
+}
 pub fn HttpMethod::equal(Self, Self) -> Bool
 pub fn HttpMethod::from_string(String) -> Self?
 pub fn HttpMethod::not_equal(Self, Self) -> Bool
@@ -316,7 +320,7 @@ pub fn HttpMethod::to_string(Self) -> String
 
 pub(all) struct PageConfig {
   mode : String?
-  revalidate : Int?
+  revalidate : Int32?
   title : String?
   description : String?
   layout : String?
@@ -345,16 +349,17 @@ pub(all) struct ParamInfo {
   catch_all : Bool
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RenderMode {
   Ssr
-  Isr(revalidate~ : Int)
+  Isr(revalidate~ : Int32)
   Spa
-} derive(Eq, @debug.Debug)
+}
 pub fn RenderMode::default() -> Self
 pub fn RenderMode::equal(Self, Self) -> Bool
 pub fn RenderMode::not_equal(Self, Self) -> Bool
 pub fn RenderMode::requires_server(Self) -> Bool
-pub fn RenderMode::revalidate_seconds(Self) -> Int?
+pub fn RenderMode::revalidate_seconds(Self) -> Int32?
 pub fn RenderMode::to_repr(Self) -> @debug.Repr
 
 pub(all) enum RouteEntry {

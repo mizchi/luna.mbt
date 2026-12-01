@@ -36,7 +36,7 @@ pub fn radiogroup_aria(aria_label? : String, aria_labelledby? : String) -> Array
 
 pub fn slider_aria(Double, Double, Double, Bool, aria_label? : String) -> Array[(String, String)]
 
-pub fn spinbutton_aria(Int, Int, Int, Bool, aria_label? : String) -> Array[(String, String)]
+pub fn spinbutton_aria(Int32, Int32, Int32, Bool, aria_label? : String) -> Array[(String, String)]
 
 pub fn switch_aria(Bool, Bool) -> Array[(String, String)]
 

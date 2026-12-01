@@ -77,7 +77,7 @@ extern "js" fn connect_and_wait_message(
 extern "js" fn connect_and_collect_messages(
   port : Int,
   expected_count : Int,
-) -> @js.Promise[Array[String]] =
+) -> @js.Promise[FixedArray[String]] =
   #| (port, expectedCount) => new Promise((resolve, reject) => {
   #|   const ws = new WebSocket(`ws://127.0.0.1:${port}`);
   #|   const messages = [];

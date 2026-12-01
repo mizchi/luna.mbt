@@ -27,7 +27,7 @@ pub(all) struct Frontmatter {
   ssr : Bool
   renderer : String?
   noindex : Bool
-  revalidate : Int?
+  revalidate : Int32?
   date : String?
   author : String?
   tags : Array[String]
@@ -37,19 +37,21 @@ pub(all) struct Frontmatter {
 }
 pub fn Frontmatter::default() -> Self
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct NavLink {
   text : String
   link : String
-} derive(ToJson, @json.FromJson)
-pub fn NavLink::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn NavLink::to_json(Self) -> Json
+}
+pub fn NavLink::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn NavLink::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct OutlineConfig {
-  level_min : Int
-  level_max : Int
-} derive(ToJson, @json.FromJson)
-pub fn OutlineConfig::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn OutlineConfig::to_json(Self) -> Json
+  level_min : Int32
+  level_max : Int32
+}
+pub fn OutlineConfig::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn OutlineConfig::to_json(Self) -> @json.Json
 
 // Type aliases
 

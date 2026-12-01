@@ -16,15 +16,15 @@ import {
 // Values
 pub fn analyze_routes(Array[SolRoutes]) -> Array[AnalyzedRoute]
 
-pub fn[T : ToJson] api_delete(String, async (PageProps) -> T) -> SolRoutes
+pub fn[T : @json.ToJson] api_delete(String, async (PageProps) -> T) -> SolRoutes
 
-pub fn[T : ToJson] api_get(String, async (PageProps) -> T) -> SolRoutes
+pub fn[T : @json.ToJson] api_get(String, async (PageProps) -> T) -> SolRoutes
 
-pub fn[T : ToJson] api_patch(String, async (PageProps) -> T) -> SolRoutes
+pub fn[T : @json.ToJson] api_patch(String, async (PageProps) -> T) -> SolRoutes
 
-pub fn[T : ToJson] api_post(String, async (PageProps) -> T) -> SolRoutes
+pub fn[T : @json.ToJson] api_post(String, async (PageProps) -> T) -> SolRoutes
 
-pub fn[T : ToJson] api_put(String, async (PageProps) -> T) -> SolRoutes
+pub fn[T : @json.ToJson] api_put(String, async (PageProps) -> T) -> SolRoutes
 
 pub fn assets(Array[SolRoutes], styles? : Array[String], scripts? : Array[String]) -> SolRoutes
 
@@ -36,7 +36,7 @@ pub fn combine_page_factories(Array[PageHandlerFactory]) -> PageHandlerFactory
 
 pub fn compile_sol_routes(Array[SolRoutes], base? : String) -> Array[CompiledSolRoute]
 
-pub fn error_response(String, status? : Int) -> ApiResponse
+pub fn error_response(String, status? : Int32) -> ApiResponse
 
 pub fn forbidden(message? : String) -> ApiResponse
 
@@ -50,13 +50,13 @@ pub fn null_api_factory() -> ApiHandlerFactory
 
 pub fn null_page_factory() -> PageHandlerFactory
 
-pub fn ok(Array[(String, Json)]) -> ApiResponse
+pub fn ok(Array[(String, @json.Json)]) -> ApiResponse
 
 pub fn optional(PageProps, String, String) -> String
 
 pub fn optional_query(PageProps, String, String) -> String
 
-pub fn page(String, async (PageProps) -> @static.ServerNode, title? : String, meta? : Array[(String, String)], revalidate? : Int?, cache? : CacheStrategy?, styles? : Array[String], scripts? : Array[String]) -> SolRoutes
+pub fn page(String, async (PageProps) -> @static.ServerNode, title? : String, meta? : Array[(String, String)], revalidate? : Int32?, cache? : CacheStrategy?, styles? : Array[String], scripts? : Array[String]) -> SolRoutes
 
 pub fn raw_delete(String, async (PageProps) -> @http.Response) -> SolRoutes
 
@@ -70,13 +70,13 @@ pub fn raw_put(String, async (PageProps) -> @http.Response) -> SolRoutes
 
 pub fn redirect_permanent_to(String) -> ApiResponse
 
-pub fn redirect_to(String, status? : Int) -> ApiResponse
+pub fn redirect_to(String, status? : Int32) -> ApiResponse
 
 pub fn register_mbtx_routes(@mars.Server, Array[MbtxRoute]) -> Unit
 
-pub fn[E] register_routes(@mars.Server, Array[@mizchi/luna/core/routes.Routes], (String, @mars.Context, RouteParams) -> @core.Node[E, String]?, (String, @mars.Context, RouteParams) -> Json?, config? : RouterConfig, title_prefix? : String, default_title? : String, default_head? : String, loader_url? : String, wc_loader_url? : String) -> Unit
+pub fn[E] register_routes(@mars.Server, Array[@mizchi/luna/core/routes.Routes], (String, @mars.Context, RouteParams) -> @core.Node[E, String]?, (String, @mars.Context, RouteParams) -> @json.Json?, config? : RouterConfig, title_prefix? : String, default_title? : String, default_head? : String, loader_url? : String, wc_loader_url? : String) -> Unit
 
-pub fn register_server_routes(@mars.Server, Array[@mizchi/luna/core/routes.Routes], (String, @mars.Context, RouteParams) -> @static.ServerNode?, (String, @mars.Context, RouteParams) -> Json?, config? : RouterConfig, title_prefix? : String, default_title? : String, default_head? : String, loader_url? : String, wc_loader_url? : String) -> Unit
+pub fn register_server_routes(@mars.Server, Array[@mizchi/luna/core/routes.Routes], (String, @mars.Context, RouteParams) -> @static.ServerNode?, (String, @mars.Context, RouteParams) -> @json.Json?, config? : RouterConfig, title_prefix? : String, default_title? : String, default_head? : String, loader_url? : String, wc_loader_url? : String) -> Unit
 
 pub fn register_sol_routes(@mars.Server, Array[SolRoutes], config? : RouterConfig) -> Unit
 
@@ -84,7 +84,7 @@ pub fn[E] render_fragment_response(@core.Node[E, String], String, Bool) -> Strin
 
 pub fn require(PageProps, String) -> Result[String, ApiResponse]
 
-pub fn require_int(PageProps, String) -> Result[Int, ApiResponse]
+pub fn require_int(PageProps, String) -> Result[Int32, ApiResponse]
 
 pub fn require_query(PageProps, String) -> Result[String, ApiResponse]
 
@@ -121,22 +121,23 @@ pub(all) struct AnalyzedRoute {
   reason : String
 }
 
-pub(all) struct ApiHandler(async (PageProps) -> Json)
+pub(all) struct ApiHandler(async (PageProps) -> @json.Json)
 
 pub(all) struct ApiHandlerFactory((@mizchi/astra/routes.RouteEntry) -> ApiHandler?)
 
 pub(all) enum ApiResponse {
-  Json(Json)
-  Redirect(String, Int)
+  Json(@json.Json)
+  Redirect(String, Int32)
   NotFound(String)
-  Error(String, Int)
+  Error(String, Int32)
 }
-pub fn ApiResponse::to_json(Self) -> Json
+pub fn ApiResponse::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) enum CacheStrategy {
   AlwaysFetch
   StaleWhileRevalidate
-} derive(Eq, @debug.Debug)
+}
 pub fn CacheStrategy::default() -> Self
 pub fn CacheStrategy::equal(Self, Self) -> Bool
 pub fn CacheStrategy::not_equal(Self, Self) -> Bool
@@ -175,7 +176,7 @@ pub struct CompiledSolRoute {
   title : String
   meta : Array[(String, String)]
   catch_all : CatchAllInfo?
-  revalidate : Int?
+  revalidate : Int32?
   cache_strategy : CacheStrategy
   rendered_meta : String
   styles : Array[String]
@@ -213,7 +214,7 @@ pub struct PageProps {
   // private fields
 }
 pub async fn[T : @json.FromJson] PageProps::body_as(Self) -> Result[T, ApiResponse]
-pub async fn PageProps::body_json(Self) -> Json?
+pub async fn PageProps::body_json(Self) -> @json.Json?
 pub fn PageProps::cookie(Self, String) -> String?
 pub fn PageProps::from_ctx_with_params(@mars.Context, RouteParams) -> Self
 pub fn PageProps::get_param(Self, String) -> String?
@@ -221,12 +222,12 @@ pub fn PageProps::get_pathname_group(Self, String) -> String?
 pub fn PageProps::get_query(Self, String) -> String?
 pub fn PageProps::get_search_group(Self, String) -> String?
 pub fn PageProps::header(Self, String) -> String?
-pub fn PageProps::html(Self, String, status? : Int) -> Unit
+pub fn PageProps::html(Self, String, status? : Int32) -> Unit
 pub fn PageProps::path(Self) -> String
 pub fn PageProps::raw_header(Self, String) -> String?
 pub fn PageProps::set_header(Self, String, String) -> Unit
-pub fn PageProps::set_status(Self, Int) -> Unit
-pub fn PageProps::text(Self, String, status? : Int) -> Unit
+pub fn PageProps::set_status(Self, Int32) -> Unit
+pub fn PageProps::text(Self, String, status? : Int32) -> Unit
 
 pub(all) struct RawHandler(async (PageProps) -> @http.Response)
 
@@ -242,17 +243,19 @@ pub struct RouteManifestEntry {
   match_kind : RouteManifestMatchKind
   param_names : Array[String]
 }
-pub fn RouteManifestEntry::to_json(Self) -> Json
+pub fn RouteManifestEntry::to_json(Self) -> @json.Json
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RouteManifestMatchKind {
   Exact
   Pattern
   Prefix
-} derive(Eq, @debug.Debug)
+}
 pub fn RouteManifestMatchKind::equal(Self, Self) -> Bool
 pub fn RouteManifestMatchKind::not_equal(Self, Self) -> Bool
 pub fn RouteManifestMatchKind::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RouteManifestMethod {
   Any
   Get
@@ -260,18 +263,19 @@ pub(all) enum RouteManifestMethod {
   Put
   Delete
   Patch
-} derive(Eq, @debug.Debug)
+}
 pub fn RouteManifestMethod::equal(Self, Self) -> Bool
 pub fn RouteManifestMethod::not_equal(Self, Self) -> Bool
 pub fn RouteManifestMethod::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RouteManifestOwner {
   SolPage
   SolApi
   Raw
   StaticAsset
   Reserved
-} derive(Eq, @debug.Debug)
+}
 pub fn RouteManifestOwner::equal(Self, Self) -> Bool
 pub fn RouteManifestOwner::not_equal(Self, Self) -> Bool
 pub fn RouteManifestOwner::to_repr(Self) -> @debug.Repr
@@ -279,10 +283,10 @@ pub fn RouteManifestOwner::to_repr(Self) -> @debug.Repr
 pub struct RouteOwnershipManifest {
   entries : Array[RouteManifestEntry]
 }
-pub fn RouteOwnershipManifest::api_client_manifest_json(Self) -> Json
+pub fn RouteOwnershipManifest::api_client_manifest_json(Self) -> @json.Json
 pub fn RouteOwnershipManifest::api_client_typescript(Self) -> String
 pub fn RouteOwnershipManifest::match_path(Self, String, http_method? : RouteManifestMethod) -> RouteManifestEntry?
-pub fn RouteOwnershipManifest::to_json(Self) -> Json
+pub fn RouteOwnershipManifest::to_json(Self) -> @json.Json
 
 pub struct RouteParams {
   params : Array[(String, String)]
@@ -298,7 +302,7 @@ pub fn RouteParams::get_search_group(Self, String) -> String?
 pub fn RouteParams::optional(Self, String, String) -> String
 pub fn RouteParams::optional_query(Self, String, String) -> String
 pub fn RouteParams::require(Self, String) -> Result[String, ApiResponse]
-pub fn RouteParams::require_int(Self, String) -> Result[Int, ApiResponse]
+pub fn RouteParams::require_int(Self, String) -> Result[Int32, ApiResponse]
 pub fn RouteParams::require_query(Self, String) -> Result[String, ApiResponse]
 
 pub struct RouterConfig {
@@ -339,8 +343,8 @@ pub fn RouterConfig::with_wc_loader_url(Self, String) -> Self
 
 pub(all) struct ServerIslandDef {
   id : String
-  render : async (Json) -> @static.ServerNode
-  revalidate : Int?
+  render : async (@json.Json) -> @static.ServerNode
+  revalidate : Int32?
 }
 
 pub(all) struct ServerIslandRegistry {
@@ -351,6 +355,7 @@ pub fn ServerIslandRegistry::is_empty(Self) -> Bool
 pub fn ServerIslandRegistry::new() -> Self
 pub fn ServerIslandRegistry::register(Self, ServerIslandDef) -> Unit
 
+#derive(Eq, @debug.Debug)
 pub enum SolRouteKind {
   Page
   GetApi
@@ -363,13 +368,13 @@ pub enum SolRouteKind {
   RawPut
   RawDelete
   RawPatch
-} derive(Eq, @debug.Debug)
+}
 pub fn SolRouteKind::equal(Self, Self) -> Bool
 pub fn SolRouteKind::not_equal(Self, Self) -> Bool
 pub fn SolRouteKind::to_repr(Self) -> @debug.Repr
 
 pub(all) enum SolRoutes {
-  Page(path~ : String, handler~ : PageHandler, title~ : String, meta~ : Array[(String, String)], revalidate~ : Int?, cache~ : CacheStrategy?)
+  Page(path~ : String, handler~ : PageHandler, title~ : String, meta~ : Array[(String, String)], revalidate~ : Int32?, cache~ : CacheStrategy?)
   Layout(segment~ : String, layout~ : (PageProps, @static.ServerNode) -> @static.ServerNode raise, children~ : Array[SolRoutes])
   Get(path~ : String, handler~ : ApiHandler)
   Post(path~ : String, handler~ : ApiHandler)

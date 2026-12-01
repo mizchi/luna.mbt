@@ -15,13 +15,13 @@ pub fn render_to_stream_collecting_async(@core.Node[Unit, String], StreamWriter)
 
 pub async fn render_to_stream_with_async(@core.Node[Unit, String], StreamWriter) -> Unit
 
-pub fn stream_async_replacement(Int, StreamWriter, (StreamWriter) -> Unit) -> Unit
+pub fn stream_async_replacement(Int32, StreamWriter, (StreamWriter) -> Unit) -> Unit
 
 // Errors
 
 // Types and methods
 pub(all) struct AsyncBoundary {
-  id : Int
+  id : Int32
   async_node : @core.VAsync[Unit, String]
 }
 

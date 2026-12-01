@@ -4,6 +4,7 @@ package "mizchi/sol/builder_pool"
 import {
   "mizchi/astra",
   "mizchi/sol/builder",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -11,7 +12,7 @@ pub fn pages_from_json(String) -> Array[@astra.PageMeta]
 
 pub fn pages_to_json(Array[@astra.PageMeta]) -> String
 
-pub async fn run_parallel_build(@astra.SsgConfig, Array[@astra.PageMeta], Array[@astra.SidebarGroup], String, String, num_workers? : Int) -> Array[PageJobResult]
+pub async fn run_parallel_build(@astra.SsgConfig, Array[@astra.PageMeta], Array[@astra.SidebarGroup], String, String, num_workers? : Int32) -> Array[PageJobResult]
 
 pub fn sidebar_from_json(String) -> Array[@astra.SidebarGroup]
 
@@ -27,7 +28,7 @@ pub fn start_worker() -> Unit
 
 // Types and methods
 pub(all) struct PageJobResult {
-  page_index : Int
+  page_index : Int32
   url_path : String
   success : Bool
   error : String?
@@ -42,7 +43,7 @@ pub(all) struct WorkerInitData {
   sidebar_json : String
   cwd : String
 }
-pub fn WorkerInitData::from_json(Json) -> Self?
+pub fn WorkerInitData::from_json(@json.Json) -> Self?
 pub fn WorkerInitData::to_json_string(Self) -> String
 
 // Type aliases

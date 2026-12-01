@@ -10,18 +10,19 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct StatInfo {
   is_file : Bool
   is_directory : Bool
   mtime_ms : Float
-  size : Int
-} derive(Eq, @debug.Debug)
+  size : Int32
+}
 pub fn StatInfo::equal(Self, Self) -> Bool
 pub fn StatInfo::isDirectory(Self) -> Bool
 pub fn StatInfo::isFile(Self) -> Bool
 pub fn StatInfo::mtime_ms(Self) -> Float
 pub fn StatInfo::not_equal(Self, Self) -> Bool
-pub fn StatInfo::size(Self) -> Int
+pub fn StatInfo::size(Self) -> Int32
 pub fn StatInfo::to_repr(Self) -> @debug.Repr
 pub impl FileStat for StatInfo
 
@@ -32,7 +33,7 @@ pub(open) trait FileStat {
   fn isFile(Self) -> Bool
   fn isDirectory(Self) -> Bool
   fn mtime_ms(Self) -> Float
-  fn size(Self) -> Int
+  fn size(Self) -> Int32
 }
 
 pub(open) trait FileSystem {

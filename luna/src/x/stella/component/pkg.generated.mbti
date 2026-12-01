@@ -10,7 +10,7 @@ pub fn attr_bool(String, default? : Bool) -> AttrDef
 
 pub fn attr_float(String, default? : Double) -> AttrDef
 
-pub fn attr_int(String, default? : Int) -> AttrDef
+pub fn attr_int(String, default? : Int32) -> AttrDef
 
 pub fn attr_string(String, default? : String) -> AttrDef
 
@@ -38,13 +38,13 @@ pub fn generate_component_js(ComponentMeta, String) -> String
 
 pub fn js_signal_get_bool(@js_core.Any) -> Bool
 
-pub fn js_signal_get_int(@js_core.Any) -> Int
+pub fn js_signal_get_int(@js_core.Any) -> Int32
 
 pub fn js_signal_get_string(@js_core.Any) -> String
 
 pub fn js_signal_set_bool(@js_core.Any, Bool) -> Unit
 
-pub fn js_signal_set_int(@js_core.Any, Int) -> Unit
+pub fn js_signal_set_int(@js_core.Any, Int32) -> Unit
 
 pub fn js_signal_set_string(@js_core.Any, String) -> Unit
 
@@ -62,7 +62,7 @@ pub fn AttrDef::with_reflect(Self) -> Self
 
 pub enum AttrType {
   String(default~ : String)
-  Int(default~ : Int)
+  Int(default~ : Int32)
   Float(default~ : Double)
   Bool(default~ : Bool)
 }
@@ -91,12 +91,12 @@ pub fn JsSignalBool::subscribe(Self, () -> Unit) -> () -> Unit
 pub struct JsSignalInt {
   raw : @js_core.Any
 }
-pub fn JsSignalInt::get(Self) -> Int
+pub fn JsSignalInt::get(Self) -> Int32
 pub fn JsSignalInt::new(@js_core.Any) -> Self
 pub fn JsSignalInt::raw(Self) -> @js_core.Any
-pub fn JsSignalInt::set(Self, Int) -> Unit
+pub fn JsSignalInt::set(Self, Int32) -> Unit
 pub fn JsSignalInt::subscribe(Self, () -> Unit) -> () -> Unit
-pub fn JsSignalInt::update(Self, (Int) -> Int) -> Unit
+pub fn JsSignalInt::update(Self, (Int32) -> Int32) -> Unit
 
 pub struct JsSignalString {
   raw : @js_core.Any
@@ -107,11 +107,12 @@ pub fn JsSignalString::raw(Self) -> @js_core.Any
 pub fn JsSignalString::set(Self, String) -> Unit
 pub fn JsSignalString::subscribe(Self, () -> Unit) -> () -> Unit
 
+#derive(Eq)
 pub enum ShadowMode {
   Open
   Closed
   None
-} derive(Eq)
+}
 pub fn ShadowMode::equal(Self, Self) -> Bool
 pub fn ShadowMode::not_equal(Self, Self) -> Bool
 

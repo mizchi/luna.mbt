@@ -79,7 +79,7 @@ pub impl @env.FileSystem for MemFSAdapter with fn mkdir_sync(
 
 ///|
 pub impl @env.FileSystem for MemFSAdapter with fn readdir_sync(self, path) {
-  @js.throwable(fn() { self.fs.readdirSync(path) })
+  @js.throwable(fn() { Array::from_fixed_array(memfs_readdir(self.fs, path)) })
 }
 
 ///|
@@ -134,6 +134,11 @@ pub impl @env.FileSystem for MemFSAdapter with fn stat_sync(self, path) {
 // ============================================================
 
 ///|
+fn memfs_readdir(fs : @memfs.MemFS, path : String) -> FixedArray[String] {
+  fs.as_any()._call("readdirSync", [@js.any(path)]).cast()
+}
+
+///|
 /// Recursive copy implementation for memfs (which lacks cpSync)
 fn copy_recursive(
   fs : @memfs.MemFS,
@@ -157,7 +162,7 @@ fn copy_recursive(
       fs.mkdirSync(dest, recursive=true)
     }
     // Copy all entries
-    let entries = fs.readdirSync(src)
+    let entries = memfs_readdir(fs, src)
     for entry in entries {
       let src_path = join_path(src, entry)
       let dest_path = join_path(dest, entry)

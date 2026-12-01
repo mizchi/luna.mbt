@@ -3,14 +3,15 @@ package "mizchi/sol/internal/js_any"
 
 import {
   "mizchi/js_core",
+  "moonbitlang/core/json",
 }
 
 // Values
-pub fn any_to_json(@js_core.Any) -> Json?
+pub fn any_to_json(@js_core.Any) -> @json.Json?
 
 pub fn json_obj(Array[(String, @js_core.Any)]) -> @js_core.Any
 
-pub fn json_to_any(Json) -> @js_core.Any
+pub fn json_to_any(@json.Json) -> @js_core.Any
 
 pub fn object_get_string(@js_core.Any, String) -> String?
 

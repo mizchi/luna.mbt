@@ -48,24 +48,26 @@ pub fn write_routes_json(@astra.BuildContext) -> Unit
 // Errors
 
 // Types and methods
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct CssManifestEntry {
   css : String
-  size : Int
-} derive(ToJson, @json.FromJson)
-pub fn CssManifestEntry::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn CssManifestEntry::to_json(Self) -> Json
+  size : Int32
+}
+pub fn CssManifestEntry::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CssManifestEntry::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct CssSplitManifest {
   entries : Map[String, CssManifestEntry]
   shared_css : String
-  shared_size : Int
-} derive(ToJson, @json.FromJson)
-pub fn CssSplitManifest::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn CssSplitManifest::to_json(Self) -> Json
+  shared_size : Int32
+}
+pub fn CssSplitManifest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CssSplitManifest::to_json(Self) -> @json.Json
 
 pub struct ParallelCssConfig {
-  max_workers : Int
-  timeout_ms : Int
+  max_workers : Int32
+  timeout_ms : Int32
 }
 pub fn ParallelCssConfig::default() -> Self
 

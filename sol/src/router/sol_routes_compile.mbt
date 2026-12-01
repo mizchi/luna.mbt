@@ -88,7 +88,7 @@ fn render_meta_tags(meta : Array[(String, String)]) -> String {
 /// Compile SolRoutes to optimized format
 pub fn compile_sol_routes(
   routes : Array[SolRoutes],
-  base? : String = "",
+  base~ : String = "",
 ) -> Array[CompiledSolRoute] {
   let result : Array[CompiledSolRoute] = []
   compile_sol_routes_inner(routes, base, [], [], [], [], result)

@@ -12,7 +12,7 @@ pub fn accordion_demo_ssr(Array[AccordionDemoItem]) -> String
 
 pub fn accordion_demo_ssr_from_json(String) -> String
 
-pub fn extract_description(Array[@mizchi/astra/content/markdown.MdNode], max_length? : Int) -> String?
+pub fn extract_description(Array[@mizchi/astra/content/markdown.MdNode], max_length? : Int32) -> String?
 
 pub fn extract_toc(Array[@mizchi/astra/content/markdown.MdNode]) -> Array[@toc.TocItem]
 
@@ -41,12 +41,13 @@ pub fn parse_markdown_native(String) -> (@frontmatter.Frontmatter, Array[@mizchi
 // Errors
 
 // Types and methods
+#derive(Eq)
 pub struct AccordionDemoItem {
   id : String
   title : String
   content : String
   open : Bool
-} derive(Eq)
+}
 pub fn AccordionDemoItem::equal(Self, Self) -> Bool
 pub fn AccordionDemoItem::not_equal(Self, Self) -> Bool
 

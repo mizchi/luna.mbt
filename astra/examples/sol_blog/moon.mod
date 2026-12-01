@@ -9,9 +9,9 @@ import {
   "mizchi/luna@0.26.0",
   "mizchi/mars@0.3.13",
   "mizchi/signals@0.6.6",
-  "mizchi/js@0.13.0",
+  "mizchi/js@0.13.1",
   "mizchi/npm_typed@0.1.18",
-  "moonbitlang/async@0.22.5",
+  "moonbitlang/async@0.22.11",
 }
 
 source = "app"

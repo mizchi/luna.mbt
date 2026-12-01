@@ -18,9 +18,13 @@ pub fn flip(@dom.Element, Rect, duration? : Double, delay? : Double, easing? : (
 
 pub fn flip_frames(Rect, Rect, String) -> Array[Keyframe]
 
+pub fn flip_frames_js(Rect, Rect, String) -> FixedArray[Keyframe]
+
 pub fn measure(@dom.Element) -> Rect
 
 pub fn play(@dom.Element, Array[Keyframe], Options, respect_reduced_motion? : Bool) -> Animation
+
+pub fn play_js(@dom.Element, FixedArray[Keyframe], Options, respect_reduced_motion? : Bool) -> Animation
 
 // Errors
 
@@ -52,12 +56,13 @@ pub fn Keyframe::set(Self, @css.Property, String) -> Self
 pub type Options
 pub fn Options::new(duration? : Double, delay? : Double, easing? : String, fill? : Fill) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Rect {
   left : Double
   top : Double
   width : Double
   height : Double
-} derive(Eq, @debug.Debug)
+}
 pub fn Rect::equal(Self, Self) -> Bool
 pub fn Rect::not_equal(Self, Self) -> Bool
 pub fn Rect::to_repr(Self) -> @debug.Repr

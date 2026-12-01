@@ -7,7 +7,7 @@ import {
   // playwright's lower bound still selects a legacy moon.mod.json archive.
   "mizchi/webdriver@0.2.7",
   "moonbitlang/regexp@0.3.6",
-  "moonbitlang/async@0.22.5",
+  "moonbitlang/async@0.22.11",
 }
 
 source = "src"

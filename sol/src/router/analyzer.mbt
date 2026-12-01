@@ -159,7 +159,10 @@ fn analyze_routes_inner(
 
 ///|
 /// Classify a page route as static or dynamic
-fn classify_page_route(path : String, revalidate : Int?) -> (RouteKind, String) {
+fn classify_page_route(
+  path : String,
+  revalidate : Int32?,
+) -> (RouteKind, String) {
   // ISR routes are dynamic (need worker for revalidation)
   if revalidate is Some(_) {
     return (RouteKind::Dynamic, "ISR enabled (revalidate)")

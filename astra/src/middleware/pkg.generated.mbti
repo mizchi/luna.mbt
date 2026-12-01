@@ -28,7 +28,7 @@ pub fn Middleware::render_url(Self, String) -> RenderedResponse
 pub async fn Middleware::render_url_async(Self, String) -> RenderedResponse
 
 pub(all) struct RenderedResponse {
-  status : Int
+  status : Int32
   body : String
   content_type : String
 }

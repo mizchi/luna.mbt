@@ -11,7 +11,7 @@ export type Attr = {
 export const ssrText = api.ssrText as (value: string) => unknown;
 export const ssrTextDyn = api.ssrTextDyn as (getter: () => string) => unknown;
 export const ssrFragment = api.ssrFragment as (children: unknown[]) => unknown;
-export const ssrElement = api.ssrElement as (
+export const ssrElement = api.ssrElement as unknown as (
   tag: string,
   attrs: Attr[],
   children: unknown[],

@@ -148,7 +148,7 @@ fn chars_range_to_string(chars : Array[Char], start : Int, end : Int) -> String 
   if start < 0 || end < start || end > chars.length() {
     return ""
   }
-  let buf = StringBuilder(size_hint=end - start)
+  let buf = StringBuilder(capacity=end - start)
   for i in start..<end {
     buf.write_char(chars[i])
   }

@@ -30,19 +30,19 @@ pub fn schedule_revalidation(String) -> Unit
 
 // Types and methods
 pub(all) enum CDNCacheStrategy {
-  CdnSwr(Int)
-  Hybrid(Int, Int)
+  CdnSwr(Int32)
+  Hybrid(Int32, Int32)
   AppIsr
 }
-pub fn CDNCacheStrategy::cache_control(Self, Int) -> String
+pub fn CDNCacheStrategy::cache_control(Self, Int32) -> String
 pub fn CDNCacheStrategy::header_value(Self) -> String
 
 pub struct CacheEntry {
   html : String
   generated_at : Int64
-  revalidate : Int
+  revalidate : Int32
 }
-pub fn CacheEntry::new(String, Int64, Int) -> Self
+pub fn CacheEntry::new(String, Int64, Int32) -> Self
 
 pub enum CacheStatus {
   Fresh
@@ -52,7 +52,7 @@ pub enum CacheStatus {
 
 pub struct ISRConfig {
   enabled : Bool
-  default_revalidate : Int
+  default_revalidate : Int32
 }
 pub fn ISRConfig::default() -> Self
 
