@@ -44,6 +44,18 @@ test "parse function with type (method)" {
 }
 
 ///|
+test "parse method on a qualified type" {
+  let source =
+    #|package "example/module"
+    #|
+    #|pub fn @model.User::display_name(@model.User) -> String
+  let funcs = @parser.parse_pub_funcs(source, "qualified.mbti")
+  assert_eq(funcs.length(), 1)
+  assert_eq(funcs[0].name, "display_name")
+  assert_eq(funcs[0].type_name, Some("@model.User"))
+}
+
+///|
 test "parse multiple methods on same type" {
   let content =
     #|package "test"

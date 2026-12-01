@@ -57,7 +57,13 @@ pub fn parse_pub_funcs(
       Func(func_sig) => {
         let name = func_sig.name.name
         let type_name : String? = match func_sig.type_name {
-          Some(tn) => Some(tn.name)
+          Some(tn) =>
+            Some(
+              match tn.name {
+                Ident(name~) => name
+                Dot(pkg~, id~) => "@\{pkg}.\{id}"
+              },
+            )
           None => None
         }
         funcs.push({ name, type_name, })
