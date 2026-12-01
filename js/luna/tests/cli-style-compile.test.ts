@@ -3,6 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, readdirSync, copyFileSync, cpSync
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 import { compileStyles, compileStyleDirectory } from "../src/css/compile.js";
 import { extractFromContent, generateCSS } from "../src/css/extract.js";
 
@@ -118,8 +119,11 @@ describe("static style compilation", () => {
       if (mode === "runtime") cpSync(input, out, { recursive: true });
       else compileStyleDirectory(input, { outputDir: out, cssPackage: "tests/style-modes/css" });
       execFileSync("moon", ["build", "--target", "js", "--release", "app"], { cwd: out, stdio: "pipe" });
-      const code = readFileSync(join(out, "_build/js/release/build/app/app.js"), "utf8");
-      const value = execFileSync(process.execPath, ["--input-type=module", "-e", `const m = await import(${JSON.stringify(`data:text/javascript;base64,${Buffer.from(code).toString("base64")}`)}); console.log(m.result());`], {encoding: "utf8"}).trim();
+      const artifact = join(out, "_build/js/release/build/app/app.js");
+      const code = readFileSync(artifact, "utf8");
+      const entry = join(out, "run.mjs");
+      writeFileSync(entry, `import { result } from ${JSON.stringify(pathToFileURL(artifact).href)}; console.log(result());\n`);
+      const value = execFileSync(process.execPath, [entry], { encoding: "utf8" }).trim();
       outputs.push({ value, code });
     }
     expect(outputs[1].value).toBe(outputs[0].value);

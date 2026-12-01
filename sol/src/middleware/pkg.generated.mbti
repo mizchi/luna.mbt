@@ -73,14 +73,14 @@ pub struct CorsConfig {
   allowed_headers : Array[String]
   exposed_headers : Array[String]
   credentials : Bool
-  max_age : Int?
+  max_age : Int32?
 }
 pub fn CorsConfig::default() -> Self
 pub fn CorsConfig::strict() -> Self
 pub fn CorsConfig::with_allowed_headers(Self, Array[String]) -> Self
 pub fn CorsConfig::with_credentials(Self) -> Self
 pub fn CorsConfig::with_exposed_headers(Self, Array[String]) -> Self
-pub fn CorsConfig::with_max_age(Self, Int) -> Self
+pub fn CorsConfig::with_max_age(Self, Int32) -> Self
 pub fn CorsConfig::with_methods(Self, Array[String]) -> Self
 pub fn CorsConfig::with_origin(Self, CorsOrigin) -> Self
 pub fn CorsConfig::with_origin_single(Self, String) -> Self

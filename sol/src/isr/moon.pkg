@@ -4,7 +4,6 @@ import {
   "mizchi/js_core" @js,
   "mizchi/npm_typed/hono",
   "mizchi/x/fs" @x_fs,
-  "moonbitlang/async/io",
 }
 
 import {

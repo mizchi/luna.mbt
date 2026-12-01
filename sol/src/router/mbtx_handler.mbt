@@ -45,7 +45,7 @@ pub fn register_mbtx_routes(app : App, routes : Array[MbtxRoute]) -> Unit {
 ///|
 /// Result from mbtx execution
 priv struct MbtxResponse {
-  status : Int
+  status : Int32
   content_type : String
   body : String
 }

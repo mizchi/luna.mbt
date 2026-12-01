@@ -15,13 +15,13 @@ pub fn[K : ActionKey] action_id(K) -> String
 
 pub fn[K : ActionKey] action_url(K) -> String
 
-pub fn[Req : ToJson, Res : @json.FromJson] create_typed_action_invoker_key(TypedActionKey[Req, Res], options? : ActionOptions) -> (Req, (TypedActionResponse[Res]) -> Unit) -> Unit
+pub fn[Req : @json.ToJson, Res : @json.FromJson] create_typed_action_invoker_key(TypedActionKey[Req, Res], options? : ActionOptions) -> (Req, (TypedActionResponse[Res]) -> Unit) -> Unit
 
 pub fn[T : @json.FromJson] decode_action_body(String) -> T?
 
 pub fn[T : @json.FromJson] decode_action_form_urlencoded(String) -> T?
 
-pub fn[Req : ToJson, Res : @json.FromJson] invoke_typed_action_key(TypedActionKey[Req, Res], Req, (TypedActionResponse[Res]) -> Unit, options? : ActionOptions) -> Unit
+pub fn[Req : @json.ToJson, Res : @json.FromJson] invoke_typed_action_key(TypedActionKey[Req, Res], Req, (TypedActionResponse[Res]) -> Unit, options? : ActionOptions) -> Unit
 
 pub fn register_actions(@mars.Server, ActionRegistry) -> Unit
 
@@ -70,13 +70,14 @@ pub struct ActionOptions {
 }
 pub fn ActionOptions::default() -> Self
 
+#derive(Eq, @debug.Debug)
 pub enum ActionPhase {
   Idle
   Pending
   Succeeded
   Failed
   Redirecting
-} derive(Eq, @debug.Debug)
+}
 pub fn ActionPhase::equal(Self, Self) -> Bool
 pub fn ActionPhase::not_equal(Self, Self) -> Bool
 pub fn ActionPhase::to_repr(Self) -> @debug.Repr
@@ -97,7 +98,7 @@ pub struct ActionResult {
 pub fn ActionResult::bad_request(String) -> Self
 pub fn ActionResult::forbidden(message? : String) -> Self
 pub fn ActionResult::http_redirect(String) -> Self
-pub fn[T : ToJson] ActionResult::json(T) -> Self
+pub fn[T : @json.ToJson] ActionResult::json(T) -> Self
 pub fn ActionResult::not_found(message? : String) -> Self
 pub fn ActionResult::redirect(String) -> Self
 pub fn ActionResult::server_error(message? : String) -> Self

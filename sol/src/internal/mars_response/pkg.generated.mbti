@@ -3,14 +3,15 @@ package "mizchi/sol/internal/mars_response"
 
 import {
   "mizchi/mars",
+  "moonbitlang/core/json",
 }
 
 // Values
 pub fn send_internal_error(@mars.Context, message? : String) -> Unit
 
-pub fn send_json(@mars.Context, Json, status? : Int) -> Unit
+pub fn send_json(@mars.Context, @json.Json, status? : Int32) -> Unit
 
-pub fn send_json_error(@mars.Context, String, status? : Int) -> Unit
+pub fn send_json_error(@mars.Context, String, status? : Int32) -> Unit
 
 // Errors
 

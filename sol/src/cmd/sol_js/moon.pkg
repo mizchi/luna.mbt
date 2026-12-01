@@ -4,7 +4,6 @@
 import {
   "mizchi/sol/cli",
   "mizchi/x/sys",
-  "moonbitlang/async",
 }
 
 supported_targets = "js"

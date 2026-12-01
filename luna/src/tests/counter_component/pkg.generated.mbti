@@ -7,11 +7,11 @@ import {
 }
 
 // Values
-pub fn render_counter(@signals.Signal[Int], @core.EventHandler[Unit], @core.EventHandler[Unit]) -> @core.Node[Unit, String]
+pub fn render_counter(@signals.Signal[Int32], @core.EventHandler[Unit], @core.EventHandler[Unit]) -> @core.Node[Unit, String]
 
-pub fn render_counter_html(Int) -> String
+pub fn render_counter_html(Int32) -> String
 
-pub fn serialize_state(Int) -> String
+pub fn serialize_state(Int32) -> String
 
 // Errors
 

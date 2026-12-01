@@ -18,24 +18,27 @@ pub let wc_counter_css : String
 // Errors
 
 // Types and methods
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct ContactFormProps {
   initial_name : String
   initial_email : String
-} derive(ToJson, @json.FromJson)
-pub fn ContactFormProps::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn ContactFormProps::to_json(Self) -> Json
+}
+pub fn ContactFormProps::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn ContactFormProps::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct CounterProps {
-  initial_count : Int
-} derive(ToJson, @json.FromJson)
-pub fn CounterProps::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn CounterProps::to_json(Self) -> Json
+  initial_count : Int32
+}
+pub fn CounterProps::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CounterProps::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct WcCounterProps {
-  initial_count : Int
-} derive(ToJson, @json.FromJson)
-pub fn WcCounterProps::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn WcCounterProps::to_json(Self) -> Json
+  initial_count : Int32
+}
+pub fn WcCounterProps::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn WcCounterProps::to_json(Self) -> @json.Json
 
 // Type aliases
 

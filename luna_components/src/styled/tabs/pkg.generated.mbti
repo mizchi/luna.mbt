@@ -10,7 +10,7 @@ import {
 // Values
 pub fn tab_item(String, String, Array[@core.Node[@js_core.Any, String]]) -> TabItem
 
-pub fn tabs(Array[TabItem], @signals.Signal[Int], aria_label? : String, class? : String) -> @core.Node[@js_core.Any, String]
+pub fn tabs(Array[TabItem], @signals.Signal[Int32], aria_label? : String, class? : String) -> @core.Node[@js_core.Any, String]
 
 pub fn tabs_css() -> String
 

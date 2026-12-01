@@ -30,7 +30,11 @@ pub fn create_deferred() -> (JsResource, (Any) -> Unit, (String) -> Unit)
 
 pub fn create_element(String, Array[(String, @mizchi/luna/dom.AttrValue)], Array[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
 
+pub fn create_element_js(String, FixedArray[(String, @mizchi/luna/dom.AttrValue)], FixedArray[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
+
 pub fn create_element_ns(String, String, Array[(String, @mizchi/luna/dom.AttrValue)], Array[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
+
+pub fn create_element_ns_js(String, String, FixedArray[(String, @mizchi/luna/dom.AttrValue)], FixedArray[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
 
 pub fn create_memo(() -> Any) -> () -> Any
 
@@ -39,6 +43,8 @@ pub fn create_resource(((Any) -> Unit, (String) -> Unit) -> Unit) -> JsResource
 pub fn create_root((() -> Unit) -> Any) -> Any
 
 pub fn create_router(Array[@routes.Routes], base? : String) -> BrowserRouter
+
+pub fn create_router_js(FixedArray[@routes.Routes], base? : String) -> BrowserRouter
 
 pub fn create_signal(Any) -> @signals.Signal[Any]
 
@@ -52,7 +58,13 @@ pub fn for_each(() -> Array[Any], (Any, Int32) -> @mizchi/luna/dom.DomNode) -> @
 
 pub fn for_each_indexed(() -> Array[Any], (Any, () -> Int32) -> @mizchi/luna/dom.DomNode) -> @mizchi/luna/dom.DomNode
 
+pub fn for_each_indexed_js(() -> FixedArray[Any], (Any, () -> Int32) -> @mizchi/luna/dom.DomNode) -> @mizchi/luna/dom.DomNode
+
+pub fn for_each_js(() -> FixedArray[Any], (Any, Int32) -> @mizchi/luna/dom.DomNode) -> @mizchi/luna/dom.DomNode
+
 pub fn fragment(Array[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
+
+pub fn fragment_js(FixedArray[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
 
 pub fn get(@signals.Signal[Any]) -> Any
 
@@ -62,7 +74,11 @@ pub fn has_owner() -> Bool
 
 pub fn jsx(String, Array[(String, @mizchi/luna/dom.AttrValue)], Array[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
 
+pub fn jsx_js(String, FixedArray[(String, @mizchi/luna/dom.AttrValue)], FixedArray[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
+
 pub fn jsxs(String, Array[(String, @mizchi/luna/dom.AttrValue)], Array[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
+
+pub fn jsxs_js(String, FixedArray[(String, @mizchi/luna/dom.AttrValue)], FixedArray[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
 
 pub fn loading(() -> Bool, () -> @mizchi/luna/dom.DomNode, () -> @mizchi/luna/dom.DomNode) -> @mizchi/luna/dom.DomNode
 
@@ -80,11 +96,19 @@ pub fn peek(@signals.Signal[Any]) -> Any
 
 pub fn portal_to_body(Array[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
 
+pub fn portal_to_body_js(FixedArray[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
+
 pub fn portal_to_element_with_shadow(@mizchi/js_browser/dom.Element, Array[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
+
+pub fn portal_to_element_with_shadow_js(@mizchi/js_browser/dom.Element, FixedArray[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
 
 pub fn portal_to_selector(String, Array[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
 
+pub fn portal_to_selector_js(String, FixedArray[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
+
 pub fn portal_with_shadow(Array[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
+
+pub fn portal_with_shadow_js(FixedArray[@mizchi/luna/dom.DomNode]) -> @mizchi/luna/dom.DomNode
 
 pub fn provide(JsContext, Any, () -> Any) -> Any
 
@@ -120,6 +144,8 @@ pub fn route_page(String, String) -> @routes.Routes
 
 pub fn route_page_full(String, String, String, Array[(String, String)]) -> @routes.Routes
 
+pub fn route_page_full_js(String, String, String, FixedArray[(String, String)]) -> @routes.Routes
+
 pub fn route_page_titled(String, String, String) -> @routes.Routes
 
 pub fn router_dispose(BrowserRouter) -> Unit
@@ -144,7 +170,11 @@ pub fn show(() -> Bool, () -> @mizchi/luna/dom.DomNode) -> @mizchi/luna/dom.DomN
 
 pub fn ssr_element(String, Array[(String, @mizchi/luna/dom.AttrValue)], Array[@core.Node[@js_core.Any, String]]) -> @core.Node[@js_core.Any, String]
 
+pub fn ssr_element_js(String, FixedArray[(String, @mizchi/luna/dom.AttrValue)], FixedArray[@core.Node[@js_core.Any, String]]) -> @core.Node[@js_core.Any, String]
+
 pub fn ssr_fragment(Array[@core.Node[@js_core.Any, String]]) -> @core.Node[@js_core.Any, String]
+
+pub fn ssr_fragment_js(FixedArray[@core.Node[@js_core.Any, String]]) -> @core.Node[@js_core.Any, String]
 
 pub fn ssr_hydrate(@mizchi/js_browser/dom.Element, @core.Node[@js_core.Any, String]) -> (String, () -> Unit)
 

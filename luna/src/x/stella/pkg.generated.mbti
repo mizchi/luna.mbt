@@ -26,7 +26,7 @@ pub fn generate_standalone_shard(String, String, String, String, String) -> Stri
 
 pub fn generate_state_script(String, String) -> String
 
-pub fn recommend_state_format(Int) -> String
+pub fn recommend_state_format(Int32) -> String
 
 // Errors
 

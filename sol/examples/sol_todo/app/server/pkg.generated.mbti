@@ -17,11 +17,12 @@ pub fn routes() -> Array[@router.SolRoutes]
 // Errors
 
 // Types and methods
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Todo {
-  id : Int
+  id : Int32
   text : String
   completed : Bool
-} derive(ToJson, @json.FromJson)
+}
 
 // Type aliases
 

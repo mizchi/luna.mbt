@@ -12,14 +12,14 @@ pub fn analyze_source(String, String) -> FileAnalysisResult
 pub(all) struct AnalyzerWarning {
   kind : WarningKind
   file : String
-  line : Int
+  line : Int32
   message : String
 }
 
 pub(all) struct ClassCooccurrence {
   classes : Array[String]
   file : String
-  line : Int
+  line : Int32
   is_static : Bool
 }
 
@@ -37,7 +37,7 @@ pub(all) struct FileAnalysisResult {
 pub(all) struct ProjectAnalysisResult {
   cooccurrences : Array[ClassCooccurrence]
   warnings : Array[AnalyzerWarning]
-  files_analyzed : Int
+  files_analyzed : Int32
 }
 
 pub(all) enum WarningKind {

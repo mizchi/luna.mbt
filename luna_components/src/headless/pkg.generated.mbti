@@ -18,25 +18,25 @@ pub fn[E] disclosure_panel_attrs(String, String, Bool) -> Array[(String, @core.A
 
 pub fn[E] disclosure_trigger_attrs(String, String, Bool) -> Array[(String, @core.Attr[E, String])]
 
-pub fn generate_accordion_ids(Int, String) -> (Array[String], Array[String])
+pub fn generate_accordion_ids(Int32, String) -> (Array[String], Array[String])
 
-pub fn generate_radio_ids(String, Int) -> Array[String]
+pub fn generate_radio_ids(String, Int32) -> Array[String]
 
-pub fn generate_tab_ids(Int, String) -> (Array[String], Array[String])
+pub fn generate_tab_ids(Int32, String) -> (Array[String], Array[String])
 
 pub fn generate_toolbar_item_ids(String, Array[String]) -> Array[String]
 
 pub fn get_event_key(@js_core.Any) -> String
 
-pub fn make_accordion_keydown_handler(Array[String], Int, Int, @signals.Signal[Int], () -> Unit) -> @core.EventHandler[@js_core.Any]
+pub fn make_accordion_keydown_handler(Array[String], Int32, Int32, @signals.Signal[Int32], () -> Unit) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_radio_keydown_handler(Array[RadioItemData], Array[String], Int, @signals.Signal[String]) -> @core.EventHandler[@js_core.Any]
+pub fn make_radio_keydown_handler(Array[RadioItemData], Array[String], Int32, @signals.Signal[String]) -> @core.EventHandler[@js_core.Any]
 
 pub fn make_switch_keydown_handler(() -> Unit) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_tabs_keydown_handler(Array[String], Int, @signals.Signal[Int]) -> @core.EventHandler[@js_core.Any]
+pub fn make_tabs_keydown_handler(Array[String], Int32, @signals.Signal[Int32]) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_toolbar_keydown_handler(Array[String], Int) -> @core.EventHandler[@js_core.Any]
+pub fn make_toolbar_keydown_handler(Array[String], Int32) -> @core.EventHandler[@js_core.Any]
 
 pub fn prevent_default(@js_core.Any) -> Unit
 
@@ -60,11 +60,11 @@ pub fn toolbar_attrs(String, orientation? : String) -> Array[(String, String)]
 
 pub fn toolbar_item_attrs(Bool, Bool, Bool) -> Array[(String, String)]
 
-pub fn use_accordion_header(String, String, @signals.Signal[Bool], Int, (Int) -> Unit) -> AccordionHeaderProps
+pub fn use_accordion_header(String, String, @signals.Signal[Bool], Int32, (Int32) -> Unit) -> AccordionHeaderProps
 
-pub fn use_accordion_header_nav(String, String, Array[String], Int, @signals.Signal[Int]) -> AccordionHeaderNavProps
+pub fn use_accordion_header_nav(String, String, Array[String], Int32, @signals.Signal[Int32]) -> AccordionHeaderNavProps
 
-pub fn use_accordion_panel_nav(String, String, Int, @signals.Signal[Int]) -> AccordionPanelNavProps
+pub fn use_accordion_panel_nav(String, String, Int32, @signals.Signal[Int32]) -> AccordionPanelNavProps
 
 pub fn use_checkbox(@signals.Signal[Bool], disabled? : Bool, indeterminate? : Bool, aria_label? : String) -> CheckboxProps
 
@@ -72,21 +72,21 @@ pub fn use_disclosure_panel(String, String, @signals.Signal[Bool]) -> Disclosure
 
 pub fn use_disclosure_trigger(String, String, @signals.Signal[Bool]) -> DisclosureTriggerProps
 
-pub fn use_radio(String, String, Bool, Array[RadioItemData], Array[String], Int, @signals.Signal[String]) -> RadioProps
+pub fn use_radio(String, String, Bool, Array[RadioItemData], Array[String], Int32, @signals.Signal[String]) -> RadioProps
 
 pub fn use_switch(@signals.Signal[Bool], disabled? : Bool, aria_label? : String, aria_labelledby? : String) -> SwitchProps
 
 pub fn use_switch_computed(() -> Bool, (Bool) -> Unit, disabled? : Bool, aria_label? : String, aria_labelledby? : String) -> SwitchProps
 
-pub fn use_tab(String, String, @signals.Signal[Int], Int) -> TabProps
+pub fn use_tab(String, String, @signals.Signal[Int32], Int32) -> TabProps
 
-pub fn use_tab_nav(String, String, Array[String], Int, @signals.Signal[Int]) -> TabNavProps
+pub fn use_tab_nav(String, String, Array[String], Int32, @signals.Signal[Int32]) -> TabNavProps
 
 pub fn use_tabpanel_nav(String, String) -> TabPanelNavProps
 
-pub fn use_toolbar_item_nav(String, String, Array[String], Int, Bool, Bool, (String) -> Unit) -> ToolbarItemNavProps
+pub fn use_toolbar_item_nav(String, String, Array[String], Int32, Bool, Bool, (String) -> Unit) -> ToolbarItemNavProps
 
-pub fn use_toolbar_item_reactive(String, String, Array[String], Int, @signals.Signal[Map[String, Bool]], Bool, (String) -> Unit) -> ToolbarItemReactiveProps
+pub fn use_toolbar_item_reactive(String, String, Array[String], Int32, @signals.Signal[Map[String, Bool]], Bool, (String) -> Unit) -> ToolbarItemReactiveProps
 
 // Errors
 

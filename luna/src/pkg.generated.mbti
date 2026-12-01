@@ -119,7 +119,7 @@ pub fn[T] resource_resolved(T) -> @resource.Resource[T]
 
 pub fn[T] run_with_owner(@signals.Owner, () -> T) -> T
 
-pub fn[T] select(@signals.Signal[Array[T]], @signals.Signal[Int]) -> () -> T?
+pub fn[T] select(@signals.Signal[Array[T]], @signals.Signal[Int32]) -> () -> T?
 
 pub fn[E, A] show(() -> Bool, () -> @core.Node[E, A]) -> @core.Node[E, A]
 

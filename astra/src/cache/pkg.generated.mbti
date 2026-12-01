@@ -8,7 +8,7 @@ import {
 }
 
 // Values
-pub let cache_format_version : Int
+pub let cache_format_version : Int32
 
 pub fn[P : BuildStateProvider] check_build_state(P, String, String, (String) -> BuildManifest?) -> BuildStateCheck
 
@@ -61,9 +61,9 @@ pub(all) struct CacheEntry {
   key : String
   value : String
   cached_at : String
-  ttl : Int
+  ttl : Int32
 }
-pub fn CacheEntry::new(key~ : String, value~ : String, cached_at? : String, ttl? : Int) -> Self
+pub fn CacheEntry::new(key~ : String, value~ : String, cached_at? : String, ttl? : Int32) -> Self
 
 pub(all) struct CacheManager {
   cache : DiskCache[@fs.NodeFsAdapter]
@@ -74,11 +74,11 @@ pub fn CacheManager::get(Self, String, String) -> String?
 pub fn CacheManager::new(String, @astra.SsgConfig, enabled? : Bool) -> Self
 pub fn CacheManager::save(Self) -> Unit
 pub fn CacheManager::set(Self, String, String, String) -> Unit
-pub fn CacheManager::stats(Self) -> (Int, Int)
+pub fn CacheManager::stats(Self) -> (Int32, Int32)
 pub fn[F : @env.FileSystem] CacheManager::with_fs(F, String, String, enabled? : Bool) -> DiskCache[F]
 
 pub(all) struct CacheMeta {
-  version : Int
+  version : Int32
   config_hash : String
   entries : Map[String, EntryMeta]
 }
@@ -105,13 +105,13 @@ pub fn[F : @env.FileSystem] DiskCache::get_with_hash(Self[F], String, String) ->
 pub fn[F : @env.FileSystem] DiskCache::new(F, cache_dir~ : String, config_hash? : String, enabled? : Bool) -> Self[F]
 pub fn[F : @env.FileSystem] DiskCache::remove(Self[F], String) -> Unit
 pub fn[F : @env.FileSystem] DiskCache::save(Self[F]) -> Unit
-pub fn[F : @env.FileSystem] DiskCache::set(Self[F], String, String, String, ttl? : Int) -> Unit
-pub fn[F] DiskCache::stats(Self[F]) -> (Int, Int)
+pub fn[F : @env.FileSystem] DiskCache::set(Self[F], String, String, String, ttl? : Int32) -> Unit
+pub fn[F] DiskCache::stats(Self[F]) -> (Int32, Int32)
 
 pub(all) struct EntryMeta {
   content_hash : String
   cached_at : String
-  ttl : Int
+  ttl : Int32
 }
 
 pub(all) struct LocalFileProvider {

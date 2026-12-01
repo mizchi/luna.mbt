@@ -26,7 +26,7 @@ pub fn register(
 /// Register a custom element with Shadow DOM
 pub fn register_shadow(
   name : String,
-  mode? : String = "open",
+  mode~ : String = "open",
   render : (@js_dom.Element) -> @luna.Node[@js.Any, String],
 ) -> Unit {
   js_define_element_shadow(name, mode, fn(host, shadow_root) {

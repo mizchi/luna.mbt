@@ -45,10 +45,10 @@ pub fn smart_hydrate(@dom.Element, @core.Node[@js_core.Any, String], logger? : S
 pub struct ExperimentalHydrationReport {
   clean : Bool
   repairs : Array[RepairInfo]
-  repair_count : Int
+  repair_count : Int32
 }
 pub fn ExperimentalHydrationReport::clean() -> Self
-pub fn ExperimentalHydrationReport::get_repair_count(Self) -> Int
+pub fn ExperimentalHydrationReport::get_repair_count(Self) -> Int32
 pub fn ExperimentalHydrationReport::get_repairs(Self) -> Array[RepairInfo]
 pub fn ExperimentalHydrationReport::get_repairs_by_type(Self, RepairType) -> Array[RepairInfo]
 pub fn ExperimentalHydrationReport::has_repair_type(Self, RepairType) -> Bool
@@ -75,6 +75,7 @@ pub fn RepairInfo::get_node_path(Self) -> String
 pub fn RepairInfo::get_type(Self) -> RepairType
 pub fn RepairInfo::new(RepairType, String, String, String, String) -> Self
 
+#derive(Eq)
 pub enum RepairType {
   TextMismatch
   TextMissing
@@ -86,7 +87,7 @@ pub enum RepairType {
   ForMarkerMissing
   ForItemCountMismatch
   ShowContentMissing
-} derive(Eq)
+}
 pub fn RepairType::equal(Self, Self) -> Bool
 pub fn RepairType::not_equal(Self, Self) -> Bool
 

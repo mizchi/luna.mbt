@@ -5,7 +5,6 @@
 import {
   "mizchi/astra/cli",
   "mizchi/x/sys",
-  "moonbitlang/async",
 }
 
 supported_targets = "js"

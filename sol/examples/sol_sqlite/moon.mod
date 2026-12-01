@@ -3,16 +3,16 @@ name = "example/sol-sqlite"
 version = "0.1.0"
 
 import {
-  "mizchi/js_core@0.13.0",
+  "mizchi/js_core@0.13.1",
   "mizchi/sol@0.24.0",
   "mizchi/astra@0.24.0",
   "mizchi/sol_adapter_node@0.24.0",
   "mizchi/luna@0.26.0",
   "mizchi/mars@0.3.13",
   "mizchi/signals@0.6.6",
-  "mizchi/js@0.13.0",
+  "mizchi/js@0.13.1",
   "mizchi/npm_typed@0.1.18",
-  "moonbitlang/async@0.22.5",
+  "moonbitlang/async@0.22.11",
 }
 
 source = "app"

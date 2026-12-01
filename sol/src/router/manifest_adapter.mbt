@@ -14,7 +14,7 @@
 /// Convert SolRoutes array to RouteManifest
 pub fn sol_routes_to_manifest(
   routes : Array[SolRoutes],
-  base? : String = "",
+  base~ : String = "",
 ) -> @sol_routes.RouteManifest {
   let manifest_routes : Array[@sol_routes.RouteEntry] = []
   collect_routes(routes, base, manifest_routes)

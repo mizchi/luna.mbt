@@ -9,19 +9,19 @@ import {
 }
 
 // Values
-pub fn[E] accordion(Array[AccordionItem[E]], Int, use_regions? : Bool) -> @core.Node[E, String]
+pub fn[E] accordion(Array[AccordionItem[E]], Int32, use_regions? : Bool) -> @core.Node[E, String]
 
-pub fn[E] accordion_dyn(Array[AccordionItem[E]], @signals.Signal[Int], use_regions? : Bool) -> @core.Node[E, String]
+pub fn[E] accordion_dyn(Array[AccordionItem[E]], @signals.Signal[Int32], use_regions? : Bool) -> @core.Node[E, String]
 
-pub fn[E] accordion_header(String, Bool, String, level? : Int, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
+pub fn[E] accordion_header(String, Bool, String, level? : Int32, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
-pub fn[E] accordion_header_computed(String, () -> Bool, String, level? : Int, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
+pub fn[E] accordion_header_computed(String, () -> Bool, String, level? : Int32, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
-pub fn[E] accordion_header_dyn(String, @signals.Signal[Bool], String, level? : Int, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
+pub fn[E] accordion_header_dyn(String, @signals.Signal[Bool], String, level? : Int32, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
-pub fn accordion_interactive(String, Array[AccordionItem[@js_core.Any]], @signals.Signal[Int], use_regions? : Bool) -> @core.Node[@js_core.Any, String]
+pub fn accordion_interactive(String, Array[AccordionItem[@js_core.Any]], @signals.Signal[Int32], use_regions? : Bool) -> @core.Node[@js_core.Any, String]
 
-pub fn[E] accordion_item(String, String, level? : Int, Array[@core.Node[E, String]]) -> AccordionItem[E]
+pub fn[E] accordion_item(String, String, level? : Int32, Array[@core.Node[E, String]]) -> AccordionItem[E]
 
 pub fn[E] accordion_multi(Array[AccordionItem[E]], Array[String], use_regions? : Bool) -> @core.Node[E, String]
 
@@ -39,7 +39,7 @@ pub fn[E] alert_dialog_dyn(aria_label? : String, aria_labelledby? : String, aria
 
 pub fn[E] alert_live(type_? : AlertType, aria_live? : String, Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
-pub fn arrow_direction(String) -> Int
+pub fn arrow_direction(String) -> Int32
 
 pub fn[E] aside(aria_label? : String, Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
@@ -69,7 +69,7 @@ pub fn[E] checkbox_group(aria_label? : String, aria_labelledby? : String, Array[
 
 pub fn[E] checkbox_native(String, Bool, disabled? : Bool, id? : String, Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
-pub fn clamp_index(Int, Int, Int) -> Int
+pub fn clamp_index(Int32, Int32, Int32) -> Int32
 
 pub fn[E] combobox_input(String, String, Bool, String, autocomplete? : AutocompleteType, aria_label? : String, aria_labelledby? : String, active_descendant? : String, on_input? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], on_focus? : @core.EventHandler[E], on_blur? : @core.EventHandler[E]) -> @core.Node[E, String]
 
@@ -157,21 +157,21 @@ pub fn listbox_option(String, String, disabled? : Bool) -> ListboxOption
 
 pub fn[E] main_content(Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
-pub fn make_accordion_keydown_handler(Array[String], Int, on_toggle? : () -> Unit) -> @core.EventHandler[@js_core.Any]
+pub fn make_accordion_keydown_handler(Array[String], Int32, on_toggle? : () -> Unit) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_combobox_handler(() -> Bool, () -> Array[ComboboxOption], () -> Int, () -> Unit, () -> Unit, (Int) -> Unit, (ComboboxOption) -> Unit) -> @core.EventHandler[@js_core.Any]
+pub fn make_combobox_handler(() -> Bool, () -> Array[ComboboxOption], () -> Int32, () -> Unit, () -> Unit, (Int32) -> Unit, (ComboboxOption) -> Unit) -> @core.EventHandler[@js_core.Any]
 
 pub fn make_dialog_keydown_handler(String, () -> Unit) -> @core.EventHandler[@js_core.Any]
 
 pub fn make_escape_handler(() -> Unit) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_horizontal_nav_handler(() -> Int, Int, (Int) -> Unit, wrap? : Bool, support_home_end? : Bool) -> @core.EventHandler[@js_core.Any]
+pub fn make_horizontal_nav_handler(() -> Int32, Int32, (Int32) -> Unit, wrap? : Bool, support_home_end? : Bool) -> @core.EventHandler[@js_core.Any]
 
 pub fn make_menu_button_handler(() -> Bool, () -> Unit, () -> Unit, () -> Unit, () -> Unit) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_menu_nav_handler(() -> Int, Int, (Int) -> Unit, () -> Unit, (Int) -> Unit) -> @core.EventHandler[@js_core.Any]
+pub fn make_menu_nav_handler(() -> Int32, Int32, (Int32) -> Unit, () -> Unit, (Int32) -> Unit) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_radio_keydown_handler(Array[RadioOption[@js_core.Any]], Array[String], Int, (Int) -> Unit) -> @core.EventHandler[@js_core.Any]
+pub fn make_radio_keydown_handler(Array[RadioOption[@js_core.Any]], Array[String], Int32, (Int32) -> Unit) -> @core.EventHandler[@js_core.Any]
 
 pub fn make_slider_drag_handler(Double, Double, Double, (Double) -> Unit) -> @core.EventHandler[@js_core.Any]
 
@@ -185,17 +185,17 @@ pub fn make_spinbutton_input_handler(Double?, Double?, (Double) -> Unit, () -> D
 
 pub fn make_switch_handler(() -> Unit) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_table_handler(Int, Int, () -> Int, () -> Int, (Int, Int) -> Unit, (Int, Int) -> Unit, page_size? : Int) -> @core.EventHandler[@js_core.Any]
+pub fn make_table_handler(Int32, Int32, () -> Int32, () -> Int32, (Int32, Int32) -> Unit, (Int32, Int32) -> Unit, page_size? : Int32) -> @core.EventHandler[@js_core.Any]
 
 pub fn make_toggle_handler(() -> Unit) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_toolbar_handler(() -> Int, Int, (Int) -> Unit, ToolbarOrientation, (Int) -> Unit) -> @core.EventHandler[@js_core.Any]
+pub fn make_toolbar_handler(() -> Int32, Int32, (Int32) -> Unit, ToolbarOrientation, (Int32) -> Unit) -> @core.EventHandler[@js_core.Any]
 
 pub fn make_tooltip_keydown_handler(() -> Unit) -> @core.EventHandler[@js_core.Any]
 
 pub fn make_tree_handler(Array[TreeNode], @signals.Signal[String], @signals.Signal[Map[String, Bool]], @signals.Signal[String], (String) -> Unit) -> @core.EventHandler[@js_core.Any]
 
-pub fn make_vertical_nav_handler(() -> Int, Int, (Int) -> Unit, wrap? : Bool, support_home_end? : Bool) -> @core.EventHandler[@js_core.Any]
+pub fn make_vertical_nav_handler(() -> Int32, Int32, (Int32) -> Unit, wrap? : Bool, support_home_end? : Bool) -> @core.EventHandler[@js_core.Any]
 
 pub fn[E] menu(String, String, Bool, Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
@@ -215,7 +215,7 @@ pub fn[E] menu_trigger_dyn(String, @signals.Signal[Bool], String, aria_label? : 
 
 pub fn[E] menuitem(id? : String, Bool, disabled? : Bool, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
-pub fn[E] menuitem_dyn(id? : String, @signals.Signal[Int], Int, disabled? : Bool, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
+pub fn[E] menuitem_dyn(id? : String, @signals.Signal[Int32], Int32, disabled? : Bool, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
 pub fn[E] meter(Double, min? : Double, max? : Double, aria_label? : String, aria_labelledby? : String, aria_valuetext? : String, Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
@@ -325,11 +325,11 @@ pub fn[E] tabpanel_computed(String, String, () -> Bool, Array[@core.Node[E, Stri
 
 pub fn[E] tabpanel_dyn(String, String, @signals.Signal[Bool], Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
-pub fn[E] tabs(Array[TabItem[E]], Int, aria_label? : String, orientation? : TabsOrientation) -> @core.Node[E, String]
+pub fn[E] tabs(Array[TabItem[E]], Int32, aria_label? : String, orientation? : TabsOrientation) -> @core.Node[E, String]
 
-pub fn[E] tabs_dyn(Array[TabItem[E]], @signals.Signal[Int], aria_label? : String, orientation? : TabsOrientation) -> @core.Node[E, String]
+pub fn[E] tabs_dyn(Array[TabItem[E]], @signals.Signal[Int32], aria_label? : String, orientation? : TabsOrientation) -> @core.Node[E, String]
 
-pub fn tabs_interactive(Array[TabItem[@js_core.Any]], @signals.Signal[Int], aria_label? : String, orientation? : TabsOrientation) -> @core.Node[@js_core.Any, String]
+pub fn tabs_interactive(Array[TabItem[@js_core.Any]], @signals.Signal[Int32], aria_label? : String, orientation? : TabsOrientation) -> @core.Node[@js_core.Any, String]
 
 pub fn[E] tbody(Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
@@ -355,7 +355,7 @@ pub fn[E] toolbar_item(Bool, pressed? : Bool, disabled? : Bool, on_click? : @cor
 
 pub fn toolbar_item_def(String, String, toggle? : Bool, disabled? : Bool) -> ToolbarItemDef
 
-pub fn[E] toolbar_item_dyn(@signals.Signal[Int], Int, pressed? : Bool, disabled? : Bool, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
+pub fn[E] toolbar_item_dyn(@signals.Signal[Int32], Int32, pressed? : Bool, disabled? : Bool, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
 pub fn[E] toolbar_separator(orientation? : ToolbarOrientation) -> @core.Node[E, String]
 
@@ -385,7 +385,7 @@ pub fn[E] treeitem(id? : String, Bool, expanded? : Bool, Bool, Bool, disabled? :
 
 pub fn[E] treeitem_dyn(id? : String, @signals.Signal[String], String, expanded? : @signals.Signal[Map[String, Bool]], Bool, @signals.Signal[String], disabled? : Bool, on_click? : @core.EventHandler[E], on_keydown? : @core.EventHandler[E], Array[@core.Node[E, String]], children? : Array[@core.Node[E, String]]) -> @core.Node[E, String]
 
-pub fn wrap_index(Int, Int, Int) -> Int
+pub fn wrap_index(Int32, Int32, Int32) -> Int32
 
 // Errors
 
@@ -393,7 +393,7 @@ pub fn wrap_index(Int, Int, Int) -> Int
 pub(all) struct AccordionItem[E] {
   id : String
   heading : String
-  level : Int
+  level : Int32
   content : Array[@core.Node[E, String]]
 }
 
@@ -435,6 +435,7 @@ pub(all) struct ComboboxOption {
   disabled : Bool
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum KeyCode {
   Enter
   Space
@@ -446,7 +447,7 @@ pub(all) enum KeyCode {
   End
   Tab
   Escape
-} derive(Eq, @debug.Debug)
+}
 pub fn KeyCode::equal(Self, Self) -> Bool
 pub fn KeyCode::from_string(String) -> Self?
 pub fn KeyCode::not_equal(Self, Self) -> Bool
@@ -474,19 +475,21 @@ pub(all) struct MenuItem {
   disabled : Bool
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PopoverMode {
   Auto
   Manual
-} derive(Eq, @debug.Debug)
+}
 pub fn PopoverMode::equal(Self, Self) -> Bool
 pub fn PopoverMode::not_equal(Self, Self) -> Bool
 pub fn PopoverMode::to_repr(Self) -> @debug.Repr
 
+#derive(Eq, @debug.Debug)
 pub(all) enum PopoverTargetAction {
   Toggle
   Show
   Hide
-} derive(Eq, @debug.Debug)
+}
 pub fn PopoverTargetAction::equal(Self, Self) -> Bool
 pub fn PopoverTargetAction::not_equal(Self, Self) -> Bool
 pub fn PopoverTargetAction::to_repr(Self) -> @debug.Repr

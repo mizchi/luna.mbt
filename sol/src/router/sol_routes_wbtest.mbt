@@ -416,10 +416,10 @@ test "isr_in_flight dedup set prevents duplicate revalidation scheduling" {
   // Verify the in-flight tracking mechanism
   let key = "isr:/test-dedup"
   assert_false(isr_in_flight.val.contains(key))
-  isr_in_flight.val.add(key)
+  isr_in_flight.val.insert(key)
   assert_true(isr_in_flight.val.contains(key))
   // Second add is a no-op, set still contains it
-  isr_in_flight.val.add(key)
+  isr_in_flight.val.insert(key)
   assert_true(isr_in_flight.val.contains(key))
   // Clean up
   isr_in_flight.val.remove(key)

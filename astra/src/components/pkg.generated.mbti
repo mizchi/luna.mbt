@@ -17,11 +17,11 @@ pub fn build_blog_hero(@astra.BuildContext, String, String?, String?, String?) -
 
 pub fn build_blog_post_card(@astra.BuildContext, @astra.PageMeta) -> @core.Node[Unit, String]
 
-pub fn build_blog_post_list(@astra.BuildContext, Int?, Bool) -> @core.Node[Unit, String]
+pub fn build_blog_post_list(@astra.BuildContext, Int32?, Bool) -> @core.Node[Unit, String]
 
 pub fn build_breadcrumb(@astra.BuildContext, @astra.PageMeta) -> @core.Node[Unit, String]
 
-pub fn build_featured_posts(@astra.BuildContext, Int) -> @core.Node[Unit, String]
+pub fn build_featured_posts(@astra.BuildContext, Int32) -> @core.Node[Unit, String]
 
 pub fn build_footer(@astra.BuildContext) -> @core.Node[Unit, String]
 
@@ -33,11 +33,11 @@ pub fn build_nav(@astra.BuildContext, @astra.PageMeta) -> @core.Node[Unit, Strin
 
 pub fn build_nav_item(@astra.BuildContext, @astra.NavItem) -> @core.Node[Unit, String]
 
-pub fn build_post_meta(String, String, Int?) -> @core.Node[Unit, String]
+pub fn build_post_meta(String, String, Int32?) -> @core.Node[Unit, String]
 
 pub fn build_prev_next(@astra.BuildContext, @astra.PageMeta) -> @core.Node[Unit, String]
 
-pub fn build_recent_posts(@astra.BuildContext, Int, String) -> @core.Node[Unit, String]
+pub fn build_recent_posts(@astra.BuildContext, Int32, String) -> @core.Node[Unit, String]
 
 pub fn build_sidebar_tree(@astra.DocumentTree, String, String) -> Array[SidebarNode]
 
@@ -92,13 +92,14 @@ pub fn ComponentRegistry::with_header(Self, (@astra.BuildContext, @astra.PageMet
 pub fn ComponentRegistry::with_prev_next(Self, (@astra.BuildContext, @astra.PageMeta) -> @core.Node[Unit, String]) -> Self
 pub fn ComponentRegistry::with_toc(Self, (Array[@toc.TocItem]) -> @core.Node[Unit, String]) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ComponentType {
   Header
   Footer
   Toc
   Breadcrumb
   PrevNext
-} derive(Eq, @debug.Debug)
+}
 pub fn ComponentType::equal(Self, Self) -> Bool
 pub fn ComponentType::filename(Self) -> String
 pub fn ComponentType::not_equal(Self, Self) -> Bool

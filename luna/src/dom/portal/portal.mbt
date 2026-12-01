@@ -98,7 +98,7 @@ pub fn portal(options : PortalOptions, children : Array[DomNode]) -> DomNode {
   // Setup Shadow DOM if requested
   let render_target : @js_dom.Node = if options.use_shadow {
     let html_el = element_to_html_element(mount_target)
-    let shadow = html_el.attachShadow(@js_dom.ShadowRootInit::new("open"))
+    let shadow = html_el.attachShadow(@js_dom.ShadowRootInit("open"))
     shadow.as_node().appendChild(container.as_node()) |> ignore
     container.as_node()
   } else {

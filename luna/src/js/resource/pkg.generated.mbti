@@ -51,7 +51,7 @@ pub fn[T] memo(() -> T) -> () -> T
 
 pub fn[T : Eq] memo_eq(() -> T) -> () -> T
 
-pub fn new_effect_id() -> Int
+pub fn new_effect_id() -> Int32
 
 pub fn[T] on(@signals.Signal[T], (T) -> Unit) -> () -> Unit
 
@@ -83,7 +83,7 @@ pub fn[T] run_with_cleanup_tracking(Array[() -> Unit], () -> T) -> T
 
 pub fn[T] run_with_owner(@signals.Owner, () -> T) -> T
 
-pub fn[T] select(@signals.Signal[Array[T]], @signals.Signal[Int]) -> () -> T?
+pub fn[T] select(@signals.Signal[Array[T]], @signals.Signal[Int32]) -> () -> T?
 
 pub fn set_current_cleanups(Array[() -> Unit]?) -> Array[() -> Unit]?
 

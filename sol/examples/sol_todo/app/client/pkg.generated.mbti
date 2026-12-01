@@ -12,12 +12,13 @@ pub fn todo_list(TodoListProps) -> @dom.DomNode
 // Errors
 
 // Types and methods
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct TodoListProps {
-  total : Int
-  completed : Int
-} derive(ToJson, @json.FromJson)
-pub fn TodoListProps::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
-pub fn TodoListProps::to_json(Self) -> Json
+  total : Int32
+  completed : Int32
+}
+pub fn TodoListProps::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn TodoListProps::to_json(Self) -> @json.Json
 
 // Type aliases
 

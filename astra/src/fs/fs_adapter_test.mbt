@@ -33,7 +33,7 @@ test "MemFSAdapter readdir_sync" {
   mem.mkdirSync("/dir")
   mem.writeFileSync("/dir/a.txt", "a")
   mem.writeFileSync("/dir/b.txt", "b")
-  let entries = mem.readdirSync("/dir")
+  let entries = fs.readdir_sync("/dir")
   inspect(entries.length(), content="2")
 }
 

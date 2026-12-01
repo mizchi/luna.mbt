@@ -27,19 +27,19 @@ pub(all) enum HmrMessage {
 pub fn HmrMessage::to_json(Self) -> String
 
 pub struct HmrServer {
-  port : Int
+  port : Int32
   // private fields
 }
 pub fn HmrServer::broadcast(Self, String) -> Unit
-pub fn HmrServer::client_count(Self) -> Int
+pub fn HmrServer::client_count(Self) -> Int32
 pub fn HmrServer::close(Self) -> Unit
-pub fn HmrServer::get_port(Self) -> Int
+pub fn HmrServer::get_port(Self) -> Int32
 pub fn HmrServer::notify_error(Self, String) -> Unit
 pub fn HmrServer::notify_full_reload(Self) -> Unit
 pub fn HmrServer::notify_reload(Self) -> Unit
 pub fn HmrServer::notify_update(Self, Array[String]) -> Unit
 pub fn HmrServer::on_connection(Self, (HmrClient) -> Unit) -> Unit
-pub fn HmrServer::start(Int) -> @js_core.Promise[Self]
+pub fn HmrServer::start(Int32) -> @js_core.Promise[Self]
 
 // Type aliases
 

@@ -25,7 +25,7 @@ pub fn register_sol_routes(
 }
 
 ///|
-fn is_isr_with_cache(config : RouterConfig, route_revalidate : Int?) -> Bool {
+fn is_isr_with_cache(config : RouterConfig, route_revalidate : Int32?) -> Bool {
   match (route_revalidate, config.isr_cache) {
     (Some(_), Some(_)) => true
     _ => false
@@ -36,7 +36,7 @@ fn is_isr_with_cache(config : RouterConfig, route_revalidate : Int?) -> Bool {
 fn should_use_streaming(
   config : RouterConfig,
   is_fragment : Bool,
-  route_revalidate : Int?,
+  route_revalidate : Int32?,
 ) -> Bool {
   config.enable_streaming &&
   !is_fragment &&
@@ -57,7 +57,7 @@ fn cache_strategy_to_header_value(strategy : CacheStrategy) -> String {
 fn apply_cdn_cache_headers(
   c : @mars.Context,
   strategy : @isr.CDNCacheStrategy?,
-  revalidate : Int,
+  revalidate : Int32,
 ) -> Unit {
   match strategy {
     Some(s) => {
@@ -148,7 +148,7 @@ async fn send_non_isr_page_response(
   asset_scripts : Array[String],
   root_template : String,
   cache_strategy : CacheStrategy,
-  route_revalidate : Int?,
+  route_revalidate : Int32?,
   config : RouterConfig,
 ) -> Unit {
   let content : @server_dom.ServerNode = handler(props) catch {
@@ -367,8 +367,8 @@ async fn handle_isr_page_request(
   asset_scripts : Array[String],
   root_template : String,
   cache_strategy : CacheStrategy,
-  route_revalidate : Int?,
-  revalidate : Int,
+  route_revalidate : Int32?,
+  revalidate : Int32,
   cache : @isr.MemoryCache,
   config : RouterConfig,
 ) -> Unit {
@@ -409,7 +409,7 @@ async fn handle_isr_page_request(
         Some(e) => {
           // Deduplicate in-flight revalidations for same cache key
           if !isr_in_flight.val.contains(cache_key) {
-            isr_in_flight.val.add(cache_key)
+            isr_in_flight.val.insert(cache_key)
             @isr.ISRCache::schedule_revalidation(cache, async fn() {
               let html = render_page_to_html(
                 c, isr_props, handler, layouts, false, page_title, page_head, asset_styles,

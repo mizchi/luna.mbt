@@ -72,10 +72,10 @@ pub extern "js" fn Keyframe::offset(
 
 ///|
 pub fn Options::new(
-  duration? : Double = 300.0,
-  delay? : Double = 0.0,
-  easing? : String = "linear",
-  fill? : Fill = None,
+  duration~ : Double = 300.0,
+  delay~ : Double = 0.0,
+  easing~ : String = "linear",
+  fill~ : Fill = None,
 ) -> Options {
   let fill = match fill {
     None => "none"
@@ -102,7 +102,7 @@ pub fn play(
   element : @dom.Element,
   frames : Array[Keyframe],
   options : Options,
-  respect_reduced_motion? : Bool = true,
+  respect_reduced_motion~ : Bool = true,
 ) -> Animation {
   play_native(
     element,
@@ -131,11 +131,11 @@ extern "js" fn play_native(
 pub fn animate(
   element : @dom.Element,
   frames : Array[Keyframe],
-  duration? : Double = 300.0,
-  delay? : Double = 0.0,
-  easing? : (Double) -> Double = @easing.linear,
-  fill? : Fill = None,
-  respect_reduced_motion? : Bool = true,
+  duration~ : Double = 300.0,
+  delay~ : Double = 0.0,
+  easing~ : (Double) -> Double = @easing.linear,
+  fill~ : Fill = None,
+  respect_reduced_motion~ : Bool = true,
 ) -> Animation raise @easing.InvalidSampling {
   play(
     element,
@@ -186,10 +186,10 @@ pub extern "js" fn computed_transform(element : @dom.Element) -> String =
 pub fn flip(
   element : @dom.Element,
   from : Rect,
-  duration? : Double = 300.0,
-  delay? : Double = 0.0,
-  easing? : (Double) -> Double = @easing.cubic_out,
-  respect_reduced_motion? : Bool = true,
+  duration~ : Double = 300.0,
+  delay~ : Double = 0.0,
+  easing~ : (Double) -> Double = @easing.cubic_out,
+  respect_reduced_motion~ : Bool = true,
 ) -> Animation raise @easing.InvalidSampling {
   animate(
     element,
@@ -235,3 +235,22 @@ pub extern "js" fn Animation::finished(
 ///|
 extern "js" fn transform_frame(transform : String) -> Keyframe =
   #| transform => ({ transform })
+
+///|
+pub fn play_js(
+  element : @dom.Element,
+  frames : FixedArray[Keyframe],
+  options : Options,
+  respect_reduced_motion~ : Bool = true,
+) -> Animation {
+  play_native(element, frames, options, respect_reduced_motion)
+}
+
+///|
+pub fn flip_frames_js(
+  from : Rect,
+  to : Rect,
+  transform : String,
+) -> FixedArray[Keyframe] {
+  FixedArray::from_array(flip_frames(from, to, transform)[:])
+}

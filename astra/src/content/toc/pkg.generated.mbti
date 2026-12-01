@@ -6,7 +6,7 @@ import {
 }
 
 // Values
-pub fn extract_description(Array[@markdown.MdNode], max_length? : Int) -> String?
+pub fn extract_description(Array[@markdown.MdNode], max_length? : Int32) -> String?
 
 pub fn extract_text_from_nodes(Array[@markdown.MdNode]) -> String
 
@@ -16,7 +16,7 @@ pub fn extract_toc(Array[@markdown.MdNode]) -> Array[TocItem]
 
 // Types and methods
 pub(all) struct TocItem {
-  level : Int
+  level : Int32
   text : String
   id : String
 }

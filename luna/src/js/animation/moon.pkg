@@ -11,7 +11,7 @@ supported_targets = "js"
 options(
   link: {
     "js": {
-      "exports": [ "play", "measure", "flip_frames:flipFrames" ],
+      "exports": [ "play_js:play", "measure", "flip_frames_js:flipFrames" ],
       "format": "esm",
     },
   },
