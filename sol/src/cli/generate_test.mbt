@@ -1241,12 +1241,12 @@ test "generate_templates: moon.mod includes sol and mars dependencies" {
 }
 
 ///|
-test "template_moon_mod: uses current published moon deps" {
+test "template_moon_mod: uses the current release dependency versions" {
   let templates = @cli.generate_templates("tester/myapp", "myapp", None)
   let content = find_template_content(templates, "moon.mod").unwrap_or("")
   assert_true(content.contains("\"mizchi/sol@\{@version.VERSION}\""))
-  assert_true(content.contains("\"mizchi/sol_adapter_node@0.24.0\""))
-  assert_true(content.contains("\"mizchi/luna@0.26.0\""))
+  assert_true(content.contains("\"mizchi/sol_adapter_node@0.24.1\""))
+  assert_true(content.contains("\"mizchi/luna@0.26.1\""))
   assert_true(content.contains("\"mizchi/signals@0.6.6\""))
   assert_true(content.contains("\"mizchi/js@0.13.0\""))
   assert_true(content.contains("\"mizchi/js_core@0.13.0\""))
