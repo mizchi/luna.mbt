@@ -25,11 +25,12 @@ pub(all) struct StructExport {
 }
 
 ///|
+#derive(Eq, Show, Debug)
 pub(all) enum ClientReturnKind {
   ClientReturnDomNode
   ClientReturnVNode
   ClientReturnUnsupported
-} derive(Eq, Show, Debug)
+}
 
 ///|
 pub extend ClientReturnKind with @debug.Debug::{to_repr}
@@ -358,20 +359,30 @@ fn[FS : @env.FileSystem] read_exports_from_pkg_with_fs(
   island_dir : String,
 ) -> Array[String] {
   let pkg_path = @path.join2(island_dir, "moon.pkg")
-  let json = if fs.exists_sync(pkg_path) {
+  if fs.exists_sync(pkg_path) {
     let content = fs.read_file_sync(pkg_path) catch { _ => return [] }
-    let (ast, diagnostics) = @moon_config.parse_moon_pkg(content)
-    if !diagnostics.is_empty() {
+    let { ast, diagnostics, .. } = @moon_config.parse_moon_pkg(content)
+    guard diagnostics.errors.is_empty() else { return [] }
+    guard @moon_config.find_field_in_options(ast, "link") is Some(Map(fields~, ..)) else {
       return []
     }
-    ToJson::to_json(ast)
-  } else {
-    let legacy_path = @path.join2(island_dir, "moon.pkg.json")
-    let content = fs.read_file_sync(legacy_path) catch { _ => return [] }
-    @json.parse(content.clamped_view()) catch {
-      _ => return []
+    guard @moon_config.find_field(fields, "js") is Some(Map(fields=js_fields, ..)) else {
+      return []
     }
+    guard @moon_config.find_field(js_fields, "exports") is Some(Array(items~, ..)) else {
+      return []
+    }
+    let exports : Array[String] = []
+    for item in items {
+      if item is String(str~, ..) {
+        exports.push(str)
+      }
+    }
+    return exports
   }
+  let legacy_path = @path.join2(island_dir, "moon.pkg.json")
+  let content = fs.read_file_sync(legacy_path) catch { _ => return [] }
+  let json = @json.parse(content.clamped_view()) catch { _ => return [] }
   guard json is Object(obj) else { return [] }
   match obj.get("link") {
     Some(Object(link)) =>
