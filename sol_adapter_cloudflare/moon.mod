@@ -1,10 +1,10 @@
 name = "mizchi/sol_adapter_cloudflare"
 
-version = "0.24.0"
+version = "0.24.1"
 
 import {
   "mizchi/js_core@0.13.1",
-  "mizchi/sol@0.24.0",
+  "mizchi/sol@0.24.1",
   "mizchi/mars@0.3.13",
   "mizchi/js@0.13.1",
   "moonbitlang/async@0.22.11",
