@@ -3,9 +3,9 @@ name = "example/sol-docs-search"
 version = "0.1.0"
 
 import {
-  "mizchi/astra@0.24.0",
-  "mizchi/sol@0.24.0",
-  "mizchi/luna@0.26.0",
+  "mizchi/astra@0.24.1",
+  "mizchi/sol@0.24.1",
+  "mizchi/luna@0.26.1",
   "mizchi/mars@0.3.13",
   "mizchi/signals@0.6.6",
   "mizchi/js@0.13.1",
