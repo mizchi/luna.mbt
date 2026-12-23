@@ -85,8 +85,10 @@ Use the latest MoonBit toolchain, as CI does, and Node.js 24.15 or newer. Run
 Node.js requirement. All npm packages and examples share the root pnpm
 workspace and `pnpm-lock.yaml`; run `pnpm install` from the repository root.
 
-Keep `parser 0.4.5`, `lexer 0.4.5`, and `moon_config 0.4.4` aligned across
-Luna and Sol.
+The workspace builds with `parser 0.4.9`, `lexer 0.4.5`, and
+`moon_config 0.4.6`. Upgrade them together: each `parser` release depends on
+matching versions of the other two. `luna/moon.mod` still lists `parser 0.4.5`,
+but the newer version in `sol/moon.mod` applies to the whole workspace.
 
 The root `moon.work` includes the six libraries, documentation, and all 15
 MoonBit example modules under `sol/examples`, `astra/examples`, and
