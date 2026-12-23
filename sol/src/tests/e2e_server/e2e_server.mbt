@@ -12,6 +12,7 @@ pub struct FetchHandler(
 ///|
 /// Create a fetch handler from the app
 /// This is the recommended way to use the app from JavaScript
+#export_name("create_fetch_handler")
 pub fn create_fetch_handler() -> FetchHandler {
   let app = create_app()
   FetchHandler(app.to_fetch_handler())
@@ -20,6 +21,7 @@ pub fn create_fetch_handler() -> FetchHandler {
 ///|
 /// Create the main E2E test server app
 /// Exports a Mars app that can be used from JavaScript
+#export_name("create_app")
 pub fn create_app() -> @mars.Server {
   let app = @mars.Server::new()
 

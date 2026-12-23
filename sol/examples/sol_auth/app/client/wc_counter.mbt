@@ -33,6 +33,7 @@ pub extend WcCounterProps with ToJson::{to_json}
 
 ///|
 /// Returns DomNode with use_style for CSS injection
+#export_name("wc_counter")
 pub fn wc_counter(props : WcCounterProps) -> DomNode {
   let count = @signal.signal(props.initial_count)
 

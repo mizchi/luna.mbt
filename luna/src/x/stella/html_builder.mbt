@@ -5,6 +5,7 @@
 
 ///|
 /// Generate the complete shard HTML
+#export_name("generate_shard")
 pub fn generate_shard(config : ShardConfig) -> ShardOutput {
   let sb = StringBuilder(capacity=512)
   let head_scripts : Array[String] = []
@@ -59,6 +60,7 @@ pub fn generate_shard(config : ShardConfig) -> ShardOutput {
 ///|
 /// Generate shard with automatic state script
 /// Use this when you have large state that should be in a separate script tag
+#export_name("generate_shard_with_state_script")
 pub fn generate_shard_with_state_script(
   config : ShardConfig,
   state_json : String,
@@ -83,6 +85,7 @@ pub fn generate_shard_with_state_script(
 
 ///|
 /// Generate minimal shard (no loader, inline state)
+#export_name("generate_minimal_shard")
 pub fn generate_minimal_shard(
   id : String,
   script_url : String,
@@ -97,6 +100,7 @@ pub fn generate_minimal_shard(
 
 ///|
 /// Generate standalone shard (with loader)
+#export_name("generate_standalone_shard")
 pub fn generate_standalone_shard(
   id : String,
   script_url : String,
@@ -113,6 +117,7 @@ pub fn generate_standalone_shard(
 
 ///|
 /// Generate shard with visible trigger
+#export_name("generate_lazy_shard")
 pub fn generate_lazy_shard(
   id : String,
   script_url : String,
@@ -128,6 +133,7 @@ pub fn generate_lazy_shard(
 
 ///|
 /// Generate multiple shards that share a single loader
+#export_name("generate_shard_group")
 pub fn generate_shard_group(
   loader_url : String,
   configs : Array[ShardConfig],

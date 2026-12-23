@@ -12,8 +12,8 @@ pub struct HmrServer {
 
 ///|
 /// Connected HMR WebSocket client.
-pub struct HmrClient {
-  priv inner : @js.Any
+struct HmrClient {
+  inner : @js.Any
 }
 
 ///|

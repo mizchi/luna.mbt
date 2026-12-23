@@ -158,14 +158,6 @@ fn contract_client_asset_url(
 }
 
 ///|
-fn contract_client_assets_has(
-  assets : Array[ContractClientAsset],
-  component : String,
-) -> Bool {
-  contract_client_asset_url(assets, component) is Some(_)
-}
-
-///|
 fn parse_contract_manifest_json(json_str : String) -> ContractManifest? {
   let json : Json = @json.parse(json_str) catch { _ => return None }
   guard json is Object(obj) else { return None }

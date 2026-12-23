@@ -130,26 +130,13 @@ test "generate_types_mbt: external bundle manifest restores typed default factor
 }
 
 ///|
-test "generate_types_pkg: external bundle exports url-injected factory only" {
-  let content = generate_types_pkg(
-    [sample_counter_props()],
-    external_client_bundle=true,
-  )
-  assert_true(content.contains("\"CounterProps\""))
-  assert_true(content.contains("\"counter_at\""))
-  assert_false(content.contains("\"counter\","))
-}
-
-///|
-test "generate_types_pkg: external bundle manifest exports typed default factory" {
-  let content = generate_types_pkg(
-    [sample_counter_props()],
-    external_client_bundle=true,
-    client_assets=[{ component: "counter", url: "/assets/counter.abc123.js", }],
-  )
-  assert_true(content.contains("\"CounterProps\""))
-  assert_true(content.contains("\"counter_at\""))
-  assert_true(content.contains("\"counter\""))
+test "generate_types_pkg: declares a plain library without link settings" {
+  // Component factories take optional arguments, which #export_name rejects,
+  // and only MoonBit packages import them.
+  let content = generate_types_pkg([sample_counter_props()])
+  assert_false(content.contains("options("))
+  assert_false(content.contains("exports"))
+  assert_false(content.contains("pkgtype("))
 }
 
 ///|

@@ -48,15 +48,16 @@ import {
 
 supported_targets = "js"
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   link: { "js": { "format": "esm" } },
 )
 ```
 
 Three lines that **must** be present:
 - `supported_targets = "js"` — moonbit's "all" default builds wasm too, which then fails on browser-only deps
-- `"is-main": true` — without this, moon doesn't emit a `main` symbol and the `<script>` tag loads an inert module
+- `pkgtype(kind: "executable")` — without this, moon doesn't emit a `main` symbol and the `<script>` tag loads an inert module
 - `link.js.format: "esm"` — without this, moon emits CommonJS which the browser `<script type="module">` rejects
 
 Add additional imports as the example needs them:

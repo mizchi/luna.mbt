@@ -16,7 +16,7 @@ pub extend Declaration with @debug.Debug::{to_repr}
 pub extend Declaration with Hash::{hash, hash_combine}
 
 ///|
-pub extend Declaration with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Declaration with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Declaration with Eq::{not_equal, equal}

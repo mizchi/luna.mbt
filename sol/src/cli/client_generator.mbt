@@ -26,15 +26,24 @@ fn generate_island_entry_js_v2(
   let build_profile = if mode == "dev" { "debug" } else { "release" }
   let client_path = "../../../_build/js/\{build_profile}/build/\{client_pkg_path}/\{pkg_name}.js"
   let hydrate_path = "../../../_build/js/\{build_profile}/build/\{hydrate_pkg_path}/client.js"
+  let component_import = if func.js_name == func.name {
+    func.name
+  } else {
+    "\{func.js_name} as \{func.name}"
+  }
   if include_hydrate {
-    buf.write_string("import { \{func.name} } from '\{client_path}';\n")
+    buf.write_string(
+      "import { \{component_import} } from '\{client_path}';\n",
+    )
     buf.write_string(
       "import { __sol_internal__client_\{func.name} as hydrate } from '\{hydrate_path}';\n\n",
     )
     buf.write_string("export { \{func.name}, hydrate };\n")
     buf.write_string("export default hydrate;\n")
   } else {
-    buf.write_string("import { \{func.name} } from '\{client_path}';\n\n")
+    buf.write_string(
+      "import { \{component_import} } from '\{client_path}';\n\n",
+    )
     buf.write_string("export { \{func.name} };\n")
     buf.write_string("export default \{func.name};\n")
   }

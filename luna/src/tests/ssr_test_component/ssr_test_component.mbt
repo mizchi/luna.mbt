@@ -18,6 +18,7 @@ fn attr(key : String, value : String) -> (String, @luna.Attr[Unit, String]) {
 
 ///|
 /// Render function - exported for SSR
+#export_name("render")
 pub fn render() -> @luna.Node[Unit, String] {
   h("div", [attr("class", "ssr-test-component")], [
     h("h2", [], [@luna.text("SSR Test Component")]),

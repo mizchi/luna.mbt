@@ -1,20 +1,24 @@
 ///|
 /// An easing maps normalized time [0, 1] to progress. Back and elastic may overshoot.
+#export_name("linear")
 pub fn linear(t : Double) -> Double {
   t
 }
 
 ///|
+#export_name("quadIn")
 pub fn quad_in(t : Double) -> Double {
   t * t
 }
 
 ///|
+#export_name("quadOut")
 pub fn quad_out(t : Double) -> Double {
   1.0 - quad_in(1.0 - t)
 }
 
 ///|
+#export_name("quadInOut")
 pub fn quad_in_out(t : Double) -> Double {
   if t < 0.5 {
     quad_in(2.0 * t) / 2.0
@@ -24,16 +28,19 @@ pub fn quad_in_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("cubicIn")
 pub fn cubic_in(t : Double) -> Double {
   t * t * t
 }
 
 ///|
+#export_name("cubicOut")
 pub fn cubic_out(t : Double) -> Double {
   1.0 - cubic_in(1.0 - t)
 }
 
 ///|
+#export_name("cubicInOut")
 pub fn cubic_in_out(t : Double) -> Double {
   if t < 0.5 {
     cubic_in(2.0 * t) / 2.0
@@ -43,16 +50,19 @@ pub fn cubic_in_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("quartIn")
 pub fn quart_in(t : Double) -> Double {
   t * t * t * t
 }
 
 ///|
+#export_name("quartOut")
 pub fn quart_out(t : Double) -> Double {
   1.0 - quart_in(1.0 - t)
 }
 
 ///|
+#export_name("quartInOut")
 pub fn quart_in_out(t : Double) -> Double {
   if t < 0.5 {
     quart_in(2.0 * t) / 2.0
@@ -62,16 +72,19 @@ pub fn quart_in_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("quintIn")
 pub fn quint_in(t : Double) -> Double {
   t * t * t * t * t
 }
 
 ///|
+#export_name("quintOut")
 pub fn quint_out(t : Double) -> Double {
   1.0 - quint_in(1.0 - t)
 }
 
 ///|
+#export_name("quintInOut")
 pub fn quint_in_out(t : Double) -> Double {
   if t < 0.5 {
     quint_in(2.0 * t) / 2.0
@@ -81,16 +94,19 @@ pub fn quint_in_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("sineIn")
 pub fn sine_in(t : Double) -> Double {
   1.0 - @math.cos(t * @math.PI / 2.0)
 }
 
 ///|
+#export_name("sineOut")
 pub fn sine_out(t : Double) -> Double {
   1.0 - sine_in(1.0 - t)
 }
 
 ///|
+#export_name("sineInOut")
 pub fn sine_in_out(t : Double) -> Double {
   if t < 0.5 {
     sine_in(2.0 * t) / 2.0
@@ -100,16 +116,19 @@ pub fn sine_in_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("circIn")
 pub fn circ_in(t : Double) -> Double {
   1.0 - (1.0 - t * t).sqrt()
 }
 
 ///|
+#export_name("circOut")
 pub fn circ_out(t : Double) -> Double {
   1.0 - circ_in(1.0 - t)
 }
 
 ///|
+#export_name("circInOut")
 pub fn circ_in_out(t : Double) -> Double {
   if t < 0.5 {
     circ_in(2.0 * t) / 2.0
@@ -119,6 +138,7 @@ pub fn circ_in_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("expoIn")
 pub fn expo_in(t : Double) -> Double {
   if t == 0.0 {
     0.0
@@ -128,11 +148,13 @@ pub fn expo_in(t : Double) -> Double {
 }
 
 ///|
+#export_name("expoOut")
 pub fn expo_out(t : Double) -> Double {
   1.0 - expo_in(1.0 - t)
 }
 
 ///|
+#export_name("expoInOut")
 pub fn expo_in_out(t : Double) -> Double {
   if t < 0.5 {
     expo_in(2.0 * t) / 2.0
@@ -142,16 +164,19 @@ pub fn expo_in_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("backIn")
 pub fn back_in(t : Double) -> Double {
   t * t * (2.70158 * t - 1.70158)
 }
 
 ///|
+#export_name("backOut")
 pub fn back_out(t : Double) -> Double {
   1.0 - back_in(1.0 - t)
 }
 
 ///|
+#export_name("backInOut")
 pub fn back_in_out(t : Double) -> Double {
   if t < 0.5 {
     back_in(2.0 * t) / 2.0
@@ -161,6 +186,7 @@ pub fn back_in_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("elasticIn")
 pub fn elastic_in(t : Double) -> Double {
   if t == 0.0 || t == 1.0 {
     t
@@ -171,11 +197,13 @@ pub fn elastic_in(t : Double) -> Double {
 }
 
 ///|
+#export_name("elasticOut")
 pub fn elastic_out(t : Double) -> Double {
   1.0 - elastic_in(1.0 - t)
 }
 
 ///|
+#export_name("elasticInOut")
 pub fn elastic_in_out(t : Double) -> Double {
   if t < 0.5 {
     elastic_in(2.0 * t) / 2.0
@@ -185,11 +213,13 @@ pub fn elastic_in_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("bounceIn")
 pub fn bounce_in(t : Double) -> Double {
   1.0 - bounce_out(1.0 - t)
 }
 
 ///|
+#export_name("bounceOut")
 pub fn bounce_out(t : Double) -> Double {
   if t < 1.0 / 2.75 {
     7.5625 * t * t
@@ -206,6 +236,7 @@ pub fn bounce_out(t : Double) -> Double {
 }
 
 ///|
+#export_name("bounceInOut")
 pub fn bounce_in_out(t : Double) -> Double {
   if t < 0.5 {
     bounce_in(2.0 * t) / 2.0
@@ -238,4 +269,17 @@ pub fn to_css(
     stops.push(value.to_string())
   }
   "linear(" + stops.join(", ") + ")"
+}
+
+///|
+/// JavaScript entry point for `to_css`. `#export_name` rejects optional
+/// arguments, so omitting `samples` in JavaScript arrives here as `None`.
+/// The native backend cannot export functions that take closures.
+#cfg(target="js")
+#export_name("toCss")
+pub fn to_css_js(
+  easing : (Double) -> Double,
+  samples : Int?,
+) -> String raise InvalidSampling {
+  to_css(easing, samples?)
 }

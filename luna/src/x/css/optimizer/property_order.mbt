@@ -34,7 +34,7 @@ pub enum PropertyCategory {
 pub extend PropertyCategory with @debug.Debug::{to_repr}
 
 ///|
-pub extend PropertyCategory with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend PropertyCategory with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend PropertyCategory with Eq::{not_equal, equal}

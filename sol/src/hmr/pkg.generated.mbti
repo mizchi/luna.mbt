@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/sol/hmr"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct HmrClient {
-  // private fields
-}
+type HmrClient
 pub fn HmrClient::close(Self) -> Unit
 pub fn HmrClient::is_open(Self) -> Bool
 pub fn HmrClient::send(Self, String) -> Unit

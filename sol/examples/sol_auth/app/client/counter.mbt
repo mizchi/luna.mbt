@@ -16,6 +16,7 @@ pub extend CounterProps with ToJson::{to_json}
 
 ///|
 /// Counter component
+#export_name("counter")
 pub fn counter(props : CounterProps) -> DomNode {
   let count = @signal.signal(props.initial_count)
   div(class="counter", [

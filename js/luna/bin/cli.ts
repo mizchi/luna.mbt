@@ -399,8 +399,9 @@ import "mbt:internal/${projectName}";
 
 supported_targets = "js"
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   link: { "js": { "format": "esm" } },
 )
 `,

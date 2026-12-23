@@ -3,13 +3,8 @@
 /// Entry points for JavaScript integration.
 
 ///|
-/// Main entry point (required for is-main package)
-fn main {
-  // No-op: functions are exported via link.exports
-}
-
-///|
 /// Analyze a single source file and return JSON result
+#export_name("analyze_file_json")
 pub fn analyze_file_json(source : String, file : String) -> String {
   let result = analyze_source(source, file)
   result_to_json(result)

@@ -6,6 +6,7 @@
 // =============================================================================
 
 ///|
+#export_name("template")
 pub fn template(props : @js.Any) -> String {
   let initial = props_get_int(props, "initial")
   let label = props_get_string(props, "label")
@@ -29,6 +30,7 @@ pub fn template(props : @js.Any) -> String {
 // =============================================================================
 
 ///|
+#export_name("setup")
 pub fn setup(ctx : @js.Any) -> @js.Any {
   // Get prop signals
   let initial_signal = ctx_get_prop(ctx, "initial")

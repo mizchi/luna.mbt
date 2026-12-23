@@ -8,6 +8,7 @@
 /// Exported function with signature
 pub(all) struct FuncExport {
   name : String
+  js_name : String // Export name in the compiled client module; usually `name`
   signature : String
   contract : ClientComponentContract
   package_path : String
@@ -230,7 +231,7 @@ fn collect_island_functions(
   let exports : Array[FuncExport] = []
   let island_files = find_mbti_files(cwd, config.islands)
   for tuple in island_files {
-    let (source_pattern, _dir_path, content) = tuple
+    let (source_pattern, dir_path, content) = tuple
     guard extract_package_path(content) is Some(pkg_path) else { continue }
     // Use last part of package path as alias
     let parts = pkg_path.split("/").to_array()
@@ -239,11 +240,18 @@ fn collect_island_functions(
     } else {
       "unknown"
     }
+    let js_names = Map::from_array(
+      collect_annotated_exports_with_fs(
+        @fs_adapter.NodeFsAdapter::new(),
+        dir_path,
+      ),
+    )
     let funcs = parse_mbti(content)
     for func in funcs {
       let (name, sig) = func
       exports.push(FuncExport::{
         name,
+        js_name: js_names.get(name).unwrap_or(name),
         signature: sig,
         contract: client_component_contract_from_signature(sig),
         package_path: pkg_path,
@@ -346,14 +354,57 @@ pub fn is_web_component(component_name : String) -> Bool {
 }
 
 ///|
-/// Read exports from moon.pkg or moon.pkg.json (for user-managed exports mode)
-/// Prefer moon.pkg, matching MoonBit's manifest selection.
-fn read_exports_from_pkg(island_dir : String) -> Array[String] {
+/// Collect the island functions of a client package (for user-managed exports
+/// mode): functions annotated with `#export_name`, after any names listed in the
+/// deprecated `link.js.exports` manifest option. Returns
+/// (MoonBit name, JavaScript name) pairs.
+fn collect_exported_islands(island_dir : String) -> Array[(String, String)] {
   let fs = @fs_adapter.NodeFsAdapter::new()
-  read_exports_from_pkg_with_fs(fs, island_dir)
+  collect_exported_islands_with_fs(fs, island_dir)
 }
 
 ///|
+fn[FS : @env.FileSystem] collect_exported_islands_with_fs(
+  fs : FS,
+  island_dir : String,
+) -> Array[(String, String)] {
+  let annotated = collect_annotated_exports_with_fs(fs, island_dir)
+  // For a function in both places, MoonBit exports only the annotated name.
+  let exports = read_exports_from_pkg_with_fs(fs, island_dir)
+    .filter(name => !annotated.iter().any(item => item.0 == name))
+    .map(name => (name, name))
+  exports.append(annotated)
+  exports
+}
+
+///|
+/// Collect the functions annotated with `#export_name` in a package directory.
+fn[FS : @env.FileSystem] collect_annotated_exports_with_fs(
+  fs : FS,
+  package_dir : String,
+) -> Array[(String, String)] {
+  let exports : Array[(String, String)] = []
+  let entries = fs.readdir_sync(package_dir) catch { _ => return exports }
+  // Directory order depends on the file system; keep generated code stable.
+  entries.sort()
+  for entry in entries {
+    guard entry.has_suffix(".mbt") &&
+      !entry.has_suffix("_test.mbt") &&
+      !entry.has_suffix("_wbtest.mbt") else {
+      continue
+    }
+    let content = fs.read_file_sync(@path.join2(package_dir, entry)) catch {
+      _ => continue
+    }
+    exports.append(@parser.parse_exported_funcs(content, entry))
+  }
+  exports
+}
+
+///|
+/// Read `link.js.exports` from moon.pkg or moon.pkg.json. MoonBit deprecates
+/// this option in favor of `#export_name`; existing projects may still use it.
+/// Prefer moon.pkg, matching MoonBit's manifest selection.
 fn[FS : @env.FileSystem] read_exports_from_pkg_with_fs(
   fs : FS,
   island_dir : String,
@@ -409,11 +460,16 @@ fn[FS : @env.FileSystem] read_exports_from_pkg_with_fs(
 /// Generate FuncExport from export name (for user-managed exports mode)
 /// Derives Props type from function name using convention:
 /// counter -> CounterProps, contact_form -> ContactFormProps
-fn func_export_from_name(name : String, source_pattern : String) -> FuncExport {
+fn func_export_from_name(
+  name : String,
+  source_pattern : String,
+  js_name? : String = name,
+) -> FuncExport {
   // Convert snake_case to PascalCase for Props type
   let props_type = snake_to_pascal(name) + "Props"
   FuncExport::{
     name,
+    js_name,
     signature: "(\{props_type}) -> DomNode", // Assumed signature
     contract: {
       props_type: Some(props_type),

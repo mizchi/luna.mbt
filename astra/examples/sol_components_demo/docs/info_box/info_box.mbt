@@ -14,6 +14,7 @@ fn attr(key : String, value : String) -> (String, Attr[Unit, String]) {
 
 ///|
 /// Render function - exported for SSR.
+#export_name("render")
 pub fn render() -> Node[Unit, String] {
   h("div", [attr("class", "info-box-component")], [
     h("h2", [], [text("InfoBox (MoonBit)")]),

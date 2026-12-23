@@ -296,9 +296,7 @@ async fn[FS : @env.FileSystem] run_generate_command_with_fs(
     let types_pkg_content = generate_types_pkg(
       source_structs,
       has_actions~,
-      external_client_bundle=config.uses_external_client_bundle(),
       has_route_params~,
-      client_assets~,
       contract_shapes=route_info.contract_shapes,
     )
     let types_mbt_path = @path.join2(types_dir, "types.mbt")
@@ -396,7 +394,7 @@ async fn[FS : @env.FileSystem] run_generate_command_with_fs(
         @process.exit(1)
       }
     }
-    // Create stub main.mbt so is-main: true doesn't fail
+    // Create stub main.mbt so the executable package has a `fn main`
     let stub_main_path = @path.join2(server_dir, "main.mbt")
     fs.write_file_sync(
       stub_main_path, "///| Stub - will be replaced\nfn main { () }\n",
@@ -411,7 +409,7 @@ async fn[FS : @env.FileSystem] run_generate_command_with_fs(
   }
   // Step 3: Collect island exports
   // If client_auto_exports is true, run moon info and parse mbti
-  // If client_auto_exports is false, read exports from moon.pkg or moon.pkg.json (faster)
+  // If client_auto_exports is false, read #export_name attributes and link.js.exports (faster)
   let funcs : Array[FuncExport] = if config.uses_external_client_bundle() {
     println(
       @colorette.gray(
@@ -442,18 +440,19 @@ async fn[FS : @env.FileSystem] run_generate_command_with_fs(
     // Collect all pub functions from island directories (using mbti)
     collect_island_functions(cwd, config)
   } else {
-    // User-managed exports mode: read from moon.pkg or moon.pkg.json directly
+    // User-managed exports mode: read the client package's own exports
     println(
-      @colorette.gray("  Reading exports from moon.pkg (user-managed)..."),
+      @colorette.gray("  Reading client package exports (user-managed)..."),
     )
     let result : Array[FuncExport] = []
     for island_pattern in config.islands {
       let island_dir = @path.join2(cwd, island_pattern)
-      let exports = read_exports_from_pkg(island_dir)
-      for export_name in exports {
+      let exports = collect_exported_islands(island_dir)
+      for item in exports {
+        let (name, js_name) = item
         // Skip __sol_internal__client_* exports (they are generated, not source functions)
-        if !export_name.has_prefix("__sol_internal__client_") {
-          result.push(func_export_from_name(export_name, island_pattern))
+        if !name.has_prefix("__sol_internal__client_") {
+          result.push(func_export_from_name(name, island_pattern, js_name~))
         }
       }
     }
@@ -512,13 +511,6 @@ async fn[FS : @env.FileSystem] run_generate_command_with_fs(
       )
       let client_pkg_path = "\{mod_name}/\{client_pkg_rel}"
       let client_alias_name = "app_client"
-      // Collect export names for __sol_internal__client_* functions only
-      let export_names : Array[String] = []
-      for f in island_funcs {
-        if f.contract.can_hydrate() {
-          export_names.push("__sol_internal__client_\{f.name}")
-        }
-      }
       // Generate __gen__.mbt with client alias references
       let hydrate_content = generate_hydrate_mbt(
         island_funcs, client_alias_name,
@@ -537,7 +529,7 @@ async fn[FS : @env.FileSystem] run_generate_command_with_fs(
       }
       // Generate moon.pkg for __gen__/client/
       let pkg_content = generate_client_gen_pkg(
-        client_pkg_path, client_alias_name, export_names,
+        client_pkg_path, client_alias_name,
       )
       let pkg_path = @path.join2(client_gen_dir, "moon.pkg")
       try {

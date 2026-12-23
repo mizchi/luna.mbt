@@ -6,6 +6,8 @@ import {
   "moonbitlang/core/json",
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: { "js": { "exports": [ "todo_list" ], "format": "esm" } },
+  link: { "js": { "format": "esm" } },
 )

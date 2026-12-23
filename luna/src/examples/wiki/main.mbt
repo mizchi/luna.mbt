@@ -36,7 +36,7 @@ using @element {
 // =============================================================================
 
 ///|
-struct WikiPage {
+priv struct WikiPage {
   slug : String
   title : String
   content : String
@@ -284,6 +284,7 @@ fn render_wiki(router : @router.BrowserRouter, container : DomElement) -> Unit {
 ///|
 /// Hydrate function - called by Luna loader
 /// Element is the island container, state is parsed from luna:state
+#export_name("hydrate")
 pub fn hydrate(el : @dom.Element, _state : @js.Any) -> Unit {
   // Router with base path /wiki
   let base = "/wiki"
@@ -300,11 +301,13 @@ pub fn hydrate(el : @dom.Element, _state : @js.Any) -> Unit {
 }
 
 // =============================================================================
-// Main (Standalone Entry Point)
+// Init (Standalone Entry Point)
 // =============================================================================
 
 ///|
-fn main {
+/// Runs when the module loads. `#export_name` requires a foreign library,
+/// which cannot declare `fn main`.
+fn init {
   let doc = @dom.document()
   // Only run standalone if wiki-app exists (not as island)
   // When used as island, hydrate() is called directly

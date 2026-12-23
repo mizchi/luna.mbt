@@ -31,6 +31,7 @@ priv struct ContactSubmitResponse {
 
 ///|
 /// Contact form component with two-way data binding and Server Action submission
+#export_name("contact_form")
 pub fn contact_form(props : ContactFormProps) -> DomNode {
   // Signals for form state
   let name = @signal.signal(props.initial_name)

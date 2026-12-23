@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/sol/parser"
 
 // Values
@@ -7,6 +7,8 @@ pub fn get_methods_for_type(Array[PubFunc], String) -> Array[String]
 pub fn get_props_structs(Array[StructDef]) -> Array[StructDef]
 
 pub fn get_standalone_funcs(Array[PubFunc]) -> Array[String]
+
+pub fn parse_exported_funcs(String, String) -> Array[(String, String)]
 
 pub fn parse_pub_funcs(String, String) -> Array[PubFunc] raise
 

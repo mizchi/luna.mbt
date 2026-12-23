@@ -97,7 +97,7 @@
         const wasmSize = wasmResponse.headers.get('content-length') || '?';
         statusEl.textContent = `WASM loaded (${wasmSize} bytes). Component JS = 0 bytes.`;
 
-        // Initial render (also called from main)
+        // Initial render
         exports.render();
 
         // Event delegation (closures can't cross WASM boundary)

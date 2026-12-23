@@ -198,8 +198,8 @@ priv enum ActionResultKind {
 
 ///|
 /// Action result returned by server action handlers.
-pub struct ActionResult {
-  priv kind : ActionResultKind
+struct ActionResult {
+  kind : ActionResultKind
 }
 
 ///|
@@ -358,15 +358,15 @@ pub fn[K : ActionKey] action_url(key : K) -> String {
 
 ///|
 /// Server Action definition
-pub struct ActionDef {
+struct ActionDef {
   /// Action identifier (should be cryptographically secure in production)
-  priv id : String
+  id : String
   /// Action handler
-  priv handler : ActionHandler
+  handler : ActionHandler
   /// Additional middlewares for this action
-  priv middlewares : Array[@middleware.Middleware]
+  middlewares : Array[@middleware.Middleware]
   /// Whether to require JSON Content-Type
-  priv require_json : Bool
+  require_json : Bool
 }
 
 ///|
@@ -417,13 +417,13 @@ pub fn ActionDef::with_require_json(
 
 ///|
 /// Registry for server actions
-pub struct ActionRegistry {
+struct ActionRegistry {
   /// Action definitions by ID
-  priv actions : Map[String, ActionDef]
+  actions : Map[String, ActionDef]
   /// Base path for action endpoints (default: "/_action")
-  priv base_path : String
+  base_path : String
   /// Allowed origins for CSRF protection
-  priv allowed_origins : Array[String]
+  allowed_origins : Array[String]
 }
 
 ///|

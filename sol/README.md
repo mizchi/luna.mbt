@@ -177,6 +177,17 @@ export default {
 }
 ```
 
+With `client_auto_exports: false`, Sol treats each client function annotated with
+`#export_name` as an island. The attribute needs
+`pkgtype(kind: "foreign_library")` in the client `moon.pkg`:
+
+```moonbit
+#export_name("counter")
+pub fn counter(props : CounterProps) -> DomNode { ... }
+```
+
+Sol also reads the older `link.js.exports` list, which MoonBit now deprecates.
+
 `serverEntry` and `clientBundle` split ownership of generated intermediates:
 
 - `serverEntry: "auto"` keeps the historical behavior: `app/server/main.mbt`

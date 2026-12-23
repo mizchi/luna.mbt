@@ -29,6 +29,7 @@ fn dark_theme() -> @css.Style {
 }
 
 ///|
+#export_name("css_text")
 pub fn css_text() -> String {
   @css.stylesheet([button_style(), light_theme(), dark_theme()])
 }
@@ -76,6 +77,7 @@ fn[E] demo_node(
 }
 
 ///|
+#export_name("render_html")
 pub fn render_html() -> String {
   let content = demo_node(fn() { false }, @core.event_handler())
   let content_html = @render.render_to_string_with_hydration(content)
@@ -89,6 +91,7 @@ pub fn render_html() -> String {
 }
 
 ///|
+#export_name("hydrate_demo")
 pub fn hydrate_demo(root : @js_dom.Element) -> Unit {
   let active = @signals.signal(false)
   let node = demo_node(

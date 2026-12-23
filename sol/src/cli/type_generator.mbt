@@ -173,7 +173,7 @@ fn generate_derived_method_extensions(
       "ToJson" => "ToJson::{to_json}"
       "FromJson" | "@json.FromJson" => "@json.FromJson::{from_json}"
       "Eq" => "Eq::{not_equal, equal}"
-      "Compare" => "Compare::{op_lt, op_le, op_ge, compare, op_gt}"
+      "Compare" => "Compare::{lt, le, ge, compare, gt}"
       "Hash" => "Hash::{hash, hash_combine}"
       "Debug" | "@debug.Debug" => "@debug.Debug::{to_repr}"
       "Show" => "Show::{to_string, output}"
@@ -330,9 +330,7 @@ fn default_json_value(type_str : String) -> String {
 fn generate_types_pkg(
   structs : Array[StructExport],
   has_actions~ : Bool = false,
-  external_client_bundle~ : Bool = false,
   has_route_params~ : Bool = false,
-  client_assets~ : Array[ContractClientAsset] = [],
   contract_shapes~ : Array[ContractDataShape] = [],
 ) -> String {
   let buf = StringBuilder()
@@ -365,25 +363,7 @@ fn generate_types_pkg(
     buf.write_string("}\n\n")
   }
   buf.write_string("supported_targets = \"js\"\n\n")
-  buf.write_string("warnings = \"-29\"\n\n")
-  buf.write_string("options(\n")
-  // Export all struct names and factory functions
-  let exports : Array[String] = []
-  for s in structs {
-    exports.push(s.name)
-    // Add factory function name (derived from Props name)
-    let fn_name = extract_component_name_from_props(s.name)
-    exports.push("\{fn_name}_at")
-    if !external_client_bundle ||
-      contract_client_assets_has(client_assets, fn_name) {
-      exports.push(fn_name)
-    }
-  }
-  let exports_str = exports.map(fn(n) { "\"\{n}\"" }).join(", ")
-  buf.write_string(
-    "  link: { \"js\": { \"exports\": [ \{exports_str} ], \"format\": \"esm\" } },\n",
-  )
-  buf.write_string(")\n")
+  buf.write_string("warnings = \"-29\"\n")
   buf.to_string()
 }
 

@@ -3,8 +3,8 @@
 
 ///|
 /// Element wraps a DOM element (internal @js_dom.Element)
-pub struct Element {
-  priv inner : @js_dom.Element
+struct Element {
+  inner : @js_dom.Element
 }
 
 ///|

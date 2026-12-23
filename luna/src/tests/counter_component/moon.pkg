@@ -6,11 +6,8 @@ import {
 
 supported_targets = "js"
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: {
-    "js": {
-      "exports": [ "render_counter_html", "serialize_state" ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

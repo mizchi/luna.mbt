@@ -1,10 +1,12 @@
 ///|
 /// VNodes share the JS API's signal/owner runtime with DOM components.
+#export_name("ssrText")
 pub fn ssr_text(content : String) -> @core.Node[@js.Any, String] {
   @core.text(content)
 }
 
 ///|
+#export_name("ssrTextDyn")
 pub fn ssr_text_dyn(content : () -> String) -> @core.Node[@js.Any, String] {
   @core.text_dyn(content)
 }
@@ -38,12 +40,14 @@ pub fn ssr_element(
 }
 
 ///|
+#export_name("ssrRender")
 pub fn ssr_render(node : @core.Node[@js.Any, String]) -> String {
   @ssr.render_to_string_with_hydration(node)
 }
 
 ///|
 /// Return a mismatch message and the root disposer; never silently remount.
+#export_name("ssrHydrate")
 pub fn ssr_hydrate(
   container : @js_dom.Element,
   node : @core.Node[@js.Any, String],

@@ -8,11 +8,8 @@ import {
 
 supported_targets = "js"
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: {
-    "js": {
-      "exports": [ "play_js:play", "measure", "flip_frames_js:flipFrames" ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

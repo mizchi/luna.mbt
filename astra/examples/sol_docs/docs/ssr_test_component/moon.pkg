@@ -4,6 +4,8 @@ import {
 
 supported_targets = "js"
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: { "js": { "exports": [ "render" ], "format": "esm" } },
+  link: { "js": { "format": "esm" } },
 )

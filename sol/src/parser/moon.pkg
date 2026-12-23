@@ -4,6 +4,9 @@ import {
 
 import {
   "moonbitlang/lexer",
+  "moonbitlang/core/list",
+  "moonbitlang/parser" @moonbit_parser,
+  "moonbitlang/parser/attribute",
   "moonbitlang/parser/mbti_parser",
   "moonbitlang/lexer/basic",
 }

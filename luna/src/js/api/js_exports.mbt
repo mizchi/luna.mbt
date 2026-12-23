@@ -1,6 +1,7 @@
 // Convert JavaScript arrays at the export boundary. The MoonBit API keeps Array.
 
 ///|
+#export_name("forEach")
 pub fn for_each_js(
   items : () -> FixedArray[Any],
   render_item : (Any, Int32) -> @element.DomNode,
@@ -9,6 +10,7 @@ pub fn for_each_js(
 }
 
 ///|
+#export_name("forEachIndexed")
 pub fn for_each_indexed_js(
   items : () -> FixedArray[Any],
   render_item : (Any, () -> Int32) -> @element.DomNode,
@@ -17,6 +19,7 @@ pub fn for_each_indexed_js(
 }
 
 ///|
+#export_name("ssrFragment")
 pub fn ssr_fragment_js(
   children : FixedArray[@core.Node[@js.Any, String]],
 ) -> @core.Node[@js.Any, String] {
@@ -24,6 +27,7 @@ pub fn ssr_fragment_js(
 }
 
 ///|
+#export_name("ssrElement")
 pub fn ssr_element_js(
   tag : String,
   attrs : FixedArray[(String, @element.AttrValue)],
@@ -37,11 +41,13 @@ pub fn ssr_element_js(
 }
 
 ///|
+#export_name("Fragment")
 pub fn fragment_js(children : FixedArray[@element.DomNode]) -> @element.DomNode {
   fragment(Array::from_fixed_array(children))
 }
 
 ///|
+#export_name("createElementNs")
 pub fn create_element_ns_js(
   ns : String,
   tag : String,
@@ -57,6 +63,7 @@ pub fn create_element_ns_js(
 }
 
 ///|
+#export_name("routePageFull")
 pub fn route_page_full_js(
   path : String,
   component : String,
@@ -67,14 +74,18 @@ pub fn route_page_full_js(
 }
 
 ///|
+/// `#export_name` rejects optional arguments, so omitting `base` in JavaScript
+/// arrives here as `None`.
+#export_name("createRouter")
 pub fn create_router_js(
   routes : FixedArray[@routes.Routes],
-  base~ : String = "",
+  base : String?,
 ) -> BrowserRouter {
-  create_router(Array::from_fixed_array(routes), base~)
+  create_router(Array::from_fixed_array(routes), base?)
 }
 
 ///|
+#export_name("portalToBody")
 pub fn portal_to_body_js(
   children : FixedArray[@element.DomNode],
 ) -> @element.DomNode {
@@ -82,6 +93,7 @@ pub fn portal_to_body_js(
 }
 
 ///|
+#export_name("portalToSelector")
 pub fn portal_to_selector_js(
   selector : String,
   children : FixedArray[@element.DomNode],
@@ -90,6 +102,7 @@ pub fn portal_to_selector_js(
 }
 
 ///|
+#export_name("portalWithShadow")
 pub fn portal_with_shadow_js(
   children : FixedArray[@element.DomNode],
 ) -> @element.DomNode {
@@ -97,6 +110,7 @@ pub fn portal_with_shadow_js(
 }
 
 ///|
+#export_name("portalToElementWithShadow")
 pub fn portal_to_element_with_shadow_js(
   mount : @js_dom.Element,
   children : FixedArray[@element.DomNode],
@@ -105,6 +119,7 @@ pub fn portal_to_element_with_shadow_js(
 }
 
 ///|
+#export_name("jsx")
 pub fn jsx_js(
   tag : String,
   attrs : FixedArray[(String, @element.AttrValue)],
@@ -114,6 +129,7 @@ pub fn jsx_js(
 }
 
 ///|
+#export_name("jsxs")
 pub fn jsxs_js(
   tag : String,
   attrs : FixedArray[(String, @element.AttrValue)],
@@ -123,6 +139,7 @@ pub fn jsxs_js(
 }
 
 ///|
+#export_name("createElement")
 pub fn create_element_js(
   tag : String,
   attrs : FixedArray[(String, @element.AttrValue)],

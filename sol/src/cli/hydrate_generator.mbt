@@ -69,6 +69,9 @@ fn generate_hydrate_mbt(
         "///| When is_rerender is true, performs full re-render instead of hydration\n",
       )
       buf.write_string(
+        "#export_name(\"__sol_internal__client_\{func.name}\")\n",
+      )
+      buf.write_string(
         "pub fn __sol_internal__client_\{func.name}(element : @js.Any, state : @js.Any, _id : String, is_rerender : Bool) -> () -> Unit {\n",
       )
       buf.write_string("  let jsdom_el : @js_dom.Element = element.cast()\n")
@@ -105,7 +108,6 @@ fn generate_hydrate_mbt(
 fn generate_client_gen_pkg(
   client_pkg_path : String,
   client_alias : String,
-  exports : Array[String],
 ) -> String {
   let buf = StringBuilder()
   buf.write_string("import {\n")
@@ -118,11 +120,10 @@ fn generate_client_gen_pkg(
   }
   buf.write_string("}\n\n")
   buf.write_string("supported_targets = \"js\"\n\n")
+  // The hydrate wrappers carry #export_name, which needs a foreign library.
+  buf.write_string("pkgtype(kind: \"foreign_library\")\n\n")
   buf.write_string("options(\n")
-  let exports_str = exports.map(fn(n) { "\"\{n}\"" }).join(", ")
-  buf.write_string(
-    "  link: { \"js\": { \"exports\": [ \{exports_str} ], \"format\": \"esm\" } },\n",
-  )
+  buf.write_string("  link: { \"js\": { \"format\": \"esm\" } },\n")
   buf.write_string(")\n")
   buf.to_string()
 }

@@ -8,11 +8,8 @@ import {
 
 supported_targets = "js"
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: {
-    "js": {
-      "exports": [ "create_app", "create_fetch_handler" ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

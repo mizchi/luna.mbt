@@ -213,17 +213,17 @@ pub fn[Req : ToJson, Res : FromJson] create_typed_action_invoker_key(
 
 ///|
 /// Action form configuration
-pub struct ActionFormConfig[Res] {
+struct ActionFormConfig[Res] {
   /// Action URL
-  priv action : String
+  action : String
   /// Method (default: POST)
-  priv form_method : String
+  form_method : String
   /// On success callback
-  priv on_success : ((Res) -> Unit)?
+  on_success : ((Res) -> Unit)?
   /// On error callback
-  priv on_error : ((Int32, String) -> Unit)?
+  on_error : ((Int32, String) -> Unit)?
   /// On redirect callback (return false to prevent redirect)
-  priv on_redirect : ((String) -> Bool)?
+  on_redirect : ((String) -> Bool)?
 }
 
 ///|

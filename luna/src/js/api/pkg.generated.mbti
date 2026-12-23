@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/luna/js/api"
 
 import {
@@ -44,7 +44,7 @@ pub fn create_root((() -> Unit) -> Any) -> Any
 
 pub fn create_router(Array[@routes.Routes], base? : String) -> BrowserRouter
 
-pub fn create_router_js(FixedArray[@routes.Routes], base? : String) -> BrowserRouter
+pub fn create_router_js(FixedArray[@routes.Routes], String?) -> BrowserRouter
 
 pub fn create_signal(Any) -> @signals.Signal[Any]
 

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/luna/x/css"
 
 import {
@@ -694,9 +694,7 @@ pub fn Pseudo::not_equal(Self, Self) -> Bool
 pub fn Pseudo::to_repr(Self) -> @debug.Repr
 pub impl PseudoSelector for Pseudo
 
-pub struct Style {
-  // private fields
-}
+type Style
 pub fn Style::when(Self, Bool) -> Self
 pub fn Style::with_vars(Self, Array[(String, String)]) -> Self raise StyleError
 
@@ -709,9 +707,7 @@ pub fn StyleAttrs::equal(Self, Self) -> Bool
 pub fn StyleAttrs::not_equal(Self, Self) -> Bool
 pub fn StyleAttrs::to_repr(Self) -> @debug.Repr
 
-pub struct StyleRule {
-  // private fields
-}
+type StyleRule
 
 // Type aliases
 

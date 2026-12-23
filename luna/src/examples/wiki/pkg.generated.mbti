@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/luna/examples/wiki"
 
 import {
@@ -12,7 +12,6 @@ pub fn hydrate(@dom.Element, @js_core.Any) -> Unit
 // Errors
 
 // Types and methods
-type WikiPage
 
 // Type aliases
 

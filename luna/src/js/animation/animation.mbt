@@ -146,6 +146,7 @@ pub fn animate(
 }
 
 ///|
+#export_name("measure")
 pub fn measure(element : @dom.Element) -> Rect {
   let bounds = read_bounds(element)
   { left: bounds[0], top: bounds[1], width: bounds[2], height: bounds[3], }
@@ -237,16 +238,20 @@ extern "js" fn transform_frame(transform : String) -> Keyframe =
   #| transform => ({ transform })
 
 ///|
+/// `#export_name` rejects optional arguments. The JavaScript wrapper always
+/// passes `respect_reduced_motion`; `None` keeps the default of `true`.
+#export_name("play")
 pub fn play_js(
   element : @dom.Element,
   frames : FixedArray[Keyframe],
   options : Options,
-  respect_reduced_motion~ : Bool = true,
+  respect_reduced_motion : Bool?,
 ) -> Animation {
-  play_native(element, frames, options, respect_reduced_motion)
+  play_native(element, frames, options, respect_reduced_motion.unwrap_or(true))
 }
 
 ///|
+#export_name("flipFrames")
 pub fn flip_frames_js(
   from : Rect,
   to : Rect,

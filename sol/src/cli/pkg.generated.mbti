@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/sol/cli"
 
 import {
@@ -215,6 +215,7 @@ pub fn ContractTsConfig::to_repr(Self) -> @debug.Repr
 
 pub(all) struct FuncExport {
   name : String
+  js_name : String
   signature : String
   contract : ClientComponentContract
   package_path : String
