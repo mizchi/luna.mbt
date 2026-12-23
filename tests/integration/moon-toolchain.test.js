@@ -36,16 +36,16 @@ if (args[0] === 'version') console.log(${JSON.stringify(version)});
 }
 
 test("npm builds reject an old MoonBit compiler before compiling dependencies", () => {
-  buildWithCompiler("moon 0.1.20260920\nmoonc v0.10.14+7d59c7ec9 (2026-09-18)", (result, calls) => {
+  buildWithCompiler("moonc v0.10.19+bee578715 (2026-11-02)", (result, calls) => {
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /requires MoonBit v0\.10\.15 or newer/);
+    assert.match(result.stderr, /requires MoonBit v1\.0\.0 or newer/);
     assert.match(result.stderr, /moon upgrade/);
     assert.ok(!calls.some(([command]) => command === "build"));
   });
 });
 
 test("npm builds accept the supported compiler and run the release build", () => {
-  buildWithCompiler("moon 0.1.20261012\nmoonc v0.10.15+943464bfa (2026-10-12)", (result, calls) => {
+  buildWithCompiler("moon 0.1.20261218 (6ec65ea 2026-12-18)\nmoonc v1.0.0-rc3+59b6157b9 (2026-12-22)", (result, calls) => {
     assert.equal(result.status, 0, result.stderr);
     assert.deepEqual(calls.at(-1), ["build", "--target", "js", "--release"]);
   });

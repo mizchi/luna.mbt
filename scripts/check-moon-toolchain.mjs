@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
 
-// The updated parser/lexer dependencies require Int32 support. Check the
-// compiler (moonc), not the date-based moon CLI.
-const minimum = [0, 10, 15];
+// The dependencies do not build with moonc 0.10.19. Check the compiler (moonc),
+// not the date-based moon CLI. 1.0.0 release candidates pass.
+const minimum = [1, 0, 0];
 const result = spawnSync("moon", ["version", "--all"], { encoding: "utf8" });
 
 if (result.error || result.status !== 0) {
