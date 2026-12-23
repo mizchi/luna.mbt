@@ -88,14 +88,14 @@ test "collect_exported_islands merges deprecated link exports without duplicates
   let mem = fs.memfs()
   mem.mkdirSync("/client", recursive=true)
   mem.writeFileSync(
-    "/client/moon.pkg", "options(link: { \"js\": { \"exports\": [\"legacy\", \"counter\"] } })",
+    "/client/moon.pkg", "options(link: { \"js\": { \"exports\": [\"counter\", \"legacy\"] } })",
   )
   mem.writeFileSync(
-    "/client/counter.mbt", "#export_name(\"counter\")\npub fn counter(props : CounterProps) -> DomNode { render(props) }\n",
+    "/client/counter.mbt", "#export_name(\"counterIsland\")\npub fn counter(props : CounterProps) -> DomNode { render(props) }\n",
   )
   assert_eq(collect_exported_islands_with_fs(fs, "/client"), [
     ("legacy", "legacy"),
-    ("counter", "counter"),
+    ("counter", "counterIsland"),
   ])
   assert_eq(collect_exported_islands_with_fs(fs, "/missing"), [])
 }

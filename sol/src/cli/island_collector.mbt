@@ -368,14 +368,12 @@ fn[FS : @env.FileSystem] collect_exported_islands_with_fs(
   fs : FS,
   island_dir : String,
 ) -> Array[(String, String)] {
-  let exports = read_exports_from_pkg_with_fs(fs, island_dir).map(name => {
-    (name, name)
-  })
-  for item in collect_annotated_exports_with_fs(fs, island_dir) {
-    if !exports.iter().any(existing => existing.0 == item.0) {
-      exports.push(item)
-    }
-  }
+  let annotated = collect_annotated_exports_with_fs(fs, island_dir)
+  // For a function in both places, MoonBit exports only the annotated name.
+  let exports = read_exports_from_pkg_with_fs(fs, island_dir)
+    .filter(name => !annotated.iter().any(item => item.0 == name))
+    .map(name => (name, name))
+  exports.append(annotated)
   exports
 }
 
