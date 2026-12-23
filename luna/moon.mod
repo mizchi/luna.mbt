@@ -11,7 +11,7 @@ import {
   "mizchi/js@0.13.1",
   "mizchi/js_browser@0.13.1",
   "mizchi/npm_typed@0.1.18",
-  "moonbitlang/parser@0.4.5",
+  "moonbitlang/parser@0.4.9",
   "mizchi/signals@0.6.6",
   "mizchi/x@0.7.1",
   // Override x's lower bound with the release using moon.mod.
