@@ -1,5 +1,5 @@
 ///|
-test "parse_exported_funcs returns annotated functions by MoonBit name" {
+test "parse_exported_funcs returns MoonBit and JavaScript names" {
   let content =
     #|///|
     #|/// Mentions #export_name("doc_only") in a comment.
@@ -19,7 +19,8 @@ test "parse_exported_funcs returns annotated functions by MoonBit name" {
     #|  render(props, label)
     #|}
   assert_eq(@parser.parse_exported_funcs(content, "client.mbt"), [
-    "contact_form", "counter",
+    ("contact_form", "contactForm"),
+    ("counter", "counter"),
   ])
 }
 

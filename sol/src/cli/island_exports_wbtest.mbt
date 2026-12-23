@@ -68,7 +68,7 @@ test "collect_exported_islands reads #export_name from client sources" {
     "/client/moon.pkg", "supported_targets = \"js\"\npkgtype(kind: \"foreign_library\")\n",
   )
   mem.writeFileSync(
-    "/client/wc_counter.mbt", "#export_name(\"wc_counter\")\npub fn wc_counter(props : WcCounterProps) -> DomNode { render(props) }\n",
+    "/client/wc_counter.mbt", "#export_name(\"wcCounter\")\npub fn wc_counter(props : WcCounterProps) -> DomNode { render(props) }\n",
   )
   mem.writeFileSync(
     "/client/counter.mbt", "pub fn helper() -> Int { 1 }\n\n#export_name(\"counter\")\npub fn counter(props : CounterProps) -> DomNode { render(props) }\n",
@@ -77,7 +77,8 @@ test "collect_exported_islands reads #export_name from client sources" {
     "/client/counter_test.mbt", "#export_name(\"fixture\")\npub fn fixture() -> Int { 1 }\n",
   )
   assert_eq(collect_exported_islands_with_fs(fs, "/client"), [
-    "counter", "wc_counter",
+    ("counter", "counter"),
+    ("wc_counter", "wcCounter"),
   ])
 }
 
@@ -93,7 +94,8 @@ test "collect_exported_islands merges deprecated link exports without duplicates
     "/client/counter.mbt", "#export_name(\"counter\")\npub fn counter(props : CounterProps) -> DomNode { render(props) }\n",
   )
   assert_eq(collect_exported_islands_with_fs(fs, "/client"), [
-    "legacy", "counter",
+    ("legacy", "legacy"),
+    ("counter", "counter"),
   ])
   assert_eq(collect_exported_islands_with_fs(fs, "/missing"), [])
 }

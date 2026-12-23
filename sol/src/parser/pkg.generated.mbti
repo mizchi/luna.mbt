@@ -8,7 +8,7 @@ pub fn get_props_structs(Array[StructDef]) -> Array[StructDef]
 
 pub fn get_standalone_funcs(Array[PubFunc]) -> Array[String]
 
-pub fn parse_exported_funcs(String, String) -> Array[String]
+pub fn parse_exported_funcs(String, String) -> Array[(String, String)]
 
 pub fn parse_pub_funcs(String, String) -> Array[PubFunc] raise
 

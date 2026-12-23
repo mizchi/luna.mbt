@@ -448,10 +448,11 @@ async fn[FS : @env.FileSystem] run_generate_command_with_fs(
     for island_pattern in config.islands {
       let island_dir = @path.join2(cwd, island_pattern)
       let exports = collect_exported_islands(island_dir)
-      for export_name in exports {
+      for item in exports {
+        let (name, js_name) = item
         // Skip __sol_internal__client_* exports (they are generated, not source functions)
-        if !export_name.has_prefix("__sol_internal__client_") {
-          result.push(func_export_from_name(export_name, island_pattern))
+        if !name.has_prefix("__sol_internal__client_") {
+          result.push(func_export_from_name(name, island_pattern, js_name~))
         }
       }
     }
