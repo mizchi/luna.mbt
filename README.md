@@ -79,16 +79,15 @@ example. Run `just test-void-e2e` to verify it in isolation.
 
 ## Development
 
-Use MoonBit 0.10.19 (`0.10.19+bee578715`, the version CI pins) and Node.js
-24.15 or newer. moonc 0.10.20 changes how arrays reach JavaScript and breaks
-the `mizchi/js*` FFI, so do not run `moon upgrade`: it installs the latest
-toolchain. Install 0.10.19 instead, then run `moon update`. The current
-dependencies use the newer MoonBit collection APIs and jsdom's updated Node
-requirements. All npm packages and examples share the root pnpm workspace and
-`pnpm-lock.yaml`; run `pnpm install` from the repository root.
+Use the latest MoonBit toolchain, as CI does, and Node.js 24.15 or newer. Run
+`moon upgrade`, then `moon update`. The current dependencies need MoonBit 1.0
+(release candidates included) and do not build with 0.10.19; jsdom sets the
+Node.js requirement. All npm packages and examples share the root pnpm
+workspace and `pnpm-lock.yaml`; run `pnpm install` from the repository root.
 
-Keep `parser 0.4.5`, `lexer 0.4.5`, and `moon_config 0.4.4` aligned across
-Luna and Sol. These dependencies require `moonc 0.10.15` or newer for `Int32` support.
+Keep `parser 0.4.9`, `lexer 0.4.5`, and `moon_config 0.4.6` aligned across
+Luna and Sol. Upgrade them together: each `parser` release depends on matching
+versions of the other two.
 
 The root `moon.work` includes the six libraries, documentation, and all 15
 MoonBit example modules under `sol/examples`, `astra/examples`, and
@@ -115,10 +114,9 @@ Integration test files run sequentially because the example matrix regenerates
 packages that other workspace builds also read.
 
 `pnpm build:moon` and the npm publish hooks check the compiler returned by
-`moon version --all` before building. If it reports an older `moonc`, install
-0.10.19 (not `moon upgrade`, which goes past it) and run `moon update` in your
-normal shell. An alternate toolchain
-used in a separate shell does not update the compiler on your default PATH.
+`moon version --all` before building. If it reports a `moonc` older than 1.0,
+run `moon upgrade` and `moon update` in your normal shell. An alternate
+toolchain used in a separate shell does not update the compiler on your default PATH.
 
 ```sh
 just check          # Generate examples, then type check workspace-wide
