@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/sol/builder"
 
 // Values
@@ -23,9 +23,7 @@ pub fn send_ready() -> Unit
 // Errors
 
 // Types and methods
-pub struct IpcMessage {
-  // private fields
-}
+type IpcMessage
 
 pub(all) struct JobResult {
   job_id : Int32

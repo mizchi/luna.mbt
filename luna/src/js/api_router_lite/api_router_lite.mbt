@@ -199,18 +199,21 @@ extern "js" fn _router_get_base(router : Any) -> String =
 
 ///|
 /// Create a page route
+#export_name("routePage")
 pub fn route_page(path : String, component : Any) -> Any {
   _route_page(path, component)
 }
 
 ///|
 /// Create a page route with title
+#export_name("routePageTitled")
 pub fn route_page_titled(path : String, component : Any, title : String) -> Any {
   _route_page_titled(path, component, title)
 }
 
 ///|
 /// Create a page route with full options
+#export_name("routePageFull")
 pub fn route_page_full(
   path : String,
   component : Any,
@@ -222,36 +225,42 @@ pub fn route_page_full(
 
 ///|
 /// Create a BrowserRouter from routes definition
+#export_name("createRouter")
 pub fn create_router(routes : FixedArray[Any], base : String) -> Any {
   _create_router(routes, base)
 }
 
 ///|
 /// Navigate to a path
+#export_name("routerNavigate")
 pub fn router_navigate(router : Any, path : String) -> Unit {
   _router_navigate(router, path)
 }
 
 ///|
 /// Replace current path
+#export_name("routerReplace")
 pub fn router_replace(router : Any, path : String) -> Unit {
   _router_replace(router, path)
 }
 
 ///|
 /// Get current path
+#export_name("routerGetPath")
 pub fn router_get_path(router : Any) -> String {
   _router_get_path(router)
 }
 
 ///|
 /// Get current match result
+#export_name("routerGetMatch")
 pub fn router_get_match(router : Any) -> Any {
   _router_get_match(router)
 }
 
 ///|
 /// Get base path
+#export_name("routerGetBase")
 pub fn router_get_base(router : Any) -> String {
   _router_get_base(router)
 }

@@ -18,6 +18,7 @@ pub extend TodoListProps with ToJson::{to_json}
 
 ///|
 /// Todo stats island - shows count with live updates
+#export_name("todo_list")
 pub fn todo_list(props : TodoListProps) -> DomNode {
   let total = @signal.signal(props.total)
   let completed = @signal.signal(props.completed)

@@ -8,18 +8,8 @@ import {
 
 supported_targets = "js"
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: {
-    "js": {
-      "exports": [
-        "get_theme_variables:getThemeVariables",
-        "get_switch_css:getSwitchCss",
-        "get_checkbox_css:getCheckboxCss",
-        "get_tabs_css:getTabsCss",
-        "get_accordion_css:getAccordionCss",
-        "get_all_css:getAllCss",
-      ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

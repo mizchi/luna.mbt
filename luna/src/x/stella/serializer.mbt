@@ -21,6 +21,7 @@ pub fn format_state_attr(state : StateConfig) -> String? {
 ///|
 /// Generate a <script type="luna/json"> element for state
 /// Used when state is too large for inline attribute
+#export_name("generate_state_script")
 pub fn generate_state_script(id : String, json : String) -> String {
   let escaped = @render.escape_json_for_script(json)
   let sb = StringBuilder(capacity=escaped.length() + 64)

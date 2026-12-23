@@ -62,7 +62,7 @@ pub fn generate_doc_templates(
     { path: "sol.config.json", content: sol_config, },
     {
       path: "app/server/moon.pkg",
-      content: "import {\n  \"mizchi/sol\" @sol,\n  \"moonbitlang/async\",\n}\n\nsupported_targets = \"js\"\nwarnings = \"-67-29\"\n\noptions(\n  \"is-main\": true,\n  link: { \"js\": { \"format\": \"esm\" } },\n)",
+      content: "import {\n  \"mizchi/sol\" @sol,\n  \"moonbitlang/async\",\n}\n\nsupported_targets = \"js\"\nwarnings = \"-67-29\"\n\npkgtype(kind: \"executable\")\n\noptions(\n  link: { \"js\": { \"format\": \"esm\" } },\n)",
     },
     { path: "app/server/main.mbt", content: template_routes_main_mbt(), },
     {

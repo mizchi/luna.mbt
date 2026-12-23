@@ -100,7 +100,7 @@ Three things to notice:
   `.input`, `.submit` etc. all return something compatible with the `on=...`
   argument of element factories.
 
-This file is paired with a `moon.pkg` that declares the JS target and is-main,
+This file is paired with a `moon.pkg` that declares the JS target and `pkgtype`,
 plus an `index.html` that loads the moon-built JS. The full set of files
 required for a new example is in `.claude/skills/luna-csr-app-scaffolding/`.
 

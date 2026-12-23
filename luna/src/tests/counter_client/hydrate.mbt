@@ -24,6 +24,7 @@ extern "js" fn js_setAttribute(
 /// Hydrate a counter element
 /// Called by ln-loader with: hydrate(element, state)
 /// Uses @dom.hydrate to connect the VNode to existing DOM
+#export_name("hydrate")
 pub fn hydrate(el : @js_dom.Element, state : @js.Any) -> Unit {
   // Parse initial count from state
   let initial_count = js_getCount(state)

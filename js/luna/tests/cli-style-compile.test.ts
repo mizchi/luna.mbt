@@ -104,7 +104,7 @@ describe("static style compilation", () => {
     for (const file of readdirSync(resolve("luna/src/x/css"))) {
       if (file === "moon.pkg" || (file.endsWith(".mbt") && !file.endsWith("_test.mbt"))) copyFileSync(resolve("luna/src/x/css", file), join(input, "css", file));
     }
-    writeFileSync(join(input, "app/moon.pkg"), 'import { "tests/style-modes/css" }\noptions(link: { "js": { "exports": ["result"], "format": "esm" } })\n');
+    writeFileSync(join(input, "app/moon.pkg"), 'import { "tests/style-modes/css" }\npkgtype(kind: "foreign_library")\noptions(link: { "js": { "format": "esm" } })\n');
     const cases = [
       `@css.attrs([${base}, ${override}]).class_name`,
       `@css.attrs([${base}, @css.compose([${override}, @css.create([@css.unset(@css.Color)])])]).class_name`,
@@ -112,7 +112,7 @@ describe("static style compilation", () => {
       '@css.attrs([@css.create([@css.rule_on(@css.Hover, @css.Color, "red"), @css.unset(@css.Color), @css.rule(@css.Color, "green"), @css.rule(@css.Color, "blue")])]).class_name',
       '@css.stylesheet([@css.create([@css.rule_on(@css.Before, @css.Content, "\\\"日本語😀</style>\\\"")])])',
     ];
-    writeFileSync(join(input, "app/demo.mbt"), `pub fn result() -> String { ${cases.join(' + "|" + ')} }\n`);
+    writeFileSync(join(input, "app/demo.mbt"), `#export_name("result")\npub fn result() -> String { ${cases.join(' + "|" + ')} }\n`);
     const outputs: {value: string; code: string}[] = [];
     for (const mode of ["runtime", "optimized"] as const) {
       const out = join(dir, mode);

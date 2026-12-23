@@ -14,11 +14,8 @@ import {
 
 supported_targets = "js"
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: {
-    "js": {
-      "exports": [ "render_html", "css_text", "hydrate_demo" ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

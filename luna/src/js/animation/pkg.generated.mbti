@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/luna/js/animation"
 
 import {
@@ -24,7 +24,7 @@ pub fn measure(@dom.Element) -> Rect
 
 pub fn play(@dom.Element, Array[Keyframe], Options, respect_reduced_motion? : Bool) -> Animation
 
-pub fn play_js(@dom.Element, FixedArray[Keyframe], Options, respect_reduced_motion? : Bool) -> Animation
+pub fn play_js(@dom.Element, FixedArray[Keyframe], Options, Bool?) -> Animation
 
 // Errors
 

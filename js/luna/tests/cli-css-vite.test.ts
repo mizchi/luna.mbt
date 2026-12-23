@@ -112,8 +112,8 @@ test("production Vite build runs MoonBit and bundles compiled CSS and JS", async
   for (const file of readdirSync(resolve("luna/src/x/css"))) {
     if (file === "moon.pkg" || (file.endsWith(".mbt") && !file.endsWith("_test.mbt"))) copyFileSync(resolve("luna/src/x/css", file), join(root, "input/css", file));
   }
-  writeFileSync(join(root, "input/app/moon.pkg"), 'import { "tests/css-vite/css" }\nsupported_targets = "js"\noptions(link: { "js": { "exports": ["class_name"], "format": "esm" } })\n');
-  writeFileSync(join(root, "input/app/app.mbt"), 'pub fn class_name() -> String { @css.attrs([@css.create([@css.rule(@css.Color, "red")])]).class_name }');
+  writeFileSync(join(root, "input/app/moon.pkg"), 'import { "tests/css-vite/css" }\nsupported_targets = "js"\npkgtype(kind: "foreign_library")\noptions(link: { "js": { "format": "esm" } })\n');
+  writeFileSync(join(root, "input/app/app.mbt"), '#export_name("class_name")\npub fn class_name() -> String { @css.attrs([@css.create([@css.rule(@css.Color, "red")])]).class_name }');
   writeFileSync(join(root, "main.js"), 'import "virtual:luna-compiled.css"; import {class_name} from "virtual:luna-compiled/app/app.js"; document.body.className = class_name();');
   writeFileSync(join(root, "index.html"), '<script type="module" src="/main.js"></script>');
   await viteBuild({ configFile: false, root, logLevel: "silent", plugins: [lunaCssCompile({ input: "input", outputDir: "output", cssPackage: "tests/css-vite/css" })], build: { minify: false } });
@@ -125,7 +125,7 @@ test("production Vite build runs MoonBit and bundles compiled CSS and JS", async
     let builds = 0;
     watcher.on("event", event => { if (event.code === "END") builds++; });
     await vi.waitFor(() => expect(builds).toBeGreaterThan(0));
-    writeFileSync(join(root, "input/app/app.mbt"), 'pub fn class_name() -> String { @css.attrs([@css.create([@css.rule(@css.Color, "green")])]).class_name }');
+    writeFileSync(join(root, "input/app/app.mbt"), '#export_name("class_name")\npub fn class_name() -> String { @css.attrs([@css.create([@css.rule(@css.Color, "green")])]).class_name }');
     await vi.waitFor(() => {
       const html = readFileSync(join(root, "dist/index.html"), "utf8");
       const css = html.match(/href="([^\"]+\.css)"/)![1];

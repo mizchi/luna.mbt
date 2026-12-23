@@ -1196,9 +1196,10 @@ test "template_routes_main_mbt: has async fn main and create_app facade" {
 }
 
 ///|
-test "template_routes_moon_pkg: user-managed has is-main, minimal imports" {
+test "template_routes_moon_pkg: user-managed is executable, minimal imports" {
   let content = @cli.template_routes_moon_pkg("tester/myapp")
-  assert_true(content.contains("\"is-main\": true"))
+  assert_true(content.contains("pkgtype(kind: \"executable\")"))
+  assert_false(content.contains("is-main"))
   assert_true(content.contains("\"mizchi/sol\" @sol"))
   assert_true(content.contains("\"moonbitlang/async\""))
   assert_true(content.contains("\"format\": \"esm\""))
@@ -1367,8 +1368,22 @@ test "template_client_counter_moon_pkg: uses current luna/signals imports" {
   assert_true(content.contains("\"moonbitlang/core/json\""))
   assert_true(content.contains("\"mizchi/luna/dom\" @element"))
   assert_true(content.contains("\"mizchi/signals\" @signal"))
-  assert_true(content.contains("\"counter\""))
-  assert_true(content.contains("\"api_tools\""))
+  assert_true(content.contains("pkgtype(kind: \"foreign_library\")"))
+  assert_false(content.contains("exports"))
+}
+
+///|
+test "client templates mark each island with #export_name" {
+  assert_true(
+    @cli.template_client_counter_mbt().contains(
+      "#export_name(\"counter\")\npub fn counter(",
+    ),
+  )
+  assert_true(
+    @cli.template_client_api_tools_mbt().contains(
+      "#export_name(\"api_tools\")\npub fn api_tools(",
+    ),
+  )
 }
 
 ///|

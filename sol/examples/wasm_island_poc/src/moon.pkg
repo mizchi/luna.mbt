@@ -2,13 +2,12 @@ import {
   "mizchi/js_core" @core,
 }
 
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 options(
   link: {
     "wasm-gc": {
       "use-js-builtin-string": true,
-      "exports": [ "render", "handle_click" ],
       "export-memory-name": "memory",
     },
   },

@@ -342,7 +342,7 @@ test("sol generate: contract manifest drives route/action/client asset types", (
       path.join(sandbox, "app", "__gen__", "types", "moon.pkg"),
       "utf8"
     );
-    assert.match(pkg, /"counter"/);
+    assert.doesNotMatch(pkg, /pkgtype|link|exports/, "types package is a plain MoonBit library");
     assert.match(pkg, /"mizchi\/sol\/router" @router/);
     assert.match(pkg, /"mizchi\/sol\/action" @action/);
 

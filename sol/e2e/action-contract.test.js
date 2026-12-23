@@ -72,7 +72,7 @@ test("action public API only exposes typed action keys", () => {
   assert.match(mbti, /TypedActionKey::from_key/);
   assert.match(mbti, /pub fn\[K : ActionKey\] ActionDef::from_key/);
   assert.match(mbti, /pub fn\[K : ActionKey\] ActionRegistry::register_key/);
-  assert.match(mbti, /pub struct ActionFormConfig\[Res\]/);
+  assert.match(mbti, /^type ActionFormConfig\[Res\]/m);
   assert.match(mbti, /ActionFormConfig::from_key\(TypedActionKey\[Req, Res\]\)/);
   assert.match(mbti, /pub fn\[Res : (?:@json\.)?FromJson\] submit_form_as_action/);
   assert.match(mbti, /pub enum TypedActionResponse\[Res\]/);
@@ -168,7 +168,7 @@ test("hmr public API wraps websocket clients", () => {
     /@core\.Any|@mizchi\/js\/core\.Any/,
     "hmr public API must not expose JavaScript Any"
   );
-  assert.match(mbti, /pub struct HmrClient/);
+  assert.match(mbti, /^type HmrClient$/m);
   assert.match(mbti, /pub fn HmrClient::send\(Self, String\) -> Unit/);
   assert.match(mbti, /pub fn HmrClient::close\(Self\) -> Unit/);
   assert.match(mbti, /pub fn HmrClient::is_open\(Self\) -> Bool/);
@@ -199,7 +199,7 @@ test("builder public API wraps IPC messages", () => {
     );
   }
 
-  assert.match(builderMbti, /pub struct IpcMessage/);
+  assert.match(builderMbti, /^type IpcMessage$/m);
   assert.match(builderMbti, /pub fn on_message\(\(IpcMessage\) -> Unit\) -> Unit/);
   assert.match(builderMbti, /pub fn send_message\(IpcMessage\) -> Bool/);
   assert.match(builderMbti, /pub fn ParentMessage::to_json\(Self\) -> IpcMessage/);

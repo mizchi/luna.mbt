@@ -42,6 +42,7 @@ extern "js" fn js_setAttribute(
 ///|
 /// Signal/Effect basic test component
 /// Tests: Signal get/set, Effect auto-tracking, reactive text updates
+#export_name("hydrate_signal_effect")
 pub fn hydrate_signal_effect(el : @js_dom.Element, state : @js.Any) -> Unit {
   let initial = js_getInt(state, "count")
   let count_sig = @resource.signal(initial)
@@ -105,6 +106,7 @@ pub fn hydrate_signal_effect(el : @js_dom.Element, state : @js.Any) -> Unit {
 ///|
 /// Dynamic attributes test component
 /// Tests: Dynamic class, dynamic style, attribute updates
+#export_name("hydrate_dynamic_attrs")
 pub fn hydrate_dynamic_attrs(el : @js_dom.Element, state : @js.Any) -> Unit {
   let active = @resource.signal(js_getBool(state, "active"))
   let color = @resource.signal(js_getString(state, "color"))
@@ -183,6 +185,7 @@ pub fn hydrate_dynamic_attrs(el : @js_dom.Element, state : @js.Any) -> Unit {
 ///|
 /// Show/hide toggle test component
 /// Tests: Conditional rendering with show()
+#export_name("hydrate_show_toggle")
 pub fn hydrate_show_toggle(el : @js_dom.Element, state : @js.Any) -> Unit {
   let visible = @resource.signal(js_getBool(state, "visible"))
   let vnode = @luna.h("div", [], [
@@ -219,6 +222,7 @@ pub fn hydrate_show_toggle(el : @js_dom.Element, state : @js.Any) -> Unit {
 ///|
 /// For each list test component
 /// Tests: List rendering with for_each()
+#export_name("hydrate_for_each")
 pub fn hydrate_for_each(el : @js_dom.Element, state : @js.Any) -> Unit {
   let items = @resource.signal(js_get_string_list(state, "items"))
   // Store the pending input value separately since we need to capture it at add time
@@ -309,6 +313,7 @@ pub fn hydrate_for_each(el : @js_dom.Element, state : @js.Any) -> Unit {
 ///|
 /// Multiple event types test component
 /// Tests: click, dblclick handlers
+#export_name("hydrate_events")
 pub fn hydrate_events(el : @js_dom.Element, _state : @js.Any) -> Unit {
   let click_count = @resource.signal(0)
   let dblclick_count = @resource.signal(0)
@@ -387,6 +392,7 @@ priv struct SortableItem {
 ///|
 /// Sortable list test component
 /// Tests: List reordering without destroying DOM instances
+#export_name("hydrate_sortable_list")
 pub fn hydrate_sortable_list(el : @js_dom.Element, state : @js.Any) -> Unit {
   // Parse initial items from state
   let initial_items = js_get_string_list(state, "items")
@@ -455,6 +461,7 @@ pub fn hydrate_sortable_list(el : @js_dom.Element, state : @js.Any) -> Unit {
 ///|
 /// Input binding test component
 /// Tests: Form interaction via signals
+#export_name("hydrate_input_binding")
 pub fn hydrate_input_binding(el : @js_dom.Element, state : @js.Any) -> Unit {
   let text_value = @resource.signal(js_getString(state, "text"))
   let submitted = @resource.signal("")
@@ -533,6 +540,7 @@ pub fn hydrate_input_binding(el : @js_dom.Element, state : @js.Any) -> Unit {
 ///|
 /// Element ref test component
 /// Tests: ref_ callback for direct DOM element access
+#export_name("hydrate_element_ref")
 pub fn hydrate_element_ref(el : @js_dom.Element, _state : @js.Any) -> Unit {
   // Store ref to the input element
   let input_ref : Ref[@js_dom.Element?] = Ref(None)

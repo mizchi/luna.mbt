@@ -314,7 +314,7 @@ pub fn template_routes_mbt(package_name : String) -> String {
 }
 
 ///|
-/// Routes moon.pkg (user-managed with is-main)
+/// Routes moon.pkg (user-managed executable)
 pub fn template_routes_moon_pkg(package_name : String) -> String {
   let tmpl =
     #|import {
@@ -328,8 +328,9 @@ pub fn template_routes_moon_pkg(package_name : String) -> String {
     #|supported_targets = "js"
     #|warnings = "-67-29"
     #|
+    #|pkgtype(kind: "executable")
+    #|
     #|options(
-    #|  "is-main": true,
     #|  link: { "js": { "format": "esm" } },
     #|)
   tmpl.replace_all(old="{{PACKAGE_NAME}}", new=package_name)
@@ -385,6 +386,7 @@ pub fn template_client_counter_mbt() -> String {
     #|
     #|///|
     #|/// Counter component
+    #|#export_name("counter")
     #|pub fn counter(props : CounterProps) -> DomNode {
     #|  let count = @signal.signal(props.initial_count)
     #|  div(class="counter", [
@@ -481,6 +483,7 @@ pub fn template_client_api_tools_mbt() -> String {
     #|  )
     #|}
     #|
+    #|#export_name("api_tools")
     #|pub fn api_tools(props : ApiToolsProps) -> @element.DomNode {
     #|  let selected = @signal.signal("all")
     #|  let status = @signal.signal("Ready")
@@ -591,8 +594,10 @@ pub fn template_client_counter_moon_pkg() -> String {
     #|
     #|supported_targets = "js"
     #|
+    #|pkgtype(kind: "foreign_library")
+    #|
     #|options(
-    #|  link: { "js": { "exports": [ "counter", "api_tools" ], "format": "esm" } },
+    #|  link: { "js": { "format": "esm" } },
     #|)
   )
 }
@@ -607,10 +612,6 @@ pub fn template_gen_types_moon_pkg() -> String {
     #|}
     #|
     #|supported_targets = "js"
-    #|
-    #|options(
-    #|  link: { "js": { "exports": [ "CounterProps", "ApiToolsProps", "counter_at", "counter", "api_tools_at", "api_tools" ], "format": "esm" } },
-    #|)
   )
 }
 
@@ -799,8 +800,9 @@ pub fn template_cloudflare_routes_moon_pkg(package_name : String) -> String {
     #|supported_targets = "js"
     #|warnings = "-67-29"
     #|
+    #|pkgtype(kind: "executable")
+    #|
     #|options(
-    #|  "is-main": true,
     #|  link: { "js": { "format": "esm" } },
     #|)
   tmpl.replace_all(old="{{PACKAGE_NAME}}", new=package_name)

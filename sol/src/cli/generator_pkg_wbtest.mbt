@@ -5,6 +5,9 @@ test "generate_server_pkg: uses modern import alias syntax" {
   assert_true(content.contains("\"mizchi/sol_adapter_node\" @sol_node"))
   assert_true(!content.contains(" as @"))
   assert_true(!content.contains("\"mizchi/js_core\""))
+  assert_true(content.contains("pkgtype(kind: \"executable\")"))
+  assert_false(content.contains("is-main"))
+  assert_false(content.contains("exports"))
 }
 
 ///|
@@ -21,14 +24,27 @@ test "generate_server_pkg: cloudflare runtime does not import node adapter" {
 
 ///|
 test "generate_client_gen_pkg: uses modern import alias syntax" {
-  let content = generate_client_gen_pkg("tester/myapp/client", "client", [
-    "__sol_internal__client_counter",
-  ])
+  let content = generate_client_gen_pkg("tester/myapp/client", "client")
   assert_true(content.contains("\"tester/myapp/client\" @client"))
   assert_true(content.contains("\"mizchi/js_browser/dom\" @js_dom"))
   assert_true(content.contains("\"mizchi/js_core\" @js"))
   assert_true(content.contains("\"mizchi/luna/dom/client\" @wc"))
   assert_true(!content.contains(" as @"))
+  assert_true(content.contains("pkgtype(kind: \"foreign_library\")"))
+  assert_false(content.contains("exports"))
+}
+
+///|
+test "generate_hydrate_mbt: exports each wrapper with #export_name" {
+  let content = generate_hydrate_mbt(
+    [func_export_from_name("counter", "app/client")],
+    "app_client",
+  )
+  assert_true(
+    content.contains(
+      "#export_name(\"__sol_internal__client_counter\")\npub fn __sol_internal__client_counter(",
+    ),
+  )
 }
 
 ///|

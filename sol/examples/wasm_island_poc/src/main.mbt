@@ -5,12 +5,8 @@
 let count : Ref[Int] = Ref(0)
 
 ///|
-fn main {
-  render()
-}
-
-///|
 /// Render the counter UI into the target element
+#export_name("render")
 pub fn render() -> Unit {
   let global = @core.global_this()
   let document = global["document"]
@@ -26,6 +22,7 @@ pub fn render() -> Unit {
 
 ///|
 /// Handle button click - increment and re-render
+#export_name("handle_click")
 pub fn handle_click() -> Unit {
   count.val = count.val + 1
   render()

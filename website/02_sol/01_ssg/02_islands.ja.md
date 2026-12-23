@@ -42,6 +42,7 @@ Islands ディレクトリを設定します：
 
 ```moonbit
 // src/examples/wiki/main.mbt
+#export_name("hydrate")
 pub fn hydrate(el : @js_dom.Element, _state : @js.Any) -> Unit {
   let container = @luna_dom.DomElement::from_dom(el)
   @luna_dom.render(container, @luna_dom.text("Hello from an island"))
@@ -59,8 +60,10 @@ import {
 
 supported_targets = "js"
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: { "js": { "format": "esm", "exports": ["hydrate"] } },
+  link: { "js": { "format": "esm" } },
 )
 ```
 
@@ -122,6 +125,7 @@ fn create_routes() -> Array[@routes.Routes] {
   ]
 }
 
+#export_name("hydrate")
 pub fn hydrate(el : @js_dom.Element, _state : @js.Any) -> Unit {
   let base = "/wiki"
   let routes = create_routes()

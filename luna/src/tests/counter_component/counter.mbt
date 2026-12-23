@@ -49,6 +49,7 @@ pub fn render_counter(
 /// Render counter to HTML string (for SSR)
 /// Uses static signal value and noop handlers
 /// Uses render_to_string_with_hydration to add sol:hk markers for client hydration
+#export_name("render_counter_html")
 pub fn render_counter_html(count : Int) -> String {
   let sig = @resource.signal(count)
   let noop = @luna.event_handler()
@@ -58,6 +59,7 @@ pub fn render_counter_html(count : Int) -> String {
 
 ///|
 /// Serialize state to JSON string
+#export_name("serialize_state")
 pub fn serialize_state(count : Int) -> String {
   "{\"count\":" + count.to_string() + "}"
 }

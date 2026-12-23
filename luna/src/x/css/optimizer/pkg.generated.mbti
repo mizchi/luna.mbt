@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/luna/x/css/optimizer"
 
 import {
@@ -79,15 +79,15 @@ pub struct Declaration {
 }
 pub fn Declaration::compare(Self, Self) -> Int32
 pub fn Declaration::equal(Self, Self) -> Bool
+pub fn Declaration::ge(Self, Self) -> Bool
+pub fn Declaration::gt(Self, Self) -> Bool
 pub fn Declaration::hash(Self) -> Int32
 pub fn Declaration::hash_combine(Self, Hasher) -> Unit
 pub fn Declaration::key(Self) -> String
+pub fn Declaration::le(Self, Self) -> Bool
+pub fn Declaration::lt(Self, Self) -> Bool
 pub fn Declaration::new(String, String) -> Self
 pub fn Declaration::not_equal(Self, Self) -> Bool
-pub fn Declaration::op_ge(Self, Self) -> Bool
-pub fn Declaration::op_gt(Self, Self) -> Bool
-pub fn Declaration::op_le(Self, Self) -> Bool
-pub fn Declaration::op_lt(Self, Self) -> Bool
 pub fn Declaration::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
@@ -138,11 +138,11 @@ pub enum PropertyCategory {
 }
 pub fn PropertyCategory::compare(Self, Self) -> Int32
 pub fn PropertyCategory::equal(Self, Self) -> Bool
+pub fn PropertyCategory::ge(Self, Self) -> Bool
+pub fn PropertyCategory::gt(Self, Self) -> Bool
+pub fn PropertyCategory::le(Self, Self) -> Bool
+pub fn PropertyCategory::lt(Self, Self) -> Bool
 pub fn PropertyCategory::not_equal(Self, Self) -> Bool
-pub fn PropertyCategory::op_ge(Self, Self) -> Bool
-pub fn PropertyCategory::op_gt(Self, Self) -> Bool
-pub fn PropertyCategory::op_le(Self, Self) -> Bool
-pub fn PropertyCategory::op_lt(Self, Self) -> Bool
 pub fn PropertyCategory::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)

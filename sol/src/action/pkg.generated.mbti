@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/sol/action"
 
 import {
@@ -44,17 +44,13 @@ pub fn ActionContext::get_query(Self, String) -> String?
 pub fn ActionContext::get_state(Self, String) -> String?
 pub fn ActionContext::set_state(Self, String, String) -> Unit
 
-pub struct ActionDef {
-  // private fields
-}
+type ActionDef
 pub fn[K : ActionKey] ActionDef::from_key(K, ActionHandler) -> Self
 pub fn ActionDef::with_middleware(Self, @middleware.Middleware) -> Self
 pub fn ActionDef::with_middlewares(Self, Array[@middleware.Middleware]) -> Self
 pub fn ActionDef::with_require_json(Self, Bool) -> Self
 
-pub struct ActionFormConfig[Res] {
-  // private fields
-}
+type ActionFormConfig[Res]
 pub fn[Req, Res] ActionFormConfig::from_key(TypedActionKey[Req, Res]) -> Self[Res]
 pub fn[Res] ActionFormConfig::with_error(Self[Res], (Int32, String) -> Unit) -> Self[Res]
 pub fn[Res] ActionFormConfig::with_method(Self[Res], String) -> Self[Res]
@@ -82,9 +78,7 @@ pub fn ActionPhase::equal(Self, Self) -> Bool
 pub fn ActionPhase::not_equal(Self, Self) -> Bool
 pub fn ActionPhase::to_repr(Self) -> @debug.Repr
 
-pub struct ActionRegistry {
-  // private fields
-}
+type ActionRegistry
 pub fn ActionRegistry::action_ids(Self) -> Array[String]
 pub fn ActionRegistry::new(allowed_origins? : Array[String]) -> Self
 pub fn ActionRegistry::register(Self, ActionDef) -> Self
@@ -92,9 +86,7 @@ pub fn ActionRegistry::register_all(Self, Array[ActionDef]) -> Self
 pub fn[K : ActionKey] ActionRegistry::register_key(Self, K, ActionHandler) -> Self
 pub fn ActionRegistry::with_base_path(Self, String) -> Self
 
-pub struct ActionResult {
-  // private fields
-}
+type ActionResult
 pub fn ActionResult::bad_request(String) -> Self
 pub fn ActionResult::forbidden(message? : String) -> Self
 pub fn ActionResult::http_redirect(String) -> Self

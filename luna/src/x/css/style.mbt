@@ -1,18 +1,18 @@
 ///|
 /// One static declaration. Construct with rule, rule_on, rule_media, or rule_when.
-pub struct StyleRule {
-  priv property : String
-  priv value : String?
-  priv pseudo : String
-  priv condition : String
-  priv class_name : String
+struct StyleRule {
+  property : String
+  value : String?
+  pseudo : String
+  condition : String
+  class_name : String
 }
 
 ///|
 /// An immutable, portable style. It does not use the global CSS registries.
-pub struct Style {
-  priv rules : Array[StyleRule]
-  priv variables : Array[(String, String)]
+struct Style {
+  rules : Array[StyleRule]
+  variables : Array[(String, String)]
 }
 
 ///|

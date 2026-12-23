@@ -15,9 +15,9 @@ test("Vite watches MoonBit styles, rebuilds JS and CSS together, and recovers fr
     for (const file of readdirSync(resolve(import.meta.dirname, "../src/x/css"))) {
       if (file === "moon.pkg" || (file.endsWith(".mbt") && !file.endsWith("_test.mbt"))) copyFileSync(resolve(import.meta.dirname, "../src/x/css", file), join(root, "moon/css", file));
     }
-    writeFileSync(join(root, "moon/app/moon.pkg"), 'import { "tests/css-watch/css" }\nsupported_targets = "js"\noptions(link: { "js": { "exports": ["class_name"], "format": "esm" } })\n');
+    writeFileSync(join(root, "moon/app/moon.pkg"), 'import { "tests/css-watch/css" }\nsupported_targets = "js"\npkgtype(kind: "foreign_library")\noptions(link: { "js": { "format": "esm" } })\n');
     const source = join(root, "moon/app/app.mbt");
-    const style = (color: string) => `pub fn class_name() -> String { @css.attrs([@css.create([@css.rule(@css.Color, "${color}")])]).class_name }`;
+    const style = (color: string) => `#export_name("class_name")\npub fn class_name() -> String { @css.attrs([@css.create([@css.rule(@css.Color, "${color}")])]).class_name }`;
     writeFileSync(source, style("red"));
     writeFileSync(join(root, "index.html"), '<p id="sample">Live CSS</p><script type="module" src="/main.js"></script>');
     writeFileSync(join(root, "main.js"), 'import "virtual:luna-compiled.css"; import {class_name} from "virtual:luna-compiled/app/app.js"; document.querySelector("#sample").className = class_name();');
@@ -36,7 +36,7 @@ test("Vite watches MoonBit styles, rebuilds JS and CSS together, and recovers fr
     writeFileSync(source, style("green"));
     await expect(sample).toHaveCSS("color", "rgb(0, 128, 0)");
     await expect(sample).toHaveClass(await serverClass());
-    writeFileSync(source, 'pub fn class_name() -> String { @css.attrs([@css.create([@css.rule(@css.Color, runtime_color)])]).class_name }');
+    writeFileSync(source, '#export_name("class_name")\npub fn class_name() -> String { @css.attrs([@css.create([@css.rule(@css.Color, runtime_color)])]).class_name }');
     await expect(page.locator("vite-error-overlay")).toBeVisible();
     await expect(sample).toHaveCSS("color", "rgb(0, 128, 0)");
     writeFileSync(source, style("blue"));

@@ -10,11 +10,8 @@ import {
   "moonbitlang/core/json",
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
-  link: {
-    "js": {
-      "exports": [ "contact_form", "counter", "wc_counter" ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

@@ -11,8 +11,8 @@
 
 ///|
 /// DomElement wraps a DOM element (internal @js_dom.Element)
-pub struct DomElement {
-  priv inner : @js_dom.Element
+struct DomElement {
+  inner : @js_dom.Element
 }
 
 ///|

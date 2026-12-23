@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/luna/dom"
 
 import {
@@ -312,9 +312,7 @@ pub(all) enum AttrValue {
   Handler((@js_core.Any) -> Unit)
 }
 
-pub struct DomElement {
-  // private fields
-}
+type DomElement
 pub fn DomElement::from_dom(@mizchi/js_browser/dom.Element) -> Self
 pub fn DomElement::to_dom(Self) -> @mizchi/js_browser/dom.Element
 pub fn DomElement::to_dom_node(Self) -> DomNode
@@ -331,9 +329,7 @@ pub fn DomNode::to_dom(Self) -> @mizchi/js_browser/dom.Node
 pub fn DomNode::to_dom_node(Self) -> Self
 pub impl ToDomNode for DomNode
 
-pub struct Element {
-  // private fields
-}
+type Element
 pub fn Element::from_dom(@mizchi/js_browser/dom.Element) -> Self
 pub fn Element::to_dom(Self) -> @mizchi/js_browser/dom.Element
 pub fn Element::to_node(Self) -> Node

@@ -99,6 +99,7 @@ extern "js" fn _state_error(state : Any) -> Any =
 
 ///|
 /// Create a Resource from a callback-based fetcher
+#export_name("createResource")
 pub fn create_resource(
   fetcher : ((Any) -> Unit, (String) -> Unit) -> Unit,
 ) -> Any {
@@ -107,84 +108,98 @@ pub fn create_resource(
 
 ///|
 /// Create a deferred Resource (starts pending, resolve/reject manually)
+#export_name("createDeferred")
 pub fn create_deferred() -> (Any, (Any) -> Unit, (String) -> Unit) {
   _create_deferred()
 }
 
 ///|
 /// Get current async state
+#export_name("resourceGet")
 pub fn resource_get(resource : Any) -> Any {
   _resource_get(resource)
 }
 
 ///|
 /// Peek current async state
+#export_name("resourcePeek")
 pub fn resource_peek(resource : Any) -> Any {
   _resource_peek(resource)
 }
 
 ///|
 /// Trigger refetch
+#export_name("resourceRefetch")
 pub fn resource_refetch(resource : Any) -> Unit {
   _resource_refetch(resource)
 }
 
 ///|
 /// Check if currently pending
+#export_name("resourceIsPending")
 pub fn resource_is_pending(resource : Any) -> Bool {
   _resource_is_pending(resource)
 }
 
 ///|
 /// Check if successfully loaded
+#export_name("resourceIsSuccess")
 pub fn resource_is_success(resource : Any) -> Bool {
   _resource_is_success(resource)
 }
 
 ///|
 /// Check if failed
+#export_name("resourceIsFailure")
 pub fn resource_is_failure(resource : Any) -> Bool {
   _resource_is_failure(resource)
 }
 
 ///|
 /// Get value if success, undefined otherwise
+#export_name("resourceValue")
 pub fn resource_value(resource : Any) -> Any {
   _resource_value(resource)
 }
 
 ///|
 /// Get error if failure, undefined otherwise
+#export_name("resourceError")
 pub fn resource_error(resource : Any) -> Any {
   _resource_error(resource)
 }
 
 ///|
 /// Check if state is pending
+#export_name("stateIsPending")
 pub fn state_is_pending(state : Any) -> Bool {
   _state_is_pending(state)
 }
 
 ///|
 /// Check if state is success
+#export_name("stateIsSuccess")
 pub fn state_is_success(state : Any) -> Bool {
   _state_is_success(state)
 }
 
 ///|
 /// Check if state is failure
+#export_name("stateIsFailure")
 pub fn state_is_failure(state : Any) -> Bool {
   _state_is_failure(state)
 }
 
 ///|
 /// Get value from state if success
+#export_name("stateValue")
 pub fn state_value(state : Any) -> Any {
   _state_value(state)
 }
 
 ///|
 /// Get error from state if failure
+#export_name("stateError")
 pub fn state_error(state : Any) -> Any {
   _state_error(state)
 }

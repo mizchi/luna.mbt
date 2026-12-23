@@ -22,6 +22,7 @@
 /// Called when the element has no pre-rendered content (no SSR)
 ///
 /// The props here are snapshot values (not Signals)
+#export_name("template")
 pub fn template(props_js : @js.Any) -> String {
   let initial = get_prop_int(props_js, "initial")
   let label = get_prop_string(props_js, "label")
@@ -57,6 +58,7 @@ pub fn template(props_js : @js.Any) -> String {
 ///   - ctx.bindAttr(selector, attr, signal): Bind attribute to a signal
 ///
 /// Returns a cleanup function (optional)
+#export_name("setup")
 pub fn setup(ctx_js : @js.Any) -> @js.Any {
   let ctx = @wc.WcContext::from_js(ctx_js)
 

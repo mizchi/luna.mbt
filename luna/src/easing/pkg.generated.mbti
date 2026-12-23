@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/luna/easing"
 
 // Values
@@ -65,6 +65,8 @@ pub fn sine_in_out(Double) -> Double
 pub fn sine_out(Double) -> Double
 
 pub fn to_css((Double) -> Double, samples? : Int32) -> String raise InvalidSampling
+
+pub fn to_css_js((Double) -> Double, Int32?) -> String raise InvalidSampling
 
 // Errors
 pub suberror InvalidSampling {

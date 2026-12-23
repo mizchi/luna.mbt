@@ -227,6 +227,7 @@ fn router_app(router : @browser_router.BrowserRouter) -> @dom.DomNode {
 
 ///|
 /// Mount the router app to #app element
+#export_name("mount_router_app")
 pub fn mount_router_app() -> Unit {
   let routes = get_routes()
   let router = @browser_router.BrowserRouter::new(routes)

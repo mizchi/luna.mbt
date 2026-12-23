@@ -49,8 +49,8 @@ pub enum WorkerState {
 
 ///|
 /// Opaque IPC message exchanged with worker processes.
-pub struct IpcMessage {
-  priv raw : @core.Any
+struct IpcMessage {
+  raw : @core.Any
 }
 
 ///|

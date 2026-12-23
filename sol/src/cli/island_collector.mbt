@@ -346,14 +346,45 @@ pub fn is_web_component(component_name : String) -> Bool {
 }
 
 ///|
-/// Read exports from moon.pkg or moon.pkg.json (for user-managed exports mode)
-/// Prefer moon.pkg, matching MoonBit's manifest selection.
-fn read_exports_from_pkg(island_dir : String) -> Array[String] {
+/// Collect the island functions of a client package (for user-managed exports
+/// mode): functions annotated with `#export_name`, after any names listed in the
+/// deprecated `link.js.exports` manifest option.
+fn collect_exported_islands(island_dir : String) -> Array[String] {
   let fs = @fs_adapter.NodeFsAdapter::new()
-  read_exports_from_pkg_with_fs(fs, island_dir)
+  collect_exported_islands_with_fs(fs, island_dir)
 }
 
 ///|
+fn[FS : @env.FileSystem] collect_exported_islands_with_fs(
+  fs : FS,
+  island_dir : String,
+) -> Array[String] {
+  let exports = read_exports_from_pkg_with_fs(fs, island_dir)
+  let entries = fs.readdir_sync(island_dir) catch { _ => return exports }
+  // Directory order depends on the file system; keep generated code stable.
+  entries.sort()
+  for entry in entries {
+    guard entry.has_suffix(".mbt") &&
+      !entry.has_suffix("_test.mbt") &&
+      !entry.has_suffix("_wbtest.mbt") else {
+      continue
+    }
+    let content = fs.read_file_sync(@path.join2(island_dir, entry)) catch {
+      _ => continue
+    }
+    for name in @parser.parse_exported_funcs(content, entry) {
+      if !exports.contains(name) {
+        exports.push(name)
+      }
+    }
+  }
+  exports
+}
+
+///|
+/// Read `link.js.exports` from moon.pkg or moon.pkg.json. MoonBit deprecates
+/// this option in favor of `#export_name`; existing projects may still use it.
+/// Prefer moon.pkg, matching MoonBit's manifest selection.
 fn[FS : @env.FileSystem] read_exports_from_pkg_with_fs(
   fs : FS,
   island_dir : String,
