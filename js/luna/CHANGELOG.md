@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.24.3 (2026-12-24)
+
+### Added
+
+- `attrDynamicOpt` and `attrDynamicBool` remove an attribute while their getter returns `undefined` or `false` (#126)
+- `forEachIndexed` passes each row a getter for its current index (#127)
+
+### Fixed
+
+- JSX: `disabled`, `checked`, `hidden`, `required`, `readonly`, `open` and other boolean attributes follow an accessor that returns a boolean, such as `disabled={() => loading()}`. Before, `disabled` and `checked` never turned on, and the others never turned off (#144)
+- `For`: the index accessor follows a row when the list changes, instead of keeping its first value (#127)
+- `For`: removing or moving a row also takes the nodes that a nested list added after the first render (#127)
+- `className` works on SVG elements (#124)
+- Boolean attributes such as `hidden`, `open` and `required` are removed when set to the string `"false"`, which includes `hidden={false}` in JSX (#126, #130)
+
+### Changed
+
+- Large updates are faster. In Chromium, updating 2,500 bindings on one signal takes about 1 ms instead of 3 ms, and replacing 1,000 rows about 2.5 ms instead of 7 ms (#141, #142)
+- Bundles are larger because of the move to MoonBit 1.0 and the new attribute handling. Minified, a signals-only bundle grows from 7.3 KB to 8.3 KB, and a small app with `render` and `For` from 18.3 KB to 26.0 KB (#126, #130, #135)
+- `luna new --mbt` creates projects for MoonBit 1.0 and `mizchi/luna` 0.26.4
+
 ## 0.24.2 (2026-10-21)
 
 - Update the packaged Void integration guide with published-package setup, renderer entry points, mixed islands, hydration, forms, and authentication examples.

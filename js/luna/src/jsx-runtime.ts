@@ -185,7 +185,16 @@ function convertProps(props: Record<string, unknown> | null | undefined): Attr[]
     // Handle dynamic values (functions)
     // For reactive props, pass the accessor function directly: class={className}
     if (typeof value === "function") {
-      attrValue = { $tag: 1, _0: value }; // AttrValue.Dynamic
+      const getter = value as () => unknown;
+      // The renderer compares with the strings "true" and "false", so a raw
+      // boolean would leave `disabled` off and never remove `hidden`.
+      attrValue = {
+        $tag: 1,
+        _0: () => {
+          const current = getter();
+          return typeof current === "boolean" ? String(current) : current;
+        },
+      }; // AttrValue.Dynamic
     } else {
       attrValue = { $tag: 0, _0: String(value) }; // AttrValue.Static
     }
