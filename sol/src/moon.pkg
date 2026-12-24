@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/json",
   "mizchi/luna",
   "mizchi/luna/core/render",
@@ -17,5 +18,9 @@ import {
 import {
   "moonbitlang/core/test",
 } for "test"
+
+import {
+  "moonbitlang/async",
+} for "wbtest"
 
 supported_targets = "js"
