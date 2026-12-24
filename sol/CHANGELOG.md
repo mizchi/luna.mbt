@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [sol-v0.24.3] - 2026-12-24
+
+- Depend on luna 0.26.3. New projects from `sol new` use signals 0.6.7.
+- Find islands through `#export_name` as well as the older `exports` list in `moon.pkg`, and import each one by its JavaScript name.
+- `sol generate` and the scaffolds emit `#export_name` and `pkgtype`, which the current MoonBit compiler accepts without warnings.
+
 ## [sol-v0.24.0] - 2026-11-15
 
 - Depend on luna 0.26.0.

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [luna_components-v0.24.3] - 2026-12-24
+
+- Depend on luna 0.26.3 and signals 0.6.7, which make updating many subscribers of one signal linear.
+- Export the styled JavaScript API with `#export_name`.
+
 ## [luna_components-v0.24.0] - 2026-11-15
 
 - Depend on luna 0.26.0 and migrate to the current MoonBit syntax.

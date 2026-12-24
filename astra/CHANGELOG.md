@@ -2,6 +2,10 @@
 
 All notable changes to `mizchi/astra` are documented here.
 
+## [astra-v0.24.3] - 2026-12-24
+
+- Depend on luna 0.26.3.
+
 ## [astra-v0.24.0] - 2026-11-15
 
 - Depend on luna 0.26.0 and migrate to the current MoonBit syntax.

@@ -2,6 +2,10 @@
 
 All notable changes to `mizchi/sol_adapter_cloudflare` are documented here.
 
+## [sol_adapter_cloudflare-v0.24.3] - 2026-12-24
+
+- Depend on sol 0.24.3.
+
 ## [sol_adapter_cloudflare-v0.24.0] - 2026-11-15
 
 - Depend on sol 0.24.0.
