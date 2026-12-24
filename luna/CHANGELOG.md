@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+## [luna-v0.26.3] - 2026-12-24
+
+### Performance
+
+- Update `mizchi/signals` to 0.6.7. Notifying many subscribers of one signal, and disposing many child owners, now takes linear time instead of O(n²). Updating 2,500 cells bound to one signal drops from about 49 ms to 1.05 ms in Chromium.
+- **dom**: Stop scanning every old row for each new `for_each` row, so replacing the whole list no longer takes O(n²) time.
+
+### Changes
+
+- Remove every warning reported by MoonBit 1.0.0-rc3. JavaScript exports now use `#export_name`.
+- **js/animation**, **js/api**: From MoonBit, `play_js` and `create_router_js` take their last argument as a positional `Bool?` and `String?` instead of a labelled optional one. JavaScript callers are unaffected.
+- **dom/static**: No longer emits a JavaScript module.
+
 ## [luna-v0.26.0] - 2026-11-15
 
 ### Features
