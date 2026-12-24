@@ -231,7 +231,7 @@ pub fn ApiResponse::to_json(self : ApiResponse) -> Json {
 
 ///|
 /// HTTP status this response should be sent with.
-pub fn ApiResponse::status(self : ApiResponse) -> Int {
+pub fn ApiResponse::status(self : ApiResponse) -> Int32 {
   match self {
     Json(_) => 200
     Redirect(_, status) => status

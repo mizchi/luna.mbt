@@ -1,6 +1,6 @@
 name = "mizchi/luna"
 
-version = "0.26.3"
+version = "0.26.4"
 
 import {
   "mizchi/js_builtin@0.13.1",

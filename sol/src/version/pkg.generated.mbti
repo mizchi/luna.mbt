@@ -1,8 +1,8 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/sol/version"
 
 // Values
-pub const VERSION : String = "0.24.0"
+pub const VERSION : String = "0.24.4"
 
 // Errors
 

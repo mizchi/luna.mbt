@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [luna-v0.26.4] - 2026-12-25
+
+- Ship the Luna 0.26.3 runtime changes with the Sol 0.24.4 release. The public Luna API is unchanged.
+
 ## [luna-v0.26.3] - 2026-12-24
 
 ### Performance

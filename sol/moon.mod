@@ -1,14 +1,14 @@
 name = "mizchi/sol"
 
-version = "0.24.3"
+version = "0.24.4"
 
 import {
   "mizchi/js_core@0.13.1",
   "mizchi/js_node@0.13.1",
   "mizchi/js_web@0.13.2",
   "moonbitlang/yacc@0.7.25",
-  "mizchi/astra@0.24.3",
-  "mizchi/luna@0.26.3",
+  "mizchi/astra@0.24.4",
+  "mizchi/luna@0.26.4",
   "moonbitlang/async@0.22.11",
   "moonbitlang/x@0.5.9",
   "moonbitlang/parser@0.4.9",

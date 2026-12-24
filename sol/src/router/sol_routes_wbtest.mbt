@@ -879,7 +879,10 @@ async test "register_sol_routes keeps API headers, honours ApiResponse status an
       register_sol_routes(
         app,
         [
-          SolRoutes::Get(path="/api/bad-request", handler=ApiHandler(api_handler)),
+          SolRoutes::Get(
+            path="/api/bad-request",
+            handler=ApiHandler(api_handler),
+          ),
         ],
         config=RouterConfig::default(),
       )
@@ -902,9 +905,7 @@ async test "register_sol_routes keeps API headers, honours ApiResponse status an
       let app = @mars.Server::new()
       register_sol_routes(
         app,
-        [
-          SolRoutes::Get(path="/api/missing", handler=ApiHandler(api_handler)),
-        ],
+        [SolRoutes::Get(path="/api/missing", handler=ApiHandler(api_handler))],
         config=RouterConfig::default(),
       )
 

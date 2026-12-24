@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "mizchi/sol/router"
 
 import {
@@ -131,6 +131,8 @@ pub(all) enum ApiResponse {
   NotFound(String)
   Error(String, Int32)
 }
+pub fn ApiResponse::apply(Self, PageProps) -> @json.Json
+pub fn ApiResponse::status(Self) -> Int32
 pub fn ApiResponse::to_json(Self) -> @json.Json
 
 #derive(Eq, @debug.Debug)

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [sol-v0.24.4] - 2026-12-25
+
+- Preserve the HTTP status set by API handlers. Use `ApiResponse::apply(props)` to send the response status with the existing JSON body.
+- Set the correct content type for more static files, including images, fonts and WebAssembly modules.
+- Extract the parameter name from routes such as `/user/:id{[0-9]+}` so handlers can look up `id`.
+- Generate projects with luna 0.26.4 and the 0.24.4 Sol adapters.
+
 ## [sol-v0.24.3] - 2026-12-24
 
 - Depend on luna 0.26.3. New projects from `sol new` use signals 0.6.7.

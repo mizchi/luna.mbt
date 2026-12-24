@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [luna_components-v0.24.4] - 2026-12-25
+
+- Depend on luna 0.26.4.
+
 ## [luna_components-v0.24.3] - 2026-12-24
 
 - Depend on luna 0.26.3 and signals 0.6.7, which make updating many subscribers of one signal linear.

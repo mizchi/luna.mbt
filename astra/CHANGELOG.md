@@ -2,6 +2,10 @@
 
 All notable changes to `mizchi/astra` are documented here.
 
+## [astra-v0.24.4] - 2026-12-25
+
+- Depend on luna 0.26.4.
+
 ## [astra-v0.24.3] - 2026-12-24
 
 - Depend on luna 0.26.3.
