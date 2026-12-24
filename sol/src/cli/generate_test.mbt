@@ -1248,7 +1248,7 @@ test "template_moon_mod: uses the current release dependency versions" {
   assert_true(content.contains("\"mizchi/sol@\{@version.VERSION}\""))
   assert_true(content.contains("\"mizchi/sol_adapter_node@0.24.2\""))
   assert_true(content.contains("\"mizchi/luna@0.26.2\""))
-  assert_true(content.contains("\"mizchi/signals@0.6.6\""))
+  assert_true(content.contains("\"mizchi/signals@0.6.7\""))
   assert_true(content.contains("\"mizchi/js@0.13.0\""))
   assert_true(content.contains("\"mizchi/js_core@0.13.0\""))
   assert_true(content.contains("\"mizchi/js_browser@0.13.0\""))

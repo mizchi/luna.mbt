@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-23T17:27:38.848Z",
+  "generatedAt": "2026-12-24T14:17:31.378Z",
   "entries": [
     {
       "id": "signals-only",
-      "bytes": 8620,
-      "gzip": 3076
+      "bytes": 8326,
+      "gzip": 2962
     },
     {
       "id": "signals-effect",
-      "bytes": 10266,
-      "gzip": 3542
+      "bytes": 9935,
+      "gzip": 3416
     },
     {
       "id": "memo",
-      "bytes": 9973,
-      "gzip": 3483
+      "bytes": 9679,
+      "gzip": 3368
     },
     {
       "id": "render",
-      "bytes": 10420,
-      "gzip": 3656
+      "bytes": 10428,
+      "gzip": 3660
     },
     {
       "id": "router-resource",
-      "bytes": 27825,
-      "gzip": 7483
+      "bytes": 27528,
+      "gzip": 7381
     },
     {
       "id": "resource-lite",
@@ -33,8 +33,8 @@
     },
     {
       "id": "resource-index",
-      "bytes": 10328,
-      "gzip": 3615
+      "bytes": 10031,
+      "gzip": 3495
     },
     {
       "id": "router-lite",
@@ -43,23 +43,23 @@
     },
     {
       "id": "router-index",
-      "bytes": 24267,
-      "gzip": 6495
+      "bytes": 23971,
+      "gzip": 6386
     },
     {
       "id": "split-signals",
-      "bytes": 19166,
-      "gzip": 5505
+      "bytes": 18876,
+      "gzip": 5406
     },
     {
       "id": "split-signals-shared",
-      "bytes": 14447,
-      "gzip": 4941
+      "bytes": 14114,
+      "gzip": 4827
     },
     {
       "id": "raw-signals",
-      "bytes": 8675,
-      "gzip": 3123
+      "bytes": 8381,
+      "gzip": 3009
     }
   ]
 }
