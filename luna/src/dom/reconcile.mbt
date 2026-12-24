@@ -182,10 +182,13 @@ fn[T] find_entry_index(
 ) -> Int {
   let key = @js.any(item)
   let first = ref_map_get_or_minus1(map, key)
-  if first >= 0 && !used_indices[first] {
+  // The map holds every old reference, so a miss means the item is new
+  if first < 0 || !used_indices[first] {
     return first
   }
-  // Duplicate references: find another unused entry with the same reference
+  // Duplicate references: find another unused entry with the same reference.
+  // Lists with duplicates are rendered afresh, so this only runs when
+  // `render_item` changes the list that is being reconciled
   for i, entry in old_entries {
     if !used_indices[i] && ref_equal(entry.item, item) {
       return i
