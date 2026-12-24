@@ -11,7 +11,7 @@ just moonbench-check
 moon bench --target js -p mizchi/luna/_bench -f hydrate_bench.mbt
 ```
 
-The browser suite has 66 timed workloads and 13 correctness/clock checks. It uses
+The browser suite has 67 timed workloads and 13 correctness/clock checks. It uses
 the Vitest 5 test-context benchmark API, production React/Preact bundles and
 cross-origin isolation for a high-resolution clock. Each workload has 20 warmup
 iterations and 100 measured iterations. Fixture setup, DOM checks in teardown, and

@@ -220,6 +220,40 @@ describe("For Component Performance", () => {
       },
     }
   );
+
+  // Every row is a new reference, so nothing is reused: 1,000 rows are
+  // disposed and 1,000 are rendered under one owner.
+  let setRows: (rows: { id: number }[]) => void;
+  const createRows = () => Array.from({ length: 1000 }, (_, id) => ({ id }));
+
+  bench(
+    "For - Replace all 1000 items",
+    () => {
+      setRows(createRows());
+    },
+    {
+      setup: () => {
+        container = createContainer();
+        createRoot(() => {
+          const [rows, set] = createSignal(createRows());
+          setRows = set;
+          mount(
+            container,
+            For({
+              each: rows,
+              children: (row: { id: number }) =>
+                createElement("div", [], [text(`${row.id}`)]),
+            })
+          );
+        });
+      },
+      teardown: () => {
+        const count = container.querySelectorAll("div").length;
+        if (count !== 1000) throw new Error(`Expected 1000 rows, got ${count}`);
+        cleanupContainer(container);
+      },
+    }
+  );
 });
 
 // =============================================================================
