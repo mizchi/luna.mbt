@@ -838,7 +838,7 @@ async test "register_sol_routes injects config route and component assets once" 
 }
 
 ///|
-async test "register_sol_routes keeps API headers and non-ISR pages omit ISR status" {
+async test "register_sol_routes keeps API headers, honours ApiResponse status and non-ISR pages omit ISR status" {
   run_async_test_with_cleanup(() => {
     async fn api_header_scenario() -> Unit {
       async fn api_handler(props : PageProps) -> Json {
@@ -868,6 +868,108 @@ async test "register_sol_routes keeps API headers and non-ISR pages omit ISR sta
       assert_eq(res.content_type, Some("application/json"))
       assert_eq(res.no_sniff, Some("nosniff"))
       assert_eq(res.x_custom, Some("from-api"))
+    }
+
+    async fn api_error_status_scenario() -> Unit {
+      async fn api_handler(props : PageProps) -> Json {
+        bad_request("name is required").apply(props)
+      }
+
+      let app = @mars.Server::new()
+      register_sol_routes(
+        app,
+        [
+          SolRoutes::Get(path="/api/bad-request", handler=ApiHandler(api_handler)),
+        ],
+        config=RouterConfig::default(),
+      )
+
+      let res = ffi_call_app_handler(
+        app.to_handler(),
+        "GET",
+        "http://localhost/api/bad-request",
+        false,
+      ).wait()
+      assert_eq(res.status, 400)
+      assert_true(res.body.contains("name is required"))
+    }
+
+    async fn api_not_found_status_scenario() -> Unit {
+      async fn api_handler(props : PageProps) -> Json {
+        not_found_response(message="missing").apply(props)
+      }
+
+      let app = @mars.Server::new()
+      register_sol_routes(
+        app,
+        [
+          SolRoutes::Get(path="/api/missing", handler=ApiHandler(api_handler)),
+        ],
+        config=RouterConfig::default(),
+      )
+
+      let res = ffi_call_app_handler(
+        app.to_handler(),
+        "GET",
+        "http://localhost/api/missing",
+        false,
+      ).wait()
+      assert_eq(res.status, 404)
+    }
+
+    async fn api_payload_status_scenario() -> Unit {
+      async fn api_handler(_props : PageProps) -> Json {
+        // The payload carries its own "status" key. It must not be read as
+        // the HTTP status.
+        Json::Json({ "status": Json::Json((418 : Int32)) })
+      }
+
+      let app = @mars.Server::new()
+      register_sol_routes(
+        app,
+        [
+          SolRoutes::Get(
+            path="/api/payload-status",
+            handler=ApiHandler(api_handler),
+          ),
+        ],
+        config=RouterConfig::default(),
+      )
+
+      let res = ffi_call_app_handler(
+        app.to_handler(),
+        "GET",
+        "http://localhost/api/payload-status",
+        false,
+      ).wait()
+      assert_eq(res.status, 200)
+    }
+
+    async fn api_explicit_status_scenario() -> Unit {
+      async fn api_handler(props : PageProps) -> Json {
+        props.set_status(202)
+        Json::Json({ "accepted": true })
+      }
+
+      let app = @mars.Server::new()
+      register_sol_routes(
+        app,
+        [
+          SolRoutes::Get(
+            path="/api/explicit-status",
+            handler=ApiHandler(api_handler),
+          ),
+        ],
+        config=RouterConfig::default(),
+      )
+
+      let res = ffi_call_app_handler(
+        app.to_handler(),
+        "GET",
+        "http://localhost/api/explicit-status",
+        false,
+      ).wait()
+      assert_eq(res.status, 202)
     }
 
     async fn non_isr_status_scenario() -> Unit {
@@ -902,6 +1004,10 @@ async test "register_sol_routes keeps API headers and non-ISR pages omit ISR sta
     }
 
     api_header_scenario()
+    api_error_status_scenario()
+    api_not_found_status_scenario()
+    api_payload_status_scenario()
+    api_explicit_status_scenario()
     non_isr_status_scenario()
   })
 }
@@ -1579,4 +1685,43 @@ async test "ISR: query requests bypass shared cache" {
       @isr.ISRCache::get(cache, @isr.cache_key("/isr-query", [])) is None,
     )
   })
+}
+
+///|
+test "ApiResponse::status maps every variant to its HTTP status" {
+  assert_eq(ok([]).status(), 200)
+  assert_eq(bad_request("bad").status(), 400)
+  assert_eq(unauthorized().status(), 401)
+  assert_eq(forbidden().status(), 403)
+  assert_eq(not_found_response().status(), 404)
+  assert_eq(error_response("boom").status(), 500)
+  assert_eq(error_response("teapot", status=418).status(), 418)
+  assert_eq(redirect_to("/elsewhere").status(), 302)
+  assert_eq(redirect_permanent_to("/elsewhere").status(), 301)
+}
+
+///|
+test "extract_param_names strips a regex constraint" {
+  assert_eq(extract_param_names("/user/:id").join(","), "id")
+  assert_eq(extract_param_names("/user/:version{[0-9]+}").join(","), "version")
+  assert_eq(
+    extract_param_names("/user/:id/posts/:postId").join(","),
+    "id,postId",
+  )
+  assert_eq(extract_param_names("/user/[id]").join(","), "id")
+  // Catch-all params are tracked separately by extract_catch_all.
+  assert_eq(extract_param_names("/docs/[...slug]").join(","), "")
+}
+
+///|
+test "compiled route keeps the bare param name for a regex constraint" {
+  async fn handler(_props : PageProps) -> Json {
+    { "ok": Json::Json(true) }
+  }
+
+  let compiled = compile_sol_routes([
+    SolRoutes::Get(path="/user/:version{[0-9]+}", handler=ApiHandler(handler)),
+  ])
+  assert_eq(compiled.length(), 1)
+  assert_eq(compiled[0].param_names.join(","), "version")
 }

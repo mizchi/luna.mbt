@@ -22,15 +22,55 @@ extern "js" fn ffi_read_file_text(path : String) -> @js.Promise[String?] =
   #| }
 
 ///|
+/// Map a file name to a `Content-Type`.
+///
+/// Anything not listed here falls back to `text/plain`, which is wrong for
+/// binary assets. Keep the table explicit rather than guessing from the bytes.
 fn content_type_for_file(filename : String) -> String {
-  if filename.has_suffix(".js") {
+  if filename.has_suffix(".js") || filename.has_suffix(".mjs") {
     "application/javascript"
   } else if filename.has_suffix(".css") {
     "text/css"
   } else if filename.has_suffix(".svg") {
     "image/svg+xml"
-  } else if filename.has_suffix(".html") {
+  } else if filename.has_suffix(".html") || filename.has_suffix(".htm") {
     "text/html"
+  } else if filename.has_suffix(".json") || filename.has_suffix(".map") {
+    "application/json"
+  } else if filename.has_suffix(".webmanifest") {
+    "application/manifest+json"
+  } else if filename.has_suffix(".wasm") {
+    "application/wasm"
+  } else if filename.has_suffix(".xml") {
+    "application/xml"
+  } else if filename.has_suffix(".txt") {
+    "text/plain; charset=utf-8"
+  } else if filename.has_suffix(".png") {
+    "image/png"
+  } else if filename.has_suffix(".jpg") || filename.has_suffix(".jpeg") {
+    "image/jpeg"
+  } else if filename.has_suffix(".gif") {
+    "image/gif"
+  } else if filename.has_suffix(".webp") {
+    "image/webp"
+  } else if filename.has_suffix(".avif") {
+    "image/avif"
+  } else if filename.has_suffix(".ico") {
+    "image/x-icon"
+  } else if filename.has_suffix(".woff") {
+    "font/woff"
+  } else if filename.has_suffix(".woff2") {
+    "font/woff2"
+  } else if filename.has_suffix(".ttf") {
+    "font/ttf"
+  } else if filename.has_suffix(".otf") {
+    "font/otf"
+  } else if filename.has_suffix(".mp4") {
+    "video/mp4"
+  } else if filename.has_suffix(".webm") {
+    "video/webm"
+  } else if filename.has_suffix(".pdf") {
+    "application/pdf"
   } else {
     "text/plain"
   }

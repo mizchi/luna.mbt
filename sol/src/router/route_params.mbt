@@ -330,10 +330,9 @@ fn strip_query_string(path : String) -> String {
 /// catch-all params (`[...slug]`), and optional catch-all params (`[[...slug]]`).
 /// Deduplicates names and strips regex suffixes from colon params.
 ///
-/// Note: This is distinct from `extract_param_names` in `sol_routes.mbt`, which
-/// excludes catch-all params and does not handle regex suffixes. Use this function
-/// when registering legacy routes via Mars/Hono; use `extract_param_names` for
-/// the newer SolRoutes compilation pipeline.
+/// Note: This is distinct from `extract_param_names` in `path_utils.mbt`, which
+/// excludes catch-all params (they are tracked separately by `extract_catch_all`).
+/// Both strip a `{regex}` suffix so the name matches `Context::param`.
 fn extract_route_param_names(path : String) -> Array[String] {
   let names : Array[String] = []
   path

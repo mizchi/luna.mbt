@@ -230,6 +230,39 @@ pub fn ApiResponse::to_json(self : ApiResponse) -> Json {
 }
 
 ///|
+/// HTTP status this response should be sent with.
+pub fn ApiResponse::status(self : ApiResponse) -> Int {
+  match self {
+    Json(_) => 200
+    Redirect(_, status) => status
+    NotFound(_) => 404
+    Error(_, status) => status
+  }
+}
+
+///|
+/// Apply this response's status and return its JSON body.
+///
+/// An API handler returns `Json`, so the status cannot travel with the value.
+/// Use `apply` instead of `to_json()` whenever the response is not a 200:
+///
+/// ```moonbit nocheck
+/// match require(props, "id") {
+///   Ok(id) => ok([("id", Json::Json(id))]).to_json()
+///   Err(e) => e.apply(props)
+/// }
+/// ```
+///
+/// The body shape is identical to `to_json()`; only the HTTP status changes.
+/// `Redirect` sets the status but does not add a `Location` header, so a
+/// fetch client receives the JSON body instead of being redirected by the
+/// browser — use a raw route if you want a real HTTP redirect.
+pub fn ApiResponse::apply(self : ApiResponse, props : PageProps) -> Json {
+  props.set_status(self.status())
+  self.to_json()
+}
+
+///|
 /// Create a JSON response from key-value pairs
 ///
 /// Example:
