@@ -35,8 +35,10 @@ below are p50 milliseconds for one workload, including any loops named in it.
 | --- | ---: | ---: | ---: |
 | Update array-backed 2,500-cell grid | 1.483 | 0.390 | 0.275 |
 
-The grid update is a candidate for profiling signal fanout and dynamic attribute
-updates. The previous browser harness did not run with Vitest 5 and its Preact
+These values predate `mizchi/signals` 0.6.7, which made notifying many subscribers
+of one signal linear. On Linux x64 it cut the Luna grid update from about 49 ms to
+1.05 ms; see `website/benchmark.md` for current results. The previous browser
+harness did not run with Vitest 5 and its Preact
 update cases did not wait for a DOM commit, so those old results cannot establish
 a performance regression or improvement.
 

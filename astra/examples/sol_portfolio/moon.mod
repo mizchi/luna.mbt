@@ -7,7 +7,7 @@ import {
   "mizchi/sol@0.24.2",
   "mizchi/luna@0.26.2",
   "mizchi/mars@0.3.13",
-  "mizchi/signals@0.6.6",
+  "mizchi/signals@0.6.7",
   "mizchi/js@0.13.1",
   "mizchi/npm_typed@0.1.18",
   "moonbitlang/async@0.22.11",
