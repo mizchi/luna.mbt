@@ -9,6 +9,7 @@
 
 ### Fixed
 
+- JSX: `disabled`, `checked`, `hidden`, `required`, `readonly`, `open` and other boolean attributes follow an accessor that returns a boolean, such as `disabled={() => loading()}`. Before, `disabled` and `checked` never turned on, and the others never turned off (#144)
 - `For`: the index accessor follows a row when the list changes, instead of keeping its first value (#127)
 - `For`: removing or moving a row also takes the nodes that a nested list added after the first render (#127)
 - `className` works on SVG elements (#124)

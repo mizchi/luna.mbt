@@ -272,6 +272,51 @@ describe("JSX Runtime", () => {
   });
 });
 
+describe("JSX boolean accessors", () => {
+  // The renderer compares attribute values with the strings "true" and "false".
+  test.each([
+    ["button", "disabled", "disabled"],
+    ["input", "checked", "checked"],
+    ["input", "required", "required"],
+    ["input", "readonly", "readOnly"],
+    ["p", "hidden", "hidden"],
+    ["dialog", "open", "open"],
+  ])("<%s %s> follows a boolean accessor", (tag, prop, domProp) => {
+    const container = document.createElement("div");
+    const [on, setOn] = createSignal(true);
+    render(container, jsx(tag, { [prop]: on }));
+    const state = () => (container.firstElementChild as unknown as Record<string, unknown>)[domProp];
+
+    expect(state()).toBe(true);
+    setOn(false);
+    expect(state()).toBe(false);
+    setOn(true);
+    expect(state()).toBe(true);
+  });
+
+  test("aria-* and data-* keep false as a value", () => {
+    const container = document.createElement("div");
+    const [on, setOn] = createSignal(true);
+    render(container, jsx("div", { "aria-expanded": on, "data-on": () => on() }));
+    const el = container.firstElementChild!;
+
+    expect([el.getAttribute("aria-expanded"), el.getAttribute("data-on")]).toEqual(["true", "true"]);
+    setOn(false);
+    expect([el.getAttribute("aria-expanded"), el.getAttribute("data-on")]).toEqual(["false", "false"]);
+  });
+
+  test("a null value accessor leaves an input empty", () => {
+    const container = document.createElement("div");
+    const [value, setValue] = createSignal<string | null>("text");
+    render(container, jsx("input", { value: () => value() as string }));
+    const input = container.querySelector("input")!;
+
+    expect(input.value).toBe("text");
+    setValue(null);
+    expect(input.value).toBe("");
+  });
+});
+
 describe("JSX Counter Example", () => {
   test("counter increments and decrements", () => {
     const [count, setCount] = createSignal(0);
