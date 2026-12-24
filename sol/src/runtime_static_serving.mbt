@@ -5,17 +5,17 @@
 
 ///|
 async fn read_file_text(path : String) -> String? {
-  ffi_read_file_text(path).wait()
+  ffi_read_file_bytes(path).wait().map(bytes => @utf8.decode_lossy(bytes))
 }
 
 ///|
-extern "js" fn ffi_read_file_text(path : String) -> @js.Promise[String?] =
+extern "js" fn ffi_read_file_bytes(path : String) -> @js.Promise[Bytes?] =
   #| async (path) => {
   #|   try {
   #|     const importer = globalThis.__SOL_DYNAMIC_IMPORT__ ||
   #|       ((specifier) => import(specifier));
   #|     const fs = await importer('node:fs/promises');
-  #|     return await fs.readFile(path, 'utf-8');
+  #|     return await fs.readFile(path);
   #|   } catch (_) {
   #|     return undefined;
   #|   }
@@ -93,7 +93,7 @@ fn send_static_text(
   body : String,
   content_type : String,
   cache_control : String,
-  status? : Int = 200,
+  status~ : Int32 = 200,
 ) -> Unit {
   apply_static_headers(c, content_type, cache_control)
   c.text(body, status~)
@@ -372,6 +372,20 @@ pub fn serve_sol_assets(app : App) -> Unit {
 }
 
 ///|
+/// Send the original bytes even when the file extension is unknown.
+async fn try_send_static_file(
+  c : Ctx,
+  path : String,
+  content_type : String,
+  cache_control : String,
+) -> Bool {
+  guard ffi_read_file_bytes(path).wait() is Some(body) else { return false }
+  apply_static_headers(c, content_type, cache_control)
+  ffi_send_response_body(c, @js.any(body), None)
+  true
+}
+
+///|
 /// Register static file serving middleware
 pub fn serve_static(app : App, config? : StaticFileConfig) -> Unit {
   let cfg = config.unwrap_or(StaticFileConfig::default())
@@ -389,58 +403,38 @@ pub fn serve_static(app : App, config? : StaticFileConfig) -> Unit {
       let path = c.path()
       let start_idx = prefix.length() + 1
       let filename = path[start_idx:].to_owned() // Remove prefix + "/"
+      let content_type = content_type_for_file(filename)
 
-      // Check mappings
+      // An explicit mapping takes precedence even if its target is missing.
       for mapping in mappings {
         let (url_file, local_path) = mapping
         if filename == url_file {
-          let content_type = content_type_for_file(url_file)
-          match read_file_text(local_path) {
-            Some(content) => {
-              send_static_text(c, content, content_type, cache_ctl)
-              return
-            }
-            None => {
-              send_static_text(
-                c,
-                "// " + url_file + " not found",
-                content_type,
-                cache_ctl,
-                status=404,
-              )
-              return
-            }
+          if !try_send_static_file(c, local_path, content_type, cache_ctl) {
+            send_static_text(
+              c,
+              "// " + url_file + " not found",
+              content_type,
+              cache_ctl,
+              status=404,
+            )
           }
+          return
         }
       }
 
-      // Fallback: try to read from local_dir/filename, then .sol/{dev,prod}/static/filename
-      // Dev is checked first as it's more commonly used during development
-      let local_path = cfg.local_dir + "/" + filename
-      let sol_dev_path = ".sol/dev/static/" + filename
-      let sol_prod_path = ".sol/prod/static/" + filename
-      let content = match read_file_text(local_path) {
-        Some(c) => Some(c)
-        None =>
-          match read_file_text(sol_dev_path) {
-            Some(c) => Some(c)
-            None => read_file_text(sol_prod_path)
-          }
-      }
-      match content {
-        Some(content) => {
-          let content_type = content_type_for_file(filename)
-          send_static_text(c, content, content_type, cache_ctl)
+      for dir in [cfg.local_dir, ".sol/dev/static", ".sol/prod/static"] {
+        let candidate = dir + "/" + filename
+        if try_send_static_file(c, candidate, content_type, cache_ctl) {
+          return
         }
-        None =>
-          send_static_text(
-            c,
-            "Not found: " + filename,
-            "text/plain",
-            cache_ctl,
-            status=404,
-          )
       }
+      send_static_text(
+        c,
+        "Not found: " + filename,
+        "text/plain",
+        cache_ctl,
+        status=404,
+      )
     }),
   )
 }

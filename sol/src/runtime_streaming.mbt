@@ -97,23 +97,28 @@ pub fn streaming_page(
       let stream = create_streaming_response_with_async(
         header_html, footer_html, shell,
       )
-      ffi_set_streaming_response(c, stream)
+      ffi_send_response_body(c, stream, Some("text/html; charset=utf-8"))
     }),
   )
 }
 
 ///|
-/// Set streaming response via FFI (for Mars Context)
-extern "js" fn ffi_set_streaming_response(ctx : Ctx, stream : @js.Any) -> Unit =
-  #| (ctx, stream) => {
-  #|   const headers = { 'Content-Type': 'text/html; charset=utf-8' };
+/// Mars exposes text responses only. Pass a ReadableStream or Uint8Array
+/// directly to Response, retaining the headers set by middleware.
+extern "js" fn ffi_send_response_body(
+  ctx : Ctx,
+  body : @js.Any,
+  default_content_type : String?,
+) -> Unit =
+  #| (ctx, body, defaultType) => {
+  #|   const headers = defaultType ? { 'Content-Type': defaultType } : {};
   #|   const map = ctx.response_headers;
   #|   let curr = map ? map.head : undefined;
   #|   while (curr !== undefined && curr !== -1) {
   #|     headers[curr.key] = curr.value;
   #|     curr = curr.next;
   #|   }
-  #|   const response = new Response(stream, { headers });
+  #|   const response = new Response(body, { headers });
   #|   ctx.platform.response_resolve(response);
   #|   ctx.response_sent = true;
   #| }
