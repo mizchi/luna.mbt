@@ -224,7 +224,11 @@ describe("For Component Performance", () => {
   // Every row is a new reference, so nothing is reused: 1,000 rows are
   // disposed and 1,000 are rendered under one owner.
   let setRows: (rows: { id: number }[]) => void;
-  const createRows = () => Array.from({ length: 1000 }, (_, id) => ({ id }));
+  let firstId = 0;
+  const createRows = () => {
+    firstId += 1000;
+    return Array.from({ length: 1000 }, (_, i) => ({ id: firstId + i }));
+  };
 
   bench(
     "For - Replace all 1000 items",
@@ -248,8 +252,12 @@ describe("For Component Performance", () => {
         });
       },
       teardown: () => {
-        const count = container.querySelectorAll("div").length;
-        if (count !== 1000) throw new Error(`Expected 1000 rows, got ${count}`);
+        const rows = container.querySelectorAll("div");
+        if (rows.length !== 1000 || rows[0].textContent !== `${firstId}`) {
+          throw new Error(
+            `Rows were not replaced: ${rows.length} rows, first ${rows[0]?.textContent}, expected ${firstId}`
+          );
+        }
         cleanupContainer(container);
       },
     }

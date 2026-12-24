@@ -276,10 +276,10 @@ pub fn[T] reconcile_items(
   let last = n - 1
   for i in last>=..0 {
     let item = new_items[i]
-    // `new_items` has no duplicates here, so each old entry is looked up at
-    // most once and a miss means the item is new
+    // The map holds every old reference, so a miss means the item is new. An
+    // entry can only be hit twice when `render_item` changes `new_items`
     let old_index = ref_map_get_or_minus1(index_map, @js.any(item))
-    if old_index >= 0 {
+    if old_index >= 0 && !used_indices[old_index] {
       // Reuse existing DOM node
       let entry = old_entries[old_index]
       used_indices[old_index] = true
@@ -447,10 +447,10 @@ pub fn[T] reconcile_items_with_dispose(
   let last = n - 1
   for i in last>=..0 {
     let item = new_items[i]
-    // `new_items` has no duplicates here, so each old entry is looked up at
-    // most once and a miss means the item is new
+    // The map holds every old reference, so a miss means the item is new. An
+    // entry can only be hit twice when `render_item` changes `new_items`
     let old_index = ref_map_get_or_minus1(index_map, @js.any(item))
-    if old_index >= 0 {
+    if old_index >= 0 && !used_indices[old_index] {
       // Reuse existing entry (including its dispose function)
       let entry = old_entries[old_index]
       used_indices[old_index] = true

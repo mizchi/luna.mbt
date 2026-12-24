@@ -126,3 +126,73 @@ test "ref_equal after array mutation" {
   // Still the same reference after mutation
   assert_true(ref_equal(arr, same))
 }
+
+///|
+/// Just enough of a parent node for `reconcile_items` to run without a DOM
+extern "js" fn fake_parent() -> @js_dom.Node =
+  #|() => {
+  #|  const kids = [];
+  #|  const detach = (n) => {
+  #|    const i = kids.indexOf(n);
+  #|    if (i >= 0) kids.splice(i, 1);
+  #|    n.parentNode = null;
+  #|  };
+  #|  return {
+  #|    childNodes: kids,
+  #|    insertBefore(n, ref) {
+  #|      detach(n);
+  #|      kids.splice(ref ? kids.indexOf(ref) : kids.length, 0, n);
+  #|      n.parentNode = this;
+  #|      return n;
+  #|    },
+  #|    removeChild(n) { detach(n); return n; },
+  #|  };
+  #|}
+
+///|
+extern "js" fn fake_node(name : String) -> @js_dom.Node =
+  #|(name) => ({
+  #|  nodeType: 1,
+  #|  name,
+  #|  parentNode: null,
+  #|  get nextSibling() {
+  #|    const kids = this.parentNode?.childNodes ?? [];
+  #|    return kids[kids.indexOf(this) + 1] ?? null;
+  #|  },
+  #|})
+
+///|
+extern "js" fn fake_child_names(parent : @js_dom.Node) -> String =
+  #|(parent) => parent.childNodes.map((n) => n.name).join(",")
+
+///|
+test "reconcile does not reuse one row twice when render_item edits the list" {
+  let parent = fake_parent()
+  let end = fake_node("end")
+  parent.insertBefore(end, None) |> ignore
+  let a = Ref("a")
+  let rows = reconcile_items(
+    parent,
+    [],
+    [a],
+    (item, _) => fake_node(item.val),
+    end,
+  )
+  let items = [Ref("b"), a, Ref("c")]
+  let rows = reconcile_items(
+    parent,
+    rows,
+    items,
+    (item, _) => {
+      // Rows render last to first: `a` is put in front after the duplicate
+      // check has passed
+      if item.val == "c" {
+        items[0] = a
+      }
+      fake_node(item.val)
+    },
+    end,
+  )
+  assert_eq(fake_child_names(parent), "a,a,c,end")
+  assert_false(ref_equal(rows[0], rows[1]))
+}
