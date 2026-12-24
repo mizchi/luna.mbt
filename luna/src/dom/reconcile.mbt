@@ -173,6 +173,31 @@ fn[T] has_duplicate_refs(items : Array[T]) -> Bool {
 }
 
 ///|
+/// Find an entry index by item reference using a map
+fn[T] find_entry_index(
+  map : @js.Any,
+  item : T,
+  used_indices : Array[Bool],
+  old_entries : Array[ItemEntry[T]],
+) -> Int {
+  let key = @js.any(item)
+  let first = ref_map_get_or_minus1(map, key)
+  // The map holds every old reference, so a miss means the item is new
+  if first < 0 || !used_indices[first] {
+    return first
+  }
+  // Duplicate references: find another unused entry with the same reference.
+  // Lists with duplicates are rendered afresh, so this only runs when
+  // `render_item` changes the list that is being reconciled
+  for i, entry in old_entries {
+    if !used_indices[i] && ref_equal(entry.item, item) {
+      return i
+    }
+  }
+  -1
+}
+
+///|
 /// Move a list of nodes before cursor, preserving order
 fn move_nodes_before(
   parent : @js_dom.Node,
@@ -276,10 +301,8 @@ pub fn[T] reconcile_items(
   let last = n - 1
   for i in last>=..0 {
     let item = new_items[i]
-    // The map holds every old reference, so a miss means the item is new. An
-    // entry can only be hit twice when `render_item` changes `new_items`
-    let old_index = ref_map_get_or_minus1(index_map, @js.any(item))
-    if old_index >= 0 && !used_indices[old_index] {
+    let old_index = find_entry_index(index_map, item, used_indices, old_entries)
+    if old_index >= 0 {
       // Reuse existing DOM node
       let entry = old_entries[old_index]
       used_indices[old_index] = true
@@ -447,10 +470,8 @@ pub fn[T] reconcile_items_with_dispose(
   let last = n - 1
   for i in last>=..0 {
     let item = new_items[i]
-    // The map holds every old reference, so a miss means the item is new. An
-    // entry can only be hit twice when `render_item` changes `new_items`
-    let old_index = ref_map_get_or_minus1(index_map, @js.any(item))
-    if old_index >= 0 && !used_indices[old_index] {
+    let old_index = find_entry_index(index_map, item, used_indices, old_entries)
+    if old_index >= 0 {
       // Reuse existing entry (including its dispose function)
       let entry = old_entries[old_index]
       used_indices[old_index] = true

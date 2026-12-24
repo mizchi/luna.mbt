@@ -196,3 +196,29 @@ test "reconcile does not reuse one row twice when render_item edits the list" {
   assert_eq(fake_child_names(parent), "a,a,c,end")
   assert_false(ref_equal(rows[0], rows[1]))
 }
+
+///|
+test "reconcile reuses each old row of a duplicated item once" {
+  let parent = fake_parent()
+  let end = fake_node("end")
+  parent.insertBefore(end, None) |> ignore
+  let a = Ref("a")
+  let log : Array[String] = []
+  let items : Array[Ref[String]] = []
+  let render = fn(item : Ref[String], _ : Int) {
+    if item.val == "c" {
+      items[0] = a
+    }
+    let name = "\{item.val}\{log.length()}"
+    log.push("+\{name}")
+    (fake_node(name), fn() { log.push("-\{name}") })
+  }
+  let rows = reconcile_items_with_dispose(parent, [], [a, a], render, end)
+  assert_eq(fake_child_names(parent), "a0,a1,end")
+  items.push(Ref("b"))
+  items.push(a)
+  items.push(Ref("c"))
+  reconcile_items_with_dispose(parent, rows, items, render, end) |> ignore
+  assert_eq(fake_child_names(parent), "a1,a0,c2,end")
+  assert_eq(log.join(","), "+a0,+a1,+c2")
+}
