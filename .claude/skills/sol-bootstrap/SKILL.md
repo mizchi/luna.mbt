@@ -1,6 +1,6 @@
 ---
 name: sol-bootstrap
-description: Use when running `sol new` for the first time, when `sol <subcommand>` fails with `failed to resolve path mizchi/sol/cmd/sol_js` / `Run this command inside a MoonBit project that depends on mizchi/sol.`, or when moving from `sol dev` to `sol build` / `sol serve` for the first time. Covers (a) the bootstrap rules — `sol new <name> --user <ns>` works in an empty directory as of sol 0.22.2, but `--cloudflare` / `--doc` / `--dev` still need a host moon project, and every non-new subcommand needs `.mooncakes/mizchi/sol/` locally (= `moon check --target js` after `sol new`) — (b) the sol 0.22.x scaffold layout (`app/server/routes.mbt` holds routes + page handlers; `app/layout/` is a separate package; `/` and `/about` are pre-registered) and (c) the production flow gotchas (`sol build` writes to two directories, `sol serve` does NOT rebuild, dev & prod both default to :7777).
+description: Use when running `sol new` for the first time, when `sol <subcommand>` fails with `failed to resolve path mizchi/sol/cmd/sol_js` / `Run this command inside a MoonBit project that depends on mizchi/sol.`, or when moving from `sol dev` to `sol build` / `sol serve` for the first time. Covers (a) the bootstrap rules — `sol new <name> --user <ns>` works in an empty directory as of sol 0.22.2, but `--cloudflare` / `--doc` / `--dev` still need a host moon project, and every non-new subcommand needs `.mooncakes/mizchi/sol/` locally (= `moon update && moon check --target js` after `sol new`) — (b) the sol 0.22.x scaffold layout (`app/server/routes.mbt` holds routes + page handlers; `app/layout/` is a separate package; `/` and `/about` are pre-registered) and (c) the production flow gotchas (`sol build` writes to two directories, `sol serve` does NOT rebuild, dev & prod both default to :7777).
 ---
 
 # sol-bootstrap
@@ -10,7 +10,7 @@ description: Use when running `sol new` for the first time, when `sol <subcomman
 The sol native CLI (`$MOON_HOME/bin/sol`) is a thin launcher. Most subcommands (`dev` / `build` / `serve` / `generate` / `doctor` / ...) delegate to `moon run --target js mizchi/sol/cmd/sol_js`, which only resolves inside a moon project with `.mooncakes/mizchi/sol/` populated. Two friction points remain even on sol 0.22.2:
 
 1. **`sol new` without flags** (the common path) is now handled natively in the launcher and works in an empty directory. **However**, `sol new --cloudflare` / `--doc` / `--dev` still go through the JS delegate, so they need a host moon project. If you hit `failed to resolve path mizchi/sol/cmd/sol_js` from a flagged variant of `sol new`, that is why.
-2. Right after `sol new myapp --user <ns>` succeeds, the generated `myapp/` has **no `.mooncakes/`**. Running `sol dev` immediately fails with `failed to resolve path mizchi/sol/cmd/sol_js`. The `pnpm install` step alone does **not** fetch MoonBit deps; `moon check --target js` is the missing step (`sol new` prints it in its Next steps). `moon install` without an argument no longer fetches dependencies; current MoonBit rejects it.
+2. Right after `sol new myapp --user <ns>` succeeds, the generated `myapp/` has **no `.mooncakes/`**. Running `sol dev` immediately fails with `failed to resolve path mizchi/sol/cmd/sol_js`. The `pnpm install` step alone does **not** fetch MoonBit deps; `moon update && moon check --target js` is the missing step (`sol new` prints it in its Next steps). `moon install` without an argument no longer fetches dependencies; current MoonBit rejects it.
 
 The native-new entrypoint lives in `sol/src/cmd/sol/main.mbt::try_native_new` and the underlying templates moved to `sol/src/scaffold_templates/`. The delegate fallback (`delegate_to_project_js_cli`) is still where every other subcommand goes through; it branches its error message on `moon.mod.json` / `.mooncakes/mizchi/sol` presence so the diagnostic points at the right next action.
 
@@ -164,7 +164,7 @@ sol serve --port 8888              # → http://localhost:8888 (dev's 7777 is bu
 
 | Aspect | `sol dev` | `sol serve` |
 |--------|-----------|-------------|
-| Prerequisite | none beyond `moon check --target js` | `sol build` must succeed first |
+| Prerequisite | none beyond `moon update && moon check --target js` | `sol build` must succeed first |
 | Default port | 7777 (HTTP) + 7877 (HMR WS) | 7777 |
 | Port flag | (not exposed in `--help`) | `-p, --port <port>` |
 | Output | `.sol/dev/` (~312 KB) | `.sol/prod/` (~128 KB) + `_build/js/release/build/` (~1.6 MB SSR bundle) |

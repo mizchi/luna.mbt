@@ -149,11 +149,11 @@ test("router public API keeps legacy API resolvers typed as Json", () => {
   );
   assert.match(
     mbti,
-    /register_routes\(.*\(String, @mars\.Context, RouteParams\) -> (?:@json\.)?Json\?/s
+    /register_routes\([^\n]*\(String, @mars\.Context, RouteParams\) -> (?:@json\.)?Json\?/
   );
   assert.match(
     mbti,
-    /register_server_routes\(.*\(String, @mars\.Context, RouteParams\) -> (?:@json\.)?Json\?/s
+    /register_server_routes\([^\n]*\(String, @mars\.Context, RouteParams\) -> (?:@json\.)?Json\?/
   );
 });
 

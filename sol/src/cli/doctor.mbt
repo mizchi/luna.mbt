@@ -136,7 +136,7 @@ fn DoctorReport::render(self : DoctorReport) -> String {
   }
   if printed == 0 {
     buf.write_string(
-      "  (no resolved mooncakes — run `moon check --target js`)\n",
+      "  (no resolved mooncakes — run `moon update && moon check --target js`)\n",
     )
   }
   buf.write_string("\n")
