@@ -1,10 +1,10 @@
 name = "mizchi/sol_adapter_node"
 
-version = "0.24.4"
+version = "0.24.5"
 
 import {
   "mizchi/js_core@0.13.1",
-  "mizchi/sol@0.24.4",
+  "mizchi/sol@0.24.5",
   "mizchi/mars@0.3.13",
   "mizchi/js@0.13.1",
 }

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [sol-v0.24.5] - 2026-12-25
+
+- Serve static files as their original bytes. Images, fonts, WebAssembly modules and other binary files were decoded as UTF-8 and arrived corrupted.
+- Generate projects with luna 0.26.5, signals 0.6.8 and the 0.24.5 Sol adapters.
+
 ## [sol-v0.24.4] - 2026-12-25
 
 - Preserve the HTTP status set by API handlers. Use `ApiResponse::apply(props)` to send the response status with the existing JSON body.
