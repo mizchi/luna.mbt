@@ -135,7 +135,9 @@ fn DoctorReport::render(self : DoctorReport) -> String {
     }
   }
   if printed == 0 {
-    buf.write_string("  (no resolved mooncakes — run `moon install`)\n")
+    buf.write_string(
+      "  (no resolved mooncakes — run `moon update && moon check --target js`)\n",
+    )
   }
   buf.write_string("\n")
   if self.findings.is_empty() {
@@ -283,7 +285,7 @@ fn add_version_skew_findings(
           doctor_warning(
             "Sol JS CLI / .mooncakes version diverge",
             "Bundled sol JS CLI is \{js_cli_version}, but .mooncakes/mizchi/sol is \{v}.",
-            "Run `moon update && moon install` to refresh `.mooncakes/`.",
+            "Run `moon update && moon check --target js` to refresh `.mooncakes/`.",
           ),
         )
       }
@@ -296,7 +298,7 @@ fn add_version_skew_findings(
           doctor_warning(
             "Launcher and delegated JS CLI versions diverge",
             "Native `sol` launcher is \{l}, but .mooncakes/mizchi/sol/ is \{m}.",
-            "Run `moon update && moon install` to refresh `.mooncakes/`, or reinstall the launcher via `moon install mizchi/sol/cmd/sol`.",
+            "Run `moon update && moon check --target js` to refresh `.mooncakes/`, or reinstall the launcher via `moon install mizchi/sol/cmd/sol`.",
           ),
         )
       }

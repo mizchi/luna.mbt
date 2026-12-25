@@ -78,10 +78,10 @@ test("action public API only exposes typed action keys", () => {
   assert.match(mbti, /pub enum TypedActionResponse\[Res\]/);
   assert.match(mbti, /invoke_typed_action_key/);
   assert.match(mbti, /create_typed_action_invoker_key/);
-  assert.match(mbti, /pub fn\[Req : ToJson, Res : (?:@json\.)?FromJson\] invoke_typed_action_key/);
+  assert.match(mbti, /pub fn\[Req : (?:@json\.)?ToJson, Res : (?:@json\.)?FromJson\] invoke_typed_action_key/);
   assert.match(
     mbti,
-    /pub fn\[Req : ToJson, Res : (?:@json\.)?FromJson\] create_typed_action_invoker_key/
+    /pub fn\[Req : (?:@json\.)?ToJson, Res : (?:@json\.)?FromJson\] create_typed_action_invoker_key/
   );
   assert.match(mbti, /ActionResult::json/);
 
@@ -149,11 +149,11 @@ test("router public API keeps legacy API resolvers typed as Json", () => {
   );
   assert.match(
     mbti,
-    /register_routes\(.*\(String, @mars\.Context, RouteParams\) -> Json\?/s
+    /register_routes\([^\n]*\(String, @mars\.Context, RouteParams\) -> (?:@json\.)?Json\?/
   );
   assert.match(
     mbti,
-    /register_server_routes\(.*\(String, @mars\.Context, RouteParams\) -> Json\?/s
+    /register_server_routes\([^\n]*\(String, @mars\.Context, RouteParams\) -> (?:@json\.)?Json\?/
   );
 });
 
@@ -204,7 +204,7 @@ test("builder public API wraps IPC messages", () => {
   assert.match(builderMbti, /pub fn send_message\(IpcMessage\) -> Bool/);
   assert.match(builderMbti, /pub fn ParentMessage::to_json\(Self\) -> IpcMessage/);
   assert.match(builderMbti, /pub fn WorkerMessage::from_json\(IpcMessage\) -> Self\?/);
-  assert.match(builderPoolMbti, /pub fn WorkerInitData::from_json\(Json\) -> Self\?/);
+  assert.match(builderPoolMbti, /pub fn WorkerInitData::from_json\((?:@json\.)?Json\) -> Self\?/);
   assert.match(builderPoolMbti, /pub fn PageJobResult::to_json\(Self\) -> @builder\.IpcMessage/);
 });
 

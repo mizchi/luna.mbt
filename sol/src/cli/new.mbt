@@ -194,32 +194,28 @@ fn[FS : @env.FileSystem] run_new_command_with_fs(
   println("Next steps:")
   println(@colorette.cyan("  cd \{project_name}"))
   println(@colorette.cyan("  pnpm install"))
-  println(@colorette.cyan("  moon update && moon install"))
+  println(@colorette.cyan("  moon update && moon check --target js"))
   println(@colorette.cyan("  pnpm dev"))
   println("")
   println(
     @colorette.gray(
-      "Note: `moon update && moon install` is required even after `pnpm install`.",
+      "Note: `pnpm install` does not install the MoonBit dependencies.",
     ),
   )
   println(
     @colorette.gray(
-      "`moon update` refreshes the registry index (newly published mooncake",
+      "`moon update` refreshes the registry index so that the versions pinned by",
     ),
   )
   println(
     @colorette.gray(
-      "versions like the one in this scaffold are otherwise unresolvable);",
+      "this scaffold can be found; `moon check --target js` then downloads them",
     ),
   )
   println(
     @colorette.gray(
-      "`moon install` then fetches MoonBit deps into .mooncakes/. Without",
+      "into .mooncakes/. Without both, `sol dev` fails to resolve",
     ),
   )
-  println(
-    @colorette.gray(
-      "the pair, `sol dev` fails to resolve `mizchi/sol/cmd/sol_js`.",
-    ),
-  )
+  println(@colorette.gray("`mizchi/sol/cmd/sol_js`."))
 }

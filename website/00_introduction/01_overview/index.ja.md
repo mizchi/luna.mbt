@@ -150,7 +150,7 @@ moon install mizchi/sol/cmd/sol
 sol new myapp --user yourname
 cd myapp
 pnpm install
-moon update && moon install
+moon update && moon check --target js
 pnpm dev
 ```
 
