@@ -2,7 +2,7 @@
 package "mizchi/sol/version"
 
 // Values
-pub const VERSION : String = "0.24.4"
+pub const VERSION : String = "0.24.5"
 
 // Errors
 

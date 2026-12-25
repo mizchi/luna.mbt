@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [luna_components-v0.24.5] - 2026-12-25
+
+- Depend on luna 0.26.5 and signals 0.6.8, which dispose content built while its root is being disposed.
+
 ## [luna_components-v0.24.4] - 2026-12-25
 
 - Depend on luna 0.26.4.

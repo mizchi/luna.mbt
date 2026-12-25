@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [luna-v0.26.5] - 2026-12-25
+
+### Bug Fixes
+
+- Update `mizchi/signals` to 0.6.8. Content that is built while its root is being disposed is now disposed too. With 0.26.3 and 0.26.4, `for_each` rows rebuilt because a cleanup set a signal could stay alive, with their effects still running.
+
 ## [luna-v0.26.4] - 2026-12-25
 
 - Ship the Luna 0.26.3 runtime changes with the Sol 0.24.4 release. The public Luna API is unchanged.

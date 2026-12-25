@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.24.4 (2026-12-25)
+
+### Fixed
+
+- Disposing a `createRoot` also disposes content that is built during the disposal. In 0.24.3, if a cleanup set a signal that a `For` in that root reads, the new rows stayed alive and their effects kept running (#147)
+
+### Changed
+
+- `luna new --mbt` creates projects for `mizchi/luna` 0.26.5
+
 ## 0.24.3 (2026-12-24)
 
 ### Added
