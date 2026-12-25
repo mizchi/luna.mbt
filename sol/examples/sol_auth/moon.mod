@@ -10,7 +10,7 @@ import {
   "mizchi/luna@0.26.4",
   "mizchi/luna_components@0.24.4",
   "mizchi/mars@0.3.13",
-  "mizchi/signals@0.6.7",
+  "mizchi/signals@0.6.8",
   "mizchi/js@0.13.1",
   "mizchi/js_browser@0.13.1",
   "mizchi/npm_typed@0.1.18",

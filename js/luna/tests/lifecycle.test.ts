@@ -831,3 +831,41 @@ describe("onCleanup in Component Body (Solid.js style)", () => {
     expect(log).toContain("mount cleanup");
   });
 });
+
+describe("Disposing a root while its content is rebuilt", () => {
+  // A cleanup sets a signal while the effect of the list is still alive, so the
+  // list builds new rows under a root that is already being disposed.
+  test("rows that For builds during disposal do not stay alive", () => {
+    const container = document.createElement("div");
+    const [version, setVersion] = createSignal(0);
+    const [tick, setTick] = createSignal(0);
+    let built = 0;
+    let runs = 0;
+
+    const dispose = createRoot((dispose) => {
+      render(
+        container,
+        For({
+          each: () => [`row ${version()}`],
+          children: (row: string) => {
+            built++;
+            createRenderEffect(() => {
+              tick();
+              runs++;
+            });
+            return createElement("p", [], [text(row)]);
+          },
+        }),
+      );
+      createRoot(() => onCleanup(() => setVersion(1)));
+      return dispose;
+    });
+    expect([built, runs]).toEqual([1, 1]);
+
+    dispose();
+    expect([built, runs]).toEqual([2, 2]);
+
+    setTick(1);
+    expect(runs).toBe(2);
+  });
+});

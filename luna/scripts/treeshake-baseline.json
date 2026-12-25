@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T14:17:31.378Z",
+  "generatedAt": "2026-12-25T06:49:25.218Z",
   "entries": [
     {
       "id": "signals-only",
@@ -14,7 +14,7 @@
     {
       "id": "memo",
       "bytes": 9679,
-      "gzip": 3368
+      "gzip": 3367
     },
     {
       "id": "render",
