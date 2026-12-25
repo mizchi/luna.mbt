@@ -5,7 +5,7 @@ version = "0.24.4"
 import {
   "mizchi/js_core@0.13.1",
   "mizchi/luna@0.26.4",
-  "mizchi/signals@0.6.7",
+  "mizchi/signals@0.6.8",
   "mizchi/js@0.13.1",
   "mizchi/js_browser@0.13.1",
 }

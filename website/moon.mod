@@ -9,7 +9,7 @@ import {
   "mizchi/js_browser@0.13.1",
   "mizchi/luna@0.25.1",
   "mizchi/mars@0.3.13",
-  "mizchi/signals@0.6.7",
+  "mizchi/signals@0.6.8",
 }
 
 description = "Type-checked sample code for the luna.mbt documentation site"
