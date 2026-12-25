@@ -35,7 +35,7 @@ cd myapp
 
 # 3) 両方の依存をインストール。pnpm は npm 側、moon は MoonBit 側を担当。
 pnpm install
-moon update && moon install                # 重要 — pnpm install だけでは
+moon update && moon check --target js      # 重要 — pnpm install だけでは
                                             # MoonBit 依存は取得されない。
                                             # ここで .mooncakes/ が埋まる。
 

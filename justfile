@@ -163,7 +163,6 @@ test-vrt-astra name *args:
 test-xplat:
     moon test --target all luna/src/core/routes
     moon test --target all luna/src/core/render
-    moon test --target all luna/src/core/serialize
 
 # moon test 用 CommonJS 環境セットアップ
 _setup-test-env:

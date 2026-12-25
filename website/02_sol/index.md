@@ -35,7 +35,7 @@ cd myapp
 
 # 3) Install BOTH dep trees. pnpm covers npm, moon covers MoonBit.
 pnpm install
-moon update && moon install                # CRITICAL — pnpm install alone does not fetch
+moon update && moon check --target js      # CRITICAL — pnpm install alone does not fetch
                                             # MoonBit deps; .mooncakes/ is populated here.
 
 # 4) Start dev server on :7777

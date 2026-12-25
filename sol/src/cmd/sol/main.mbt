@@ -158,7 +158,7 @@ async fn print_launch_failure_guidance() -> Unit {
     println("Then re-run the sol command from inside that directory.")
   } else if !@fs.exists(".mooncakes/mizchi/sol") {
     println(
-      "MoonBit dependencies are not installed. Run `moon install` to fetch `mizchi/sol` into `.mooncakes/`, then retry.",
+      "MoonBit dependencies are not installed. Run `moon update && moon check --target js` to fetch `mizchi/sol` into `.mooncakes/`, then retry.",
     )
   } else {
     println(
@@ -353,16 +353,18 @@ async fn try_native_new(args : Array[String]) -> Bool {
   println("Next steps:")
   println("  cd \{project_name}")
   println("  pnpm install")
-  println("  moon update && moon install")
+  println("  moon update && moon check --target js")
   println("  pnpm dev")
   println("")
+  println("Note: `pnpm install` does not install the MoonBit dependencies.")
   println(
-    "Note: `moon update && moon install` is required even after `pnpm install`.",
+    "`moon update` refreshes the registry index so that the versions pinned by",
   )
-  println("`moon update` refreshes the registry index (the freshly published")
-  println("mooncake versions this scaffold pins are otherwise unresolvable);")
-  println("`moon install` then fetches MoonBit deps into .mooncakes/. Without")
-  println("the pair, `sol dev` fails to resolve `mizchi/sol/cmd/sol_js`.")
+  println(
+    "this scaffold can be found; `moon check --target js` then downloads them",
+  )
+  println("into .mooncakes/. Without both, `sol dev` fails to resolve")
+  println("`mizchi/sol/cmd/sol_js`.")
   true
 }
 
