@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.24.0 (2026-12-26)
+
+This version bundles the CLI of Sol 0.24.6. 0.23.3 bundled the CLI of Sol 0.23.5.
+
+### Fixed
+
+- `sol new` creates projects that work again. 0.23.3 pins Sol 0.23.5, and MoonBit now fails to resolve its dependencies (#150)
+- `sol new` and `sol doctor` tell you to run `moon update && moon check --target js` to fetch MoonBit dependencies. They used to name `moon install` without an argument, which current MoonBit rejects (#149)
+
+### Changed
+
+- New projects use Sol 0.24.6, Luna 0.26.6 and signals 0.6.8. With them, `serve_static` no longer corrupts binary files, and API handlers can set the HTTP status (#134, #145)
+- `sol generate` and the project templates write `#export_name`, `pkgtype` and `#derive(...)`, which current MoonBit accepts without warnings. `sol generate` also finds islands exported with `#export_name` (#129, #139)
+
 ## 0.23.3 (2026-10-20)
 
 - Refresh bundled island hydration, form, navigation, and cleanup runtime.
