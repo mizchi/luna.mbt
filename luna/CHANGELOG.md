@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [luna-v0.26.7] - 2026-12-26
+
+- `index_each` disposes a row when it leaves the list. The effects of a removed row used to keep running until the parent was disposed, so a long-lived list kept updating detached nodes and held on to their memory. Thanks to @lujun2 (#152)
+
 ## [luna-v0.26.6] - 2026-12-26
 
 - Released together with Sol 0.24.6. Luna itself is unchanged.

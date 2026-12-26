@@ -2,6 +2,10 @@
 
 All notable changes to `mizchi/sol_adapter_node` are documented here.
 
+## [sol_adapter_node-v0.24.7] - 2026-12-26
+
+- Depend on sol 0.24.7.
+
 ## [sol_adapter_node-v0.24.6] - 2026-12-26
 
 - Depend on sol 0.24.6.

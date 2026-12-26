@@ -6,4 +6,4 @@
 // Keep in sync with `sol/moon.mod::version`.
 
 ///|
-pub const VERSION : String = "0.24.6"
+pub const VERSION : String = "0.24.7"
