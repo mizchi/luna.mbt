@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.24.5 (2026-12-26)
+
+The runtime is the same as in 0.24.4.
+
+### Changed
+
+- `luna new --mbt` creates projects for `mizchi/luna` 0.26.7. In 0.26.5, a row removed from an `index_each` list kept its effects running until the parent was disposed (#152)
+
 ## 0.24.4 (2026-12-25)
 
 ### Fixed
