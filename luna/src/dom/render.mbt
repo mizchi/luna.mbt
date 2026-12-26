@@ -912,8 +912,8 @@ pub fn[T] index_each(
           value
         }
       }
-      let (dom, dispose) = @resource.create_root_with_dispose(fn() {
-        @resource.with_parent_owner(captured_owner, fn() {
+      let (dom, dispose) = @resource.with_parent_owner(captured_owner, fn() {
+        @resource.create_root_with_dispose(fn() {
           render_item(item_getter, index)
         })
       })
