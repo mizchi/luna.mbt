@@ -6,13 +6,13 @@ The release flow moved from release-please to tag-triggered npm publishing in ht
 
 - [ ] Protect release tags: `protect-tags.sh --pattern '*-npm-v*' mizchi/luna.mbt` (npm-release skill)
 - [x] `npm trust list @luna_ui/luna`; if `publish.yml` is not listed: `npm trust github @luna_ui/luna --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
-- [ ] `npm trust list @luna_ui/sol`; if `publish.yml` is not listed: `npm trust github @luna_ui/sol --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
-- [ ] `npm trust list @luna_ui/astra`; if `publish.yml` is not listed: `npm trust github @luna_ui/astra --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
-- [ ] `npm trust list @luna_ui/components`; if `publish.yml` is not listed: `npm trust github @luna_ui/components --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
-- [ ] `npm trust list @luna_ui/luna-loader`; if `publish.yml` is not listed: `npm trust github @luna_ui/luna-loader --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
-- [ ] `npm trust list @luna_ui/stella`; if `publish.yml` is not listed: `npm trust github @luna_ui/stella --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
-- [ ] `npm trust list @luna_ui/testing`; if `publish.yml` is not listed: `npm trust github @luna_ui/testing --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
-- [ ] `npm trust list @luna_ui/wcr`; if `publish.yml` is not listed: `npm trust github @luna_ui/wcr --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
+- [x] `npm trust list @luna_ui/sol`; if `publish.yml` is not listed: `npm trust github @luna_ui/sol --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
+- [x] `npm trust list @luna_ui/astra`; if `publish.yml` is not listed: `npm trust github @luna_ui/astra --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
+- [x] `npm trust list @luna_ui/components`; if `publish.yml` is not listed: `npm trust github @luna_ui/components --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
+- [x] `npm trust list @luna_ui/luna-loader`; if `publish.yml` is not listed: `npm trust github @luna_ui/luna-loader --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
+- [x] `npm trust list @luna_ui/stella`; if `publish.yml` is not listed: `npm trust github @luna_ui/stella --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
+- [x] `npm trust list @luna_ui/testing`; if `publish.yml` is not listed: `npm trust github @luna_ui/testing --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
+- [x] `npm trust list @luna_ui/wcr`; if `publish.yml` is not listed: `npm trust github @luna_ui/wcr --repo mizchi/luna.mbt --file publish.yml --allow-publish -y`
 - [ ] Delete the `RELEASE_PLEASE_APP_PRIVATE_KEY` secret if it exists
 - [x] Push the first release tag and confirm the workflow publishes to npm and creates the GitHub Release (done on 2026-12-24 with `luna-npm-v0.24.3`)
 
