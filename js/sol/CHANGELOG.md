@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.24.1 (2026-12-26)
+
+This version bundles the CLI of Sol 0.24.7.
+
+### Changed
+
+- New projects use Sol 0.24.7 and Luna 0.26.7. In Luna 0.26.6, a row removed from an `index_each` list kept its effects running until the parent was disposed (#152)
+
 ## 0.24.0 (2026-12-26)
 
 This version bundles the CLI of Sol 0.24.6. 0.23.3 bundled the CLI of Sol 0.23.5.
