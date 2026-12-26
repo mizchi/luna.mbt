@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [luna_components-v0.24.7] - 2026-12-26
+
+- Depend on luna 0.26.7.
+
 ## [luna_components-v0.24.6] - 2026-12-26
 
 - Depend on luna 0.26.6.

@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [sol-v0.24.7] - 2026-12-26
+
+- Generate projects with luna 0.26.7 and the 0.24.7 Sol adapters.
+
 ## [sol-v0.24.6] - 2026-12-26
 
 - `sol new`, `sol doctor` and the launcher error now tell you to run `moon update && moon check --target js` to fetch MoonBit dependencies. They used to name `moon install` without an argument, which current MoonBit rejects.

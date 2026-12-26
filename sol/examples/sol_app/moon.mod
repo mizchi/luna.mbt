@@ -4,11 +4,11 @@ version = "0.1.0"
 
 import {
   "mizchi/js_core@0.13.1",
-  "mizchi/sol@0.24.6",
-  "mizchi/astra@0.24.6",
-  "mizchi/sol_adapter_cloudflare@0.24.6",
-  "mizchi/luna@0.26.6",
-  "mizchi/luna_components@0.24.6",
+  "mizchi/sol@0.24.7",
+  "mizchi/astra@0.24.7",
+  "mizchi/sol_adapter_cloudflare@0.24.7",
+  "mizchi/luna@0.26.7",
+  "mizchi/luna_components@0.24.7",
   "mizchi/mars@0.3.13",
   "mizchi/signals@0.6.8",
   "mizchi/js@0.13.1",
