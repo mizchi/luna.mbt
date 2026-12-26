@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [luna-v0.26.6] - 2026-12-26
+
+- Released together with Sol 0.24.6. Luna itself is unchanged.
+
 ## [luna-v0.26.5] - 2026-12-25
 
 ### Bug Fixes

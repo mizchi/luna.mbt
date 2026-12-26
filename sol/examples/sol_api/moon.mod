@@ -3,10 +3,10 @@ name = "example/sol-api"
 version = "0.1.0"
 
 import {
-  "mizchi/sol@0.24.5",
-  "mizchi/astra@0.24.5",
-  "mizchi/sol_adapter_node@0.24.5",
-  "mizchi/luna@0.26.5",
+  "mizchi/sol@0.24.6",
+  "mizchi/astra@0.24.6",
+  "mizchi/sol_adapter_node@0.24.6",
+  "mizchi/luna@0.26.6",
   "mizchi/mars@0.3.13",
   "mizchi/signals@0.6.8",
   "mizchi/js@0.13.1",

@@ -1,10 +1,10 @@
 name = "mizchi/luna_components"
 
-version = "0.24.5"
+version = "0.24.6"
 
 import {
   "mizchi/js_core@0.13.1",
-  "mizchi/luna@0.26.5",
+  "mizchi/luna@0.26.6",
   "mizchi/signals@0.6.8",
   "mizchi/js@0.13.1",
   "mizchi/js_browser@0.13.1",

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [sol-v0.24.6] - 2026-12-26
+
+- `sol new`, `sol doctor` and the launcher error now tell you to run `moon update && moon check --target js` to fetch MoonBit dependencies. They used to name `moon install` without an argument, which current MoonBit rejects.
+- Generate projects with luna 0.26.6 and the 0.24.6 Sol adapters.
+
 ## [sol-v0.24.5] - 2026-12-25
 
 - `serve_static` sends files as their original bytes. Images, fonts, WebAssembly modules and other binary files were decoded as UTF-8 and arrived corrupted.
