@@ -133,6 +133,19 @@ fn StyleRule::scope(self : StyleRule) -> String {
 }
 
 ///|
+fn StyleRule::covered_sides(self : StyleRule) -> Array[String] {
+  if self.value is None {
+    return []
+  }
+  match self.property {
+    "padding" =>
+      ["padding-top", "padding-right", "padding-bottom", "padding-left"]
+    "margin" => ["margin-top", "margin-right", "margin-bottom", "margin-left"]
+    _ => []
+  }
+}
+
+///|
 /// Group conditional declarations into a style. Repeated slots use the last
 /// value. Keep declarations literal when using build-time extraction.
 pub fn create(declarations : Array[StyleRule]) -> Style {
@@ -150,6 +163,15 @@ pub fn create(declarations : Array[StyleRule]) -> Style {
         slots.remove(key)
       }
     }
+    // Atomic rule order cannot encode a side reset by a later shorthand.
+    for side in declaration.covered_sides() {
+      let previous = (side, declaration.pseudo, declaration.condition)
+      if slots.get(previous) is Some(rule) &&
+        rule.value is Some(value) &&
+        !value.contains("!") {
+        slots.remove(previous)
+      }
+    }
     let key = (declaration.property, declaration.pseudo, declaration.condition)
     slots.set(key, declaration)
   }
@@ -158,14 +180,32 @@ pub fn create(declarations : Array[StyleRule]) -> Style {
 
 ///|
 /// Later styles replace an entire property (including its conditions). Different
-/// pseudo-elements remain independent. Shorthand/longhand overlaps follow CSS;
-/// use explicit longhands when those properties need to be composed.
+/// pseudo-elements remain independent. Padding and margin reset earlier
+/// physical sides in matching slots. Prefer explicit longhands for other overlaps.
 pub fn compose(styles : Array[Style]) -> Style {
   let groups : Map[(String, String), Array[StyleRule]] = Map([])
   let variables : Map[String, String] = Map([])
   for style in styles {
     let incoming : Map[(String, String), Array[StyleRule]] = Map([])
     for declaration in style.rules {
+      // Only filter previous styles. The current style already resolved its
+      // own source order in create(), and its rules may now be unordered.
+      for side in declaration.covered_sides() {
+        let previous = (declaration.scope(), side)
+        if groups.get(previous) is Some(group) {
+          groups.set(
+            previous,
+            group.filter(rule => {
+              rule.pseudo != declaration.pseudo ||
+              rule.condition != declaration.condition ||
+              (match rule.value {
+                None => true
+                Some(value) => value.contains("!")
+              })
+            }),
+          )
+        }
+      }
       let key = (declaration.scope(), declaration.property)
       match incoming.get(key) {
         Some(group) => group.push(declaration)

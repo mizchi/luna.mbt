@@ -131,3 +131,16 @@ describe("static style compilation", () => {
     expect(outputs[1].code.length).toBeLessThan(outputs[0].code.length);
   });
 });
+
+test("box resets fold the same way in literal and composed styles", () => {
+  const fold = (styles: string) => compileStyles(`fn value() { @css.attrs([${styles}]) }`).code;
+  for (const box of ["margin", "padding"]) {
+    const side = `@css.rule("${box}-left", "24px")`;
+    const all = `@css.rule("${box}", "8px")`;
+    const only = fold(`@css.create([${all}])`);
+    expect(only).not.toContain("@css.create(");
+    expect(fold(`@css.create([${side}, ${all}])`)).toBe(only);
+    expect(fold(`@css.create([${side}]), @css.create([${all}])`)).toBe(only);
+    expect(fold(`@css.create([${all}, ${side}])`)).not.toBe(only);
+  }
+});
