@@ -1070,11 +1070,21 @@ extern "js" fn run_cli() -> Unit =
   #|  };
   #|  var group = (rule) => JSON.stringify([scope(rule), rule.property]);
   #|  var literal = (tokens) => tokens.length === 1 ? tokens[0].value : void 0;
+  #|  function coveredSides(rule) {
+  #|    if (rule.value === null || rule.property !== "margin" && rule.property !== "padding") return [];
+  #|    return ["top", "right", "bottom", "left"].map((side) => rule.property + "-" + side);
+  #|  }
+  #|  var resettable = (rule) => rule.value !== null && !rule.value.includes("!");
   #|  function normalize(rules) {
   #|    const slots = /* @__PURE__ */ new Map();
   #|    for (const rule of rules) {
   #|      if (rule.value === null) for (const [slot, existing] of slots) {
   #|        if (group(existing) === group(rule)) slots.delete(slot);
+  #|      }
+  #|      for (const side of coveredSides(rule)) {
+  #|        const slot = JSON.stringify([side, rule.pseudo, rule.condition]);
+  #|        const earlier = slots.get(slot);
+  #|        if (earlier && resettable(earlier)) slots.delete(slot);
   #|      }
   #|      slots.set(JSON.stringify([rule.property, rule.pseudo, rule.condition]), rule);
   #|    }
@@ -1085,6 +1095,11 @@ extern "js" fn run_cli() -> Unit =
   #|    for (const style of styles) {
   #|      const incoming = /* @__PURE__ */ new Map();
   #|      for (const rule of style.rules) {
+  #|        for (const side of coveredSides(rule)) {
+  #|          const previous = JSON.stringify([scope(rule), side]);
+  #|          const earlier = groups.get(previous);
+  #|          if (earlier) groups.set(previous, earlier.filter((r) => r.pseudo !== rule.pseudo || r.condition !== rule.condition || !resettable(r)));
+  #|        }
   #|        const id = group(rule);
   #|        const rules = incoming.get(id) ?? [];
   #|        rules.push(rule);

@@ -182,3 +182,42 @@ test "custom property APIs reject ordinary properties" {
     _ => fail("invalid custom property names must be rejected")
   }
 }
+
+///|
+test "later physical box shorthands clear earlier sides in the same slot" {
+  for box in ["padding", "margin"] {
+    let side = @css.rule(box + "-left", "24px")
+    let all = @css.rule(box, "8px")
+    let first = @css.create([side])
+    let last = @css.create([all])
+    let combined = @css.create([side, all])
+    assert_eq(@css.attrs([combined]), @css.attrs([last]))
+    assert_eq(@css.stylesheet([combined]), @css.stylesheet([last]))
+    assert_eq(@css.attrs([first, last]), @css.attrs([last]))
+    assert_eq(@css.attrs([last, first]), @css.attrs([@css.create([all, side])]))
+    assert_true(
+      @css.stylesheet([@css.create([all, side])]).contains(box + "-left:24px"),
+    )
+  }
+}
+
+///|
+test "box resets preserve other conditions, logical sides and important values" {
+  let base = @css.create([
+    @css.rule("padding-left", "2px"),
+    @css.rule_on(":hover", "padding-left", "3px"),
+    @css.rule_media("min-width:600px", "padding-left", "4px"),
+    @css.rule("padding-inline-start", "5px"),
+    @css.rule("padding-right", "6px!important"),
+  ])
+  let hover = @css.create([@css.rule_on(":hover", "padding", "8px")])
+  let css = @css.stylesheet([@css.compose([base, hover])])
+  assert_false(css.contains("padding-left:3px"))
+  assert_true(css.contains("padding-left:2px"))
+  assert_true(css.contains("padding-left:4px"))
+  let reset = @css.create([@css.rule("padding", "8px")])
+  let css = @css.stylesheet([@css.compose([base, reset])])
+  assert_true(css.contains("padding-inline-start:5px"))
+  assert_true(css.contains("padding-right:6px!important"))
+  assert_true(css.contains("padding-left:3px"))
+}

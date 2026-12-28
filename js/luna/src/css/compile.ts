@@ -35,11 +35,24 @@ const scope = (rule: Rule) => {
 const group = (rule: Rule) => JSON.stringify([scope(rule), rule.property]);
 const literal = (tokens: StyleToken[]) => tokens.length === 1 ? tokens[0].value : undefined;
 
+// Keep static folding in sync with x/css/style.mbt. Logical sides depend on
+// writing mode, so only drop physical sides of the same box and condition.
+function coveredSides(rule: Rule): string[] {
+  if (rule.value === null || (rule.property !== "margin" && rule.property !== "padding")) return [];
+  return ["top", "right", "bottom", "left"].map(side => rule.property + "-" + side);
+}
+const resettable = (rule: Rule) => rule.value !== null && !rule.value.includes("!");
+
 function normalize(rules: Rule[]): Rule[] {
   const slots = new Map<string, Rule>();
   for (const rule of rules) {
     if (rule.value === null) for (const [slot, existing] of slots) {
       if (group(existing) === group(rule)) slots.delete(slot);
+    }
+    for (const side of coveredSides(rule)) {
+      const slot = JSON.stringify([side, rule.pseudo, rule.condition]);
+      const earlier = slots.get(slot);
+      if (earlier && resettable(earlier)) slots.delete(slot);
     }
     slots.set(JSON.stringify([rule.property, rule.pseudo, rule.condition]), rule);
   }
@@ -50,6 +63,12 @@ function compose(styles: StaticStyle[]): Rule[] {
   for (const style of styles) {
     const incoming = new Map<string, Rule[]>();
     for (const rule of style.rules) {
+      for (const side of coveredSides(rule)) {
+        const previous = JSON.stringify([scope(rule), side]);
+        const earlier = groups.get(previous);
+        if (earlier) groups.set(previous, earlier.filter(r =>
+          r.pseudo !== rule.pseudo || r.condition !== rule.condition || !resettable(r)));
+      }
       const id = group(rule);
       const rules = incoming.get(id) ?? [];
       rules.push(rule);
